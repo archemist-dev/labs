@@ -133,7 +133,7 @@ def load():
     edits = strategy(orm1, "delete")["per_edit"]
     median_paid = strategy(orm1, "delete")["paid"]["median"]
     edit = next(e for e in edits if e["paid"] == median_paid)
-    return {"runs": runs, "edit": edit, "build_orm": orm1["build_alone"]["build_ms_p50"],
+    return {"runs": runs, "edit": edit,  "build_orm": orm1["build_alone"]["build_ms_p50"],
             "rps": orm1["settings"]["rps"], "pool": orm1["settings"]["pool_max"]}
 
 
@@ -191,16 +191,16 @@ def stampede(data):
     b += [card(403, y, 250, h, RED, "14 10", "none", 4), logo("redis", 403 + 125 - 36, y + 46, 72, LIGHT),
           text(528, y + 178, 'cache <tspan fill="' + RED + '">empty</tspan>', 34, FG, SANS, 800, "middle"),
           text(528, y + h + 38, "the key was deleted", 22, MUTED, MONO, 400, "middle"),
-          arrow(665, cy, 714, cy, RED)]
+          arrow(665, cy, 714, cy, LIGHT)]
     # 3. the readers who rebuild: one person each
     x3, w3 = 726, 420
-    b += [card(x3, y, w3, h, RED), text(x3 + w3 / 2, y + 56, f'{e["rebuilds"]} readers', 40, RED, MONO, 800, "middle")]
+    b += [card(x3, y, w3, h), text(x3 + w3 / 2, y + 56, f'{e["rebuilds"]} readers', 40, FG, MONO, 800, "middle")]
     cols, size, gap = 11, 30, 6
     gx = x3 + (w3 - (cols * (size + gap) - gap)) / 2
     for k in range(e["rebuilds"]):
-        b.append(person(gx + (k % cols) * (size + gap), y + 82 + (k // cols) * (size + 6), size, RED))
+        b.append(person(gx + (k % cols) * (size + gap), y + 82 + (k // cols) * (size + 6), size, LIGHT))
     b += [text(x3 + w3 / 2, y + h + 38, "each builds the same menu", 22, MUTED, MONO, 400, "middle"),
-          arrow(x3 + w3 + 12, cy, 1207, cy, RED)]
+          arrow(x3 + w3 + 12, cy, 1207, cy, LIGHT)]
     # 4. the database: every connection taken
     x4, w4 = 1219, 301
     b += [card(x4, y, w4, h, RED), logo("postgresql-mono", x4 + 28, y + 24, 48, LIGHT),
@@ -208,8 +208,8 @@ def stampede(data):
     cell, gap = 28, 10
     gx = x4 + (w4 - (5 * (cell + gap) - gap)) / 2
     for k in range(pool):
-        b.append(rect(gx + (k % 5) * (cell + gap), y + 88 + (k // 5) * (cell + 6), cell, cell, RED, rx=6))
-    b += [text(x4 + w4 / 2, y + h + 38, f"{pool} of {pool} connections busy", 20, MUTED, MONO, 400, "middle")]
+        b.append(rect(gx + (k % 5) * (cell + gap), y + 88 + (k // 5) * (cell + 6), cell, cell, GRAY, rx=6))
+    b += [text(x4 + w4 / 2, y + h + 38, f"{pool} of {pool} connections busy", 20, RED, MONO, 700, "middle")]
     # what it cost: three tiles
     ty, th, tw, tg = 610, 170, 460, 30
     tiles = (("hourglass", LIGHT, "5 s", FG, "everyone else waits"),
@@ -239,12 +239,12 @@ def calendar(data):
             marks = per_day if big else (1 if d == 14 else 0)
             for k in range(marks):
                 cx = x + cell / 2 + (k - (marks - 1) / 2) * 16
-                b.append(f'<circle cx="{cx:.1f}" cy="{y + 64 + cell / 2:.1f}" r="6" fill="{RED}"/>')
+                b.append(f'<circle cx="{cx:.1f}" cy="{y + 64 + cell / 2:.1f}" r="6" fill="{LIGHT}"/>')
         w = max(full * n / 60, 16)
-        b.append(rect(x0, y + 124, w, 60, RED if big else GRAY, rx=12))
+        b.append(rect(x0, y + 124, w, 60, PANEL, RED, rx=12, sw=3) if big else rect(x0, y + 124, w, 60, GRAY, rx=12))
         if big:
-            b += [text(x0 + 24, y + 168, span(lo * n, hi * n), 40, BG, MONO, 800),
-                  text(x0 + 420, y + 166, "readers waited or failed", 24, BG, MONO, 700)]
+            b += [text(x0 + 24, y + 168, span(lo * n, hi * n), 40, RED, MONO, 800),
+                  text(x0 + 420, y + 166, "readers waited or failed", 24, LIGHT, MONO, 700)]
         else:
             b += [text(x0 + w + 20, y + 168, span(lo, hi), 40, LIGHT, MONO, 800),
                   text(x0 + w + 220, y + 166, "readers waited or failed", 24, MUTED, MONO, 400)]
@@ -277,11 +277,11 @@ def ways(data):
         # who builds
         if name == "delete":
             for k in range(8):
-                b.append(person(fx - 4 + (k % 4) * 32, y + 22 + (k // 4) * 40, 30, RED))
+                b.append(person(fx - 4 + (k % 4) * 32, y + 22 + (k // 4) * 40, 30, LIGHT))
             b += [text(fx + 140, y + 52, f"{span(*rb, '{:g}')} readers", 24, RED, MONO, 800),
                   text(fx + 140, y + 86, "each builds it", 20, MUTED, MONO, 400)]
             for k in (-16, 0, 16):
-                b.append(arrow(ax, cy + k, ax + 100, cy + k, RED, 3))
+                b.append(arrow(ax, cy + k, ax + 100, cy + k, LIGHT, 3))
         else:
             who = {"single_flight": ("person", "1 reader"), "swr": ("cog", "background job"),
                    "publish": ("pencil", "the edit")}[name]
@@ -295,7 +295,7 @@ def ways(data):
             else:
                 b.append(text(fx + 76, y + 86, "then fills the cache", 20, MUTED, MONO, 400))
             b.append(arrow(ax, cy, ax + 100, cy, LIGHT, 3))
-        b.append(logo("postgresql-mono", ax + 116, cy - 24, 48, RED if name == "delete" else LIGHT))
+        b.append(logo("postgresql-mono", ax + 116, cy - 24, 48, LIGHT))
         if name == "publish":
             b += [arrow(ax + 176, cy, ax + 212, cy, LIGHT, 3), logo("redis", ax + 224, cy - 22, 44, LIGHT)]
         # what readers pay
@@ -386,13 +386,98 @@ def cover_c(data):
     return cover_page("".join(b))
 
 
+def cover_title(line2):
+    return (text(120, 170, "One edit empties your Redis cache.", 66, FG, SANS, 800) +
+            text(120, 260, line2, 66, FG, SANS, 800) + rect(122, 300, 160, 10, AMBER, rx=5))
+
+
+def small_badges(x=1800, y=80):
+    """Smaller logos than cover A's, so the title keeps the focus."""
+    return (redis_icon(x - 260, y + 10, 84) + text(x - 218, y + 130, "Redis", 24, FG, MONO, 800, "middle") +
+            tech_icon("postgresql", x - 120, y, 104) + text(x - 68, y + 130, "PostgreSQL", 24, FG, MONO, 800, "middle"))
+
+
+def cover_page2(body):
+    return cover_page(body).replace(badges(), small_badges())
+
+
+def cover_d(data):
+    """Timeline of one edit, slowest 1% of reads per second, log scale. No solution on the cover and short labels
+    (Javlon 2026-11-30). Red only on the seconds where reads fail; phases are soft bands, icons name them."""
+    import math
+    pts = [(r["s"], r["p99_ms"], r["failed"]) for r in data["edit"]["series"]]
+    x0, x1, y0, y1 = 230, 1790, 900, 500
+    s0, s1 = pts[0][0], pts[-1][0]
+    X = lambda s: x0 + (s - s0) / (s1 - s0) * (x1 - x0)
+    Y = lambda ms: y0 - math.log10(ms) / 4 * (y0 - y1)
+    fail = [s for s, _, f in pts if f]
+    slow = [s for s, ms, f in pts if not f and ms >= 100]
+    b = [cover_title(f'Reads: 2 ms → <tspan fill="{RED}">5 s timeout</tspan>.')]
+    # phases as soft bands
+    fa, fb, sb = X(fail[0]), X(fail[-1] + 0.5), X(slow[-1] + 0.5)
+    b += [f'<rect x="{fa:.0f}" y="{y1 - 40}" width="{fb - fa:.0f}" height="{y0 - y1 + 40}" fill="{RED}" opacity="0.10"/>',
+          f'<rect x="{fb:.0f}" y="{y1 - 40}" width="{sb - fb:.0f}" height="{y0 - y1 + 40}" fill="{GRAY}" opacity="0.14"/>']
+    for ms, lab in ((1, "1 ms"), (10, "10 ms"), (100, "100 ms"), (1000, "1 s"), (10000, "10 s")):
+        b += [line(x0, Y(ms), x1, Y(ms), GRID, 2), text(x0 - 20, Y(ms) + 8, lab, 22, MUTED, MONO, 400, "end")]
+    # the story along the top: edit, readers rebuilding, the database, refilled
+    ty = y1 - 150
+    b += [icon("pencil", X(0) - 70, ty, 52, FG), text(X(0) - 14, ty + 92, "one edit", 28, FG, MONO, 700, "end"),
+          line(X(0), ty + 100, X(0), y0, LIGHT, 3, "8 8")]
+    for k in range(10):
+        b.append(person(fa + 20 + (k % 5) * 34, ty - 12 + (k // 5) * 34, 30, LIGHT))
+    b.append(text(fa + 20, ty + 92, "reads fail", 28, RED, MONO, 800))
+    mid2 = (fb + sb) / 2
+    b += [logo("postgresql-mono", mid2 - 28, ty - 4, 56, LIGHT),
+          text(mid2, ty + 92, "database busy", 28, LIGHT, MONO, 700, "middle"),
+          icon("circle-check", X(s1) - 46, ty, 52, LIGHT), text(X(s1), ty + 92, "11 s", 28, LIGHT, MONO, 700, "end")]
+    # delete on edit: area, line, dots
+    area = " ".join(f"{X(s):.1f},{Y(ms):.1f}" for s, ms, _ in pts)
+    b.append(f'<polygon points="{X(s0):.1f},{y0} {area} {X(s1):.1f},{y0}" fill="{GRAY}" opacity="0.16"/>')
+    for (sa, ma, fa_), (sb_, mb, fb_) in zip(pts, pts[1:]):
+        bad = fa_ and fb_
+        b.append(line(X(sa), Y(ma), X(sb_), Y(mb), RED if bad else LIGHT, 7 if bad else 5))
+    for s, ms, f in pts:
+        b.append(f'<circle cx="{X(s):.1f}" cy="{Y(ms):.1f}" r="{9 if f else 7}" fill="{RED if f else LIGHT}"/>')
+    b.append(text(x0, y0 + 50, f'slowest 1% of reads · {data["rps"]} reads/s', 24, MUTED, MONO, 400))
+    return cover_page2("".join(b))
+
+
+def cover_e(data):
+    """Two numbers: the cached read and the wait after one edit; the only red is the 5 s."""
+    b = [cover_title("Who pays for the refill?"),
+         text(120, 700, '2<tspan font-size="110"> ms</tspan>', 220, LIGHT, MONO, 800), text(126, 770, "cached read", 34, MUTED, MONO, 400),
+         text(780, 650, "→", 120, MUTED, SANS, 400, "middle"),
+         text(960, 700, '5<tspan font-size="110"> s</tspan>', 220, RED, MONO, 800), text(966, 770, "after one edit, then a timeout", 34, MUTED, MONO, 400),
+         text(120, 880, f'{data["rps"]} reads/s · every one of {data["pool"]} database connections busy rebuilding', 28,
+              MUTED, MONO, 400)]
+    return cover_page2("".join(b))
+
+
+def cover_f(data):
+    """To scale: a 2 ms read is a hairline next to a 5 s wait, drawn as an outline, not a red block."""
+    x0, full = 120, 1680
+    b = [cover_title(f'Reads: 2 ms → <tspan fill="{RED}">5 s timeout</tspan>.'),
+         text(x0, 520, "cached read", 30, LIGHT, MONO, 700), text(x0 + 300, 520, "2 ms", 30, LIGHT, MONO, 800),
+         rect(x0, 545, max(full * 2.2 / 5000, 4), 56, LIGHT, rx=2),
+         text(x0, 720, "after one menu edit", 30, LIGHT, MONO, 700), text(x0 + 400, 720, "5 s, then an error", 30, RED, MONO, 800),
+         rect(x0, 745, full, 56, "none", RED, rx=10, sw=4),
+         text(x0, 880, "drawn to scale · 200 reads/s · the cache rebuilt by the readers", 26, MUTED, MONO, 400)]
+    return cover_page2("".join(b))
+
+
 DIAGRAMS = {"Cache - 1 Stampede": stampede, "Cache - 2 Calendar": calendar, "Cache - 3 Who Pays": ways,
             "Cache - 1 Stampede Light": light(stampede), "Cache - 2 Calendar Light": light(calendar),
             "Cache - 3 Who Pays Light": light(ways),
-            "Cache - Cover": cover_a, "Cache - Cover Light": light(cover_a)}
+            "Cache - Cover": cover_d, "Cache - Cover Light": light(cover_d)}
 SIZES = {"Cache - Cover": (1920, 1080), "Cache - Cover Light": (1920, 1080)}
 # Cover options B (big numbers) and C (mechanism) were offered with A; Javlon picked A on 2026-11-25.
+# 2026-11-30 (Javlon): A was too red and loud; D (timeline of one edit, problem only, short labels) replaced it.
+# E and F were offered with D: COVERS=v2 python3 diagrams.py OUT_DIR
 # Render them again with: COVERS=all python3 diagrams.py OUT_DIR
+if os.environ.get("COVERS") == "v2":
+    DIAGRAMS = {f"Cache - Cover {k}{m}": (light(fn) if m else fn) for k, fn in (("D", cover_d), ("E", cover_e), ("F", cover_f))
+                for m in ("", " Light")}
+    SIZES = {name: (1920, 1080) for name in DIAGRAMS}
 if os.environ.get("COVERS") == "all":
     DIAGRAMS.update({"Cache - Cover B": cover_b, "Cache - Cover C": cover_c})
     SIZES.update({"Cache - Cover B": (1920, 1080), "Cache - Cover C": (1920, 1080)})
