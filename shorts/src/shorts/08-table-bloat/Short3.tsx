@@ -169,8 +169,8 @@ const Hook: React.FC = () => {
         </span>
       </div>
       <Sfx name="whoosh" at={2} volume={0.12} />
-      <Sfx name="impact" at={readonly} volume={0.3} />
-      <Sfx name="buzz" at={write} volume={0.25} />
+      <Sfx name="lock" at={readonly} volume={0.3} />
+      <Sfx name="error-thud" at={write} volume={0.25} />
     </>
   );
 };
@@ -207,7 +207,7 @@ const Search: React.FC = () => {
         </div>
       </div>
       <Sfx name="type" at={6} volume={0.2} />
-      <Sfx name="buzz" at={index} volume={0.25} />
+      <Sfx name="error-thud" at={index} volume={0.25} />
     </>
   );
 };
@@ -266,9 +266,9 @@ const Updates: React.FC = () => {
         <VersionRow key={s} slot={i} status={s} at={born[i]} deadAt={deadAt[i]} locked={locked} />
       ))}
       <div style={{ ...T.note, position: "absolute", left: L, top: BAND + 3 * 86 + 4, color: RED, opacity: fade(frame, running) }}>kept while the search runs</div>
-      <Sfx name="buzz" at={changing} volume={0.2} />
-      <Sfx name="buzz" at={row} volume={0.2} />
-      <Sfx name="stamp" at={running} volume={0.25} />
+      <Sfx name="row-land" at={changing} volume={0.2} />
+      <Sfx name="row-land" at={row} volume={0.2} />
+      <Sfx name="lock" at={running} volume={0.25} />
     </>
   );
 };
@@ -301,7 +301,7 @@ const Grow: React.FC = () => {
       <Title text="Nobody inserted more" />
       <Trend slot={0} at={4} label="traffic" rising={false} />
       <Trend slot={1} at={grew} label="disk used" rising />
-      <Sfx name="reveal" at={filled} volume={0.25} />
+      <Sfx name="disk" at={filled} volume={0.25} />
     </>
   );
 };
@@ -331,8 +331,8 @@ const Alter: React.FC = () => {
       <ReadOnly at={readonly} />
       <div style={{ ...T.note, position: "absolute", left: L, top: BAND + 130, color: FG, opacity: fade(frame, readonly + 4) }}>writes stop until space is freed</div>
       <Sfx name="whoosh" at={copy - 10} volume={0.15} />
-      <Sfx name="buzz" at={none} volume={0.25} />
-      <Sfx name="impact" at={readonly} volume={0.3} />
+      <Sfx name="error-thud" at={none} volume={0.25} />
+      <Sfx name="lock" at={readonly} volume={0.3} />
     </>
   );
 };
@@ -356,7 +356,7 @@ const Test: React.FC = () => {
       <div style={{ ...T.note, position: "absolute", left: L, top: BAND + 216, opacity: fade(frame, hour + 6) }}>
         one slow read · {data.updates_per_s} updates/s · 1M orders
       </div>
-      <Sfx name="reveal" at={n} volume={0.35} />
+      <Sfx name="counter" at={n} volume={0.35} />
     </>
   );
 };
@@ -388,7 +388,7 @@ const Fix: React.FC = () => {
       <Title text="The fix" />
       <Rule slot={0} at={index} text="index what the filters use" setting="CREATE INDEX … ON orders (postcode)" />
       <Rule slot={1} at={run - 20} text="stop a search after 60 s" setting="statement_timeout = 60s" />
-      <Sfx name="reveal" at={index} volume={0.25} />
+      <Sfx name="success" at={index} volume={0.25} />
       <Sfx name="stamp" at={run} volume={0.3} />
     </>
   );
