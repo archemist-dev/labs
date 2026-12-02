@@ -1,5 +1,5 @@
-// Scene 1: the cold hook. 3D, moving from frame 0: the bank card flies to the payment provider (a cloud) and its badge
-// turns green; the order service beside it (a service hexagon) gets no order, and the cable between them
+// Scene 1: the cold hook. 3D, moving from frame 0: the bank card flies to the payment provider (a service tile) and its frame
+// turns green; the order service beside it (the same tile, with a receipt) gets no order, and the cable between them
 // breaks (3,997 times in the replayed year, 11 a day: logs.json). Then the retry: one payment, two order tickets appear
 // above the order service, the second one red.
 // Scene 3: the problem. Two systems, two steps, and no transaction that covers both.
@@ -27,18 +27,18 @@ export const Hook: React.FC = () => {
   const d1 = drop(at.retry - 4);
   const d2 = drop(at.dbl - 4);
   const count = Math.round(ONCE.missing * ease(interpolate(frame, [at.n - 2, at.n + 14], [0, 1], cl)));
-  const term = P([TX, PROVIDER.top * 0.8, 0]);
+  const term = P([TX, PROVIDER.top * 0.85, 0]);
   const tray = P([OX, 0, 0.9]);
-  const trayTop = P([OX, SERVICE.ticketTop * 0.8, 0]);
+  const trayTop = P([OX, SERVICE.ticketTop * 0.85, 0]);
   const none = frame >= at.no && frame < at.retry - 4;
   const bead = frame < at.dbl - 24 ? interpolate(frame, [at.retry - 24, at.retry - 4], [0, 1], cl) : interpolate(frame, [at.dbl - 24, at.dbl - 4], [0, 1], cl);
   return (
     <Scene id="01" noFadeIn>
       <Stage pos={CAM.pos} look={CAM.look} fov={CAM.fov}>
         <pointLight position={[4, 7, 5]} intensity={18} distance={18} />
-        <Provider3D x={TX} scale={0.8} paid={paid} card={slide} />
-        <Cable3D x1={TX + 1.2} x2={OX - 0.85} y={1.2} z={0} broken={none} bead={none ? undefined : bead} color={GRAY} />
-        <Service3D x={OX} scale={0.8} state={frame < at.no ? "idle" : frame < at.retry ? "bad" : frame < at.dbl ? "ok" : "bad"} tickets={[d1, d2]} ghost={none} />
+        <Provider3D x={TX} scale={0.85} paid={paid} card={slide} />
+        <Cable3D x1={TX + 0.93} x2={OX - 0.93} y={0.92} z={0} broken={none} bead={none ? undefined : bead} color={GRAY} />
+        <Service3D x={OX} scale={0.85} state={frame < at.no ? "idle" : frame < at.retry ? "bad" : frame < at.dbl ? "ok" : "bad"} tickets={[d1, d2]} ghost={none} />
       </Stage>
       <div style={{ position: "absolute", left: term.x - 300, width: 600, top: term.y - 110, textAlign: "center", opacity: fade(frame, 22) }}>
         <Tag size={64} color={GREEN} style={{ display: "inline-block" }}>paid {BASKET}</Tag>
@@ -117,7 +117,7 @@ export const Problem: React.FC = () => {
         <Provider3D x={LX} scale={1.1} paid={frame >= at.take} card={ease(interpolate(frame, [at.take - 22, at.take], [0, 1], cl))} />
         <Service3D x={RX} scale={1.1} state={failed ? "bad" : "idle"} />
         {/* the connection between them: the message for step 2 */}
-        <Cable3D x1={LX + 1.65} x2={RX - 1.0} y={1.65} z={0} draw={ease(callP)} bead={failed ? undefined : callP * 0.5} broken={failed} />
+        <Cable3D x1={LX + 1.2} x2={RX - 1.2} y={1.19} z={0} draw={ease(callP)} bead={failed ? undefined : callP * 0.5} broken={failed} />
         {/* the transaction: wraps both for a moment, then only reaches your own side */}
         {wrap > 0 ? <Block p={[wrapX, 1.95, 0]} s={[wrapW, 4.1, 2.6]} color={brk > 0.5 ? GRAY : GREEN} glow={0.25} opacity={0.16 * wrap} /> : null}
       </Stage>
