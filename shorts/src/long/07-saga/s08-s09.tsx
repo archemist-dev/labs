@@ -5,7 +5,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { FG, GRAY, GREEN, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
-import { AMBER, Appear, BankCard, BASKET, Card, CARD_BG, Chip, cue, Down, fade, KEY, LogTable, Muted, Scene, Sounds, Tag, TerminalIcon, Ticket, Title, useWin } from "./common";
+import { AMBER, Appear, BankCard, BASKET, Card, CARD_BG, Chip, cue, Down, fade, KEY, LogTable, Muted, Scene, Sounds, Tag, ProviderIcon, Ticket, Title, useWin } from "./common";
 
 const SX = [220, 1050, 1900]; // the three steps
 const SY = 330;
@@ -80,7 +80,7 @@ export const OrderFirst: React.FC = () => {
               <Tag size={60} color={MUTED} style={{ opacity: fade(frame, at.asks) }}>→</Tag>
               <div style={{ opacity: fade(frame, at.asks) }}>
                 <Chip size={46}>
-                  <TerminalIcon size={62} card={0} />
+                  <ProviderIcon size={62} />
                   asks the provider
                 </Chip>
               </div>

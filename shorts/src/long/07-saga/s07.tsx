@@ -7,7 +7,7 @@ import { interpolate, useCurrentFrame } from "remotion";
 import { ProductionFace } from "../../components/Production";
 import { BG, FG, GRAY, GREEN, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
 import logs from "./logs.json";
-import { Appear, BASKET, Card, CARD_BG, Check, Chip, cl, Cross, cue, fade, fmt, KEY, LogTable, Muted, Num, pounds, PrinterIcon, ProcessIcon, Scene, Sounds, Tag, TerminalIcon, Title, useWin } from "./common";
+import { Appear, BASKET, Card, CARD_BG, Check, Chip, cl, Cross, cue, fade, fmt, KEY, LogTable, Muted, Num, pounds, ServiceIcon, ProcessIcon, Scene, Sounds, Tag, ProviderIcon, Title, useWin } from "./common";
 
 const MEM = logs.rows[3];
 const DUR = logs.rows[4];
@@ -155,7 +155,7 @@ export const Story: React.FC = () => {
       {/* C: rows 4 and 5 */}
       <div style={{ position: "absolute", inset: 0, opacity: C }}>
         {/* the checkout as three steps; the process that runs them */}
-        <Box left={120} top={330} w={560} title="charge" color={GREEN} icon={<TerminalIcon size={190} state="ok" />}>
+        <Box left={120} top={330} w={560} title="charge" color={GREEN} icon={<ProviderIcon size={190} state="ok" />}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 14 }}>
             <Check size={60} />
             <Tag size={52} mono>{BASKET}</Tag>
@@ -168,7 +168,7 @@ export const Story: React.FC = () => {
             order not finished
           </div>
         </Box>
-        <Box left={1660} top={330} w={780} title="create the order" color={resumed ? GREEN : GRAY} icon={<PrinterIcon size={190} print={fade(frame, at.job + 30, 16)} state={resumed ? "ok" : dead ? "dead" : "idle"} ghost={dead && !resumed} />}>
+        <Box left={1660} top={330} w={780} title="create the order" color={resumed ? GREEN : GRAY} icon={<ServiceIcon size={190} print={fade(frame, at.job + 30, 16)} state={resumed ? "ok" : dead ? "dead" : "idle"} ghost={dead && !resumed} />}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 14 }}>
             {resumed ? <Check size={60} /> : <Tag size={52} color={MUTED}>{dead ? "never ran" : "next"}</Tag>}
             {resumed ? <Tag size={46} color={GREEN}>finished by the job</Tag> : null}

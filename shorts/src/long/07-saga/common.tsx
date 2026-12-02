@@ -12,7 +12,7 @@ import timings from "./timings.json";
 
 export { AMBER, Appear, Block, Card, cl, ease, LH, LW, Muted, proj, Sfx, Stage, Stamp, Tag, Title, usePop, useT } from "../01-payload/common";
 export { BankCard, Coin } from "../../shorts/06-saga-compensation/Short3";
-export { BellIcon, Cable3D, PRINTER, Printer3D, PrinterIcon, ProcessIcon, RBox, TERMINAL, Terminal3D, TerminalIcon } from "./objects";
+export { BellIcon, Cable3D, SERVICE, Service3D, ServiceIcon, ProcessIcon, RBox, PROVIDER, Provider3D, ProviderIcon } from "./objects";
 import { Sfx as SfxOne } from "../01-payload/common";
 
 /** Several sound effects at once: [name, frame, volume]. Volumes stay low: the voice is always on top. */

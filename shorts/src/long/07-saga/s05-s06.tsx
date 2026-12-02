@@ -1,5 +1,5 @@
 // Scene 5: a timeout is a question. Two lanes (the checkout process as a window with a gear, the order service as a
-// ticket printer) with the same three messages (create order, the lost reply, the retry):
+// service hexagon) with the same three messages (create order, the lost reply, the retry):
 // without a key the retry creates a second order; with the same key it returns the first one. Then log row 3.
 // Scene 6: you can't retry a "no". What is left after the key (order rejected / process died, logs.json "left"), the
 // refund as the step that makes up for the charge, and the chain of steps that is the Saga pattern.
@@ -7,7 +7,7 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { FG, GOLD, GRAY, GREEN, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
 import logs from "./logs.json";
-import { Appear, Arrow, BankCard, BASKET, BellIcon, Card, CARD_BG, Chip, cl, Coin, Cross, cue, ease, fade, fmt, KEY, LogTable, Muted, Num, ORDER, ORDER2, PrinterIcon, ProcessIcon, Scene, Sounds, Stamp, Tag, TerminalIcon, Ticket, Title, useWin } from "./common";
+import { Appear, Arrow, BankCard, BASKET, BellIcon, Card, CARD_BG, Chip, cl, Coin, Cross, cue, ease, fade, fmt, KEY, LogTable, Muted, Num, ORDER, ORDER2, ServiceIcon, ProcessIcon, Scene, Sounds, Stamp, Tag, ProviderIcon, Ticket, Title, useWin } from "./common";
 
 const NODE_W = 300;
 const AX1 = 120 + NODE_W + 30; // arrows run between the two nodes
@@ -34,7 +34,7 @@ const Lane: React.FC<{ top: number; name: string; keyed: boolean; at: LaneAt }> 
         <ProcessIcon size={236} />
       </Node>
       <Node left={AX2} top={top} title="order service" note={keyed ? "stores the key with the order" : "creates what it is asked"} color={keyed && frame >= at.again ? GREEN : FG}>
-        <PrinterIcon size={236} print={fade(frame, at.made, 14)} dup={keyed ? 0 : fade(frame, at.again, 14)} state={frame < at.made ? "idle" : frame < at.again ? "ok" : keyed ? "ok" : "bad"} />
+        <ServiceIcon size={236} print={fade(frame, at.made, 14)} dup={keyed ? 0 : fade(frame, at.again, 14)} state={frame < at.made ? "idle" : frame < at.again ? "ok" : keyed ? "ok" : "bad"} />
       </Node>
       <Arrow x1={AX1} x2={AX2 - 30} y={top + 60} at={at.call} label={`create order${k}`} />
       <Arrow x1={AX2 - 30} x2={AX1} y={top + 150} at={at.made + 14} lostAt={at.lost} label={frame >= at.lost ? "reply lost" : "reply"} color={MUTED} />
@@ -126,7 +126,7 @@ const StepPill: React.FC<{ label: string; color?: string; dashed?: boolean; icon
     {label}
   </div>
 );
-const STEP_ICONS = [<TerminalIcon key="t" size={104} state="ok" />, <PrinterIcon key="p" size={104} print={1} state="ok" />, <BellIcon key="b" size={84} />];
+const STEP_ICONS = [<ProviderIcon key="t" size={104} state="ok" />, <ServiceIcon key="p" size={104} print={1} state="ok" />, <BellIcon key="b" size={84} />];
 
 export const NoRetry: React.FC = () => {
   const frame = useCurrentFrame();
@@ -155,7 +155,7 @@ export const NoRetry: React.FC = () => {
           </Muted>
         </Appear>
         <Appear at={at.left} style={{ left: 120, top: 420 }}>
-          <Pile title="the order service said no" n={logs.left.rejected} icon={<PrinterIcon size={250} state="bad" ghost />}>
+          <Pile title="the order service said no" n={logs.left.rejected} icon={<ServiceIcon size={250} state="bad" ghost />}>
             <div style={{ display: "flex", gap: 20, marginTop: 6 }}>
               <div style={{ opacity: fade(frame, at.item) }}>
                 <Chip size={42}>item sold out</Chip>

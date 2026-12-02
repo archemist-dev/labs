@@ -1,18 +1,18 @@
-// Scene 1: the cold hook. 3D, moving from frame 0: the card slides into the card terminal (the payment provider) and
-// its screen turns green; the ticket printer beside it (the order service) prints nothing, and the cable between them
-// breaks (3,997 times in the replayed year, 11 a day: logs.json). Then the retry: one payment, two order tickets come
-// out of the printer, the second one red.
+// Scene 1: the cold hook. 3D, moving from frame 0: the bank card flies to the payment provider (a cloud) and its badge
+// turns green; the order service beside it (a service hexagon) gets no order, and the cable between them
+// breaks (3,997 times in the replayed year, 11 a day: logs.json). Then the retry: one payment, two order tickets appear
+// above the order service, the second one red.
 // Scene 3: the problem. Two systems, two steps, and no transaction that covers both.
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { FG, GRAY, GREEN, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
 import logs from "./logs.json";
-import { Appear, BASKET, Block, Cable3D, Chip, cl, cue, ease, fade, fmt, Muted, ORDER, ORDER2, PRINTER, Printer3D, proj, Scene, Sounds, Stage, Stamp, Tag, TERMINAL, Terminal3D, Title, useWin } from "./common";
+import { Appear, BASKET, Block, Cable3D, Chip, cl, cue, ease, fade, fmt, Muted, ORDER, ORDER2, SERVICE, Service3D, proj, Scene, Sounds, Stage, Stamp, Tag, PROVIDER, Provider3D, Title, useWin } from "./common";
 
 const CAM = { pos: [1.55, 3.3, 9.6] as [number, number, number], look: [1.55, 2.05, 0] as [number, number, number], fov: 38 };
 const P = (pt: [number, number, number]) => proj(CAM.pos, CAM.look, CAM.fov, pt);
-const TX = 2.0; // the card terminal
-const OX = 5.1; // the ticket printer
+const TX = 2.3; // the payment provider
+const OX = 5.6; // the order service
 const ONCE = logs.rows[0];
 
 export const Hook: React.FC = () => {
@@ -27,18 +27,18 @@ export const Hook: React.FC = () => {
   const d1 = drop(at.retry - 4);
   const d2 = drop(at.dbl - 4);
   const count = Math.round(ONCE.missing * ease(interpolate(frame, [at.n - 2, at.n + 14], [0, 1], cl)));
-  const term = P([TX, TERMINAL.top, 0]);
+  const term = P([TX, PROVIDER.top * 0.8, 0]);
   const tray = P([OX, 0, 0.9]);
-  const trayTop = P([OX, PRINTER.ticketTop, 0]);
+  const trayTop = P([OX, SERVICE.ticketTop * 0.8, 0]);
   const none = frame >= at.no && frame < at.retry - 4;
   const bead = frame < at.dbl - 24 ? interpolate(frame, [at.retry - 24, at.retry - 4], [0, 1], cl) : interpolate(frame, [at.dbl - 24, at.dbl - 4], [0, 1], cl);
   return (
     <Scene id="01" noFadeIn>
       <Stage pos={CAM.pos} look={CAM.look} fov={CAM.fov}>
         <pointLight position={[4, 7, 5]} intensity={18} distance={18} />
-        <Terminal3D x={TX} paid={paid} card={slide} />
-        <Cable3D x1={TX + 0.95} x2={OX - 1.25} broken={none} bead={none ? undefined : bead} color={GRAY} />
-        <Printer3D x={OX} state={frame < at.no ? "idle" : frame < at.retry ? "bad" : frame < at.dbl ? "ok" : "bad"} tickets={[d1, d2]} ghost={none} />
+        <Provider3D x={TX} scale={0.8} paid={paid} card={slide} />
+        <Cable3D x1={TX + 1.2} x2={OX - 0.85} y={1.2} z={0} broken={none} bead={none ? undefined : bead} color={GRAY} />
+        <Service3D x={OX} scale={0.8} state={frame < at.no ? "idle" : frame < at.retry ? "bad" : frame < at.dbl ? "ok" : "bad"} tickets={[d1, d2]} ghost={none} />
       </Stage>
       <div style={{ position: "absolute", left: term.x - 300, width: 600, top: term.y - 110, textAlign: "center", opacity: fade(frame, 22) }}>
         <Tag size={64} color={GREEN} style={{ display: "inline-block" }}>paid {BASKET}</Tag>
@@ -114,15 +114,16 @@ export const Problem: React.FC = () => {
       <Title text="Two steps, two systems" at={0} />
       <Stage pos={CAM3.pos} look={CAM3.look} fov={CAM3.fov}>
         <pointLight position={[0, 7, 6]} intensity={16} distance={20} />
-        <Terminal3D x={LX} scale={1.12} paid={frame >= at.take} card={ease(interpolate(frame, [at.take - 22, at.take], [0, 1], cl))} />
-        <Printer3D x={RX} scale={1.2} state={failed ? "bad" : "idle"} ghost={failed} />
+        <Provider3D x={LX} scale={1.1} paid={frame >= at.take} card={ease(interpolate(frame, [at.take - 22, at.take], [0, 1], cl))} />
+        <Service3D x={RX} scale={1.1} state={failed ? "bad" : "idle"} />
         {/* the connection between them: the message for step 2 */}
-        <Cable3D x1={LX + 1.15} x2={RX - 1.55} draw={ease(callP)} bead={failed ? undefined : callP * 0.5} broken={failed} />
+        <Cable3D x1={LX + 1.65} x2={RX - 1.0} y={1.65} z={0} draw={ease(callP)} bead={failed ? undefined : callP * 0.5} broken={failed} />
         {/* the transaction: wraps both for a moment, then only reaches your own side */}
         {wrap > 0 ? <Block p={[wrapX, 1.95, 0]} s={[wrapW, 4.1, 2.6]} color={brk > 0.5 ? GRAY : GREEN} glow={0.25} opacity={0.16 * wrap} /> : null}
       </Stage>
       <div style={{ position: "absolute", left: l.x - 400, width: 800, top: l.y + 24, textAlign: "center" }}>
         <Tag size={60} style={{ display: "inline-block" }}>payment provider</Tag>
+        <Muted size={40} style={{ marginTop: 6 }}>e.g. Stripe, Adyen, PayPal</Muted>
       </div>
       <div style={{ position: "absolute", left: r.x - 400, width: 800, top: r.y + 24, textAlign: "center" }}>
         <Tag size={60} style={{ display: "inline-block" }}>order service</Tag>
