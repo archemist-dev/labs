@@ -1,5 +1,5 @@
 // Scene 5: a timeout is a question. Two lanes (the checkout process as a window with a gear, the order service as a
-// service tile with a receipt) with the same three messages (create order, the lost reply, the retry):
+// service box with the orders database) with the same three messages (create order, the lost reply, the retry):
 // without a key the retry creates a second order; with the same key it returns the first one. Then log row 3.
 // Scene 6: you can't retry a "no". What is left after the key (order rejected / process died, logs.json "left"), the
 // refund as the step that makes up for the charge, and the chain of steps that is the Saga pattern.

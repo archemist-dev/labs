@@ -1,9 +1,9 @@
 // The drawn systems of the Saga long video, each in 2D (SVG, for the lanes and the step rows) and in 3D (for the hook
 // and the two-systems scene), so a system looks the same wherever it stands:
-//   payment provider = a solid service tile with a bank card on its face (the way architecture diagrams draw a
-//                      service); its frame and a check badge turn green when the money is taken
-//   order service    = the same tile with an order receipt on its face; the order ticket appears above it, and its
-//                      frame turns red when the order fails
+//   payment provider = a box in another cloud (a cloud mark on its corner) with its transactions database inside; the
+//                      charge is a new row on that database, green when the money is taken
+//   order service    = an in-house service box (a window bar on top) with the orders database inside; a created order
+//                      is a new row on it, a duplicate a second, red row, a missing order an empty red place
 //   checkout process = a window with a gear that turns while the process lives and stops when it dies
 //   the connection   = a cable with a message travelling along it; a lost message stops and the cable breaks
 import React, { useMemo } from "react";
@@ -22,59 +22,63 @@ const STROKE = 2.6;
 // ---- 2D ---------------------------------------------------------------------------------------------------------
 
 const INK = "#e8e4dc";
-const tileLine = (s: Lamp) => (s === "ok" || s === "bad" ? lampColor(s) : s === "dead" ? GRAY : LIGHT);
+const DISC = "#59616d";
+const boxLine = (s: Lamp) => (s === "ok" || s === "bad" ? lampColor(s) : s === "dead" ? GRAY : LIGHT);
 
-/** The payment provider: a service tile with a bank card on it. `state` colours the frame and the badge. */
+/** One row of a database drawn as a cylinder slice: the band from `y` down `h`, with its top face. */
+const Slice: React.FC<{ cx: number; rx: number; ry: number; y: number; h: number; fill: string; opacity?: number; dashed?: boolean }> = ({ cx, rx, ry, y, h, fill, opacity = 1, dashed }) => {
+  const d = `M${cx - rx} ${y} V${y + h} A${rx} ${ry} 0 0 0 ${cx + rx} ${y + h} V${y} A${rx} ${ry} 0 0 0 ${cx - rx} ${y} Z`;
+  if (dashed) return <path d={d} fill="none" stroke={fill} strokeWidth={2} strokeDasharray="5 4" />;
+  return (
+    <g opacity={opacity}>
+      <path d={d} fill={fill} stroke={BODY} strokeWidth={1.6} />
+      <ellipse cx={cx} cy={y} rx={rx} ry={ry} fill={fill} stroke={BODY} strokeWidth={1.6} />
+      <ellipse cx={cx} cy={y} rx={rx} ry={ry} fill="#ffffff" opacity={0.16} />
+    </g>
+  );
+};
+
+/** The cloud mark alone, for the corner of the 3D provider box (a flat label over the stage). */
+export const CloudMark: React.FC<{ size?: number; color?: string }> = ({ size = 110, color = LIGHT }) => (
+  <svg width={size} height={size * 0.62} viewBox="4 6 44 27" style={{ display: "block", overflow: "visible" }}>
+    <path d="M17 30 a9 9 0 0 1 1 -17.8 a12.5 12.5 0 0 1 23.6 1.6 a8.2 8.2 0 0 1 0.4 16.2 Z" fill={GLASS} stroke={color} strokeWidth={STROKE} strokeLinejoin="round" />
+  </svg>
+);
+
+/** The payment provider: a box in another cloud with the transactions database inside. `state` colours the frame and
+ * the newest row (the charge). */
 export const ProviderIcon: React.FC<{ size?: number; state?: Lamp; style?: React.CSSProperties }> = ({ size = 220, state = "idle", style }) => {
-  const c = lampColor(state);
   const lit = state === "ok" || state === "bad";
+  const line = boxLine(state);
   return (
     <svg width={size} height={size} viewBox="0 0 120 120" style={{ flexShrink: 0, overflow: "visible", ...style }}>
-      <rect x={10} y={10} width={100} height={100} rx={22} fill={BODY} stroke={tileLine(state)} strokeWidth={STROKE + 0.6} />
-      {/* the bank card */}
-      <rect x={27} y={39} width={66} height={43} rx={6} fill={INK} />
-      <rect x={27} y={49} width={66} height={9} fill={BODY} />
-      <rect x={34} y={66} width={15} height={9} rx={2} fill="#8d939c" />
-      <rect x={56} y={69} width={28} height={4} rx={2} fill="#8d939c" />
-      {/* the status badge */}
-      {lit ? <circle cx={98} cy={98} r={15} fill={c} stroke={GLASS} strokeWidth={3} /> : null}
-      {state === "ok" ? <path d="M90.5 98 L96 103.5 L106 92" fill="none" stroke="#12251a" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" /> : null}
-      {state === "bad" ? <path d="M92 92 L104 104 M104 92 L92 104" fill="none" stroke="#2a1214" strokeWidth={4} strokeLinecap="round" /> : null}
+      <rect x={8} y={18} width={104} height={96} rx={12} fill={BODY} stroke={line} strokeWidth={STROKE} />
+      {/* the cloud mark: this box is in the cloud of another company */}
+      <path d="M17 30 a9 9 0 0 1 1 -17.8 a12.5 12.5 0 0 1 23.6 1.6 a8.2 8.2 0 0 1 0.4 16.2 Z" fill={GLASS} stroke={line} strokeWidth={STROKE} strokeLinejoin="round" />
+      <Slice cx={62} rx={29} ry={8} y={78} h={15} fill={DISC} />
+      <Slice cx={62} rx={29} ry={8} y={63} h={15} fill={DISC} />
+      <Slice cx={62} rx={29} ry={8} y={48} h={15} fill={lit ? lampColor(state) : "#8d939c"} />
     </svg>
   );
 };
 
-const RECEIPT = (x: number, y: number, w: number, h: number) => {
-  const k = w / 6;
-  let d = `M${x} ${y + 3} Q${x} ${y} ${x + 3} ${y} H${x + w - 3} Q${x + w} ${y} ${x + w} ${y + 3} V${y + h}`;
-  for (let i = 0; i < 6; i++) d += ` L${(x + w - k * (i + 0.5)).toFixed(2)} ${y + h - (i % 2 ? 0 : 5)} L${(x + w - k * (i + 1)).toFixed(2)} ${y + h}`;
-  return d + " Z";
-};
-
-/** The order service: a service tile with an order receipt on it. `print` (0..1) brings the order ticket up above
- * it; `dup` (0..1) a second, red one; `ghost` marks the place of the order that was never made. */
+/** The order service: an in-house service box with the orders database inside. `print` (0..1) adds the order as a
+ * new row; `dup` (0..1) a second, red row; `ghost` marks the place of the order that was never made. */
 export const ServiceIcon: React.FC<{ size?: number; state?: Lamp; print?: number; dup?: number; ghost?: boolean; style?: React.CSSProperties }> = ({ size = 220, state = "idle", print = 0, dup = 0, ghost, style }) => {
-  const ticket = (x: number, w: number, p: number, fill: string, ink: string) =>
-    p > 0.02 ? (
-      <g opacity={p} transform={`translate(0 ${(1 - p) * 12})`}>
-        <rect x={x} y={0} width={w} height={32} rx={3.5} fill={fill} />
-        <rect x={x + 5} y={7} width={w - 10} height={3.4} rx={1.7} fill={ink} />
-        <rect x={x + 5} y={15} width={(w - 10) * 0.6} height={3.4} rx={1.7} fill={ink} />
-        <rect x={x + 5} y={23} width={(w - 10) * 0.8} height={3.4} rx={1.7} fill={ink} />
-      </g>
-    ) : null;
-  const two = dup > 0.02;
+  const line = boxLine(state);
+  const dead = state === "dead";
   return (
     <svg width={size} height={size} viewBox="0 0 120 120" style={{ flexShrink: 0, overflow: "visible", ...style }}>
-      {ghost ? <rect x={39} y={0} width={42} height={32} rx={3.5} fill="none" stroke={RED} strokeWidth={2} strokeDasharray="5 4" /> : null}
-      {ticket(two ? 18 : 39, two ? 40 : 42, print, PAPER, "#8a8f98")}
-      {ticket(62, 40, dup, "#f0b9bb", RED)}
-      <rect x={22} y={40} width={76} height={76} rx={17} fill={BODY} stroke={tileLine(state)} strokeWidth={STROKE + 0.4} />
-      {/* the order receipt */}
-      <path d={RECEIPT(42, 52, 36, 52)} fill={state === "dead" ? "#8d939c" : INK} />
-      <rect x={48} y={61} width={24} height={4} rx={2} fill="#6f757e" />
-      <rect x={48} y={70} width={16} height={4} rx={2} fill="#6f757e" />
-      <rect x={48} y={79} width={20} height={4} rx={2} fill="#6f757e" />
+      <rect x={8} y={8} width={104} height={106} rx={12} fill={BODY} stroke={line} strokeWidth={STROKE} />
+      <line x1={8} y1={25} x2={112} y2={25} stroke={line} strokeWidth={1.6} opacity={0.6} />
+      {[0, 1, 2].map((k) => (
+        <circle key={k} cx={19 + k * 9} cy={16.5} r={2.6} fill={dead ? GRAY : MUTED} />
+      ))}
+      <Slice cx={60} rx={28} ry={7} y={90} h={13} fill={dead ? "#3a3f47" : DISC} />
+      <Slice cx={60} rx={28} ry={7} y={77} h={13} fill={dead ? "#3a3f47" : DISC} />
+      {ghost ? <Slice cx={60} rx={28} ry={7} y={64} h={13} fill={RED} dashed /> : null}
+      {print > 0.02 ? <Slice cx={60} rx={28} ry={7} y={64 - (1 - print) * 10} h={13} fill={state === "ok" ? GREEN : INK} opacity={print} /> : null}
+      {dup > 0.02 ? <Slice cx={60} rx={28} ry={7} y={51 - (1 - dup) * 10} h={13} fill={RED} opacity={dup} /> : null}
     </svg>
   );
 };
@@ -130,92 +134,70 @@ export const RBox: React.FC<{ p: [number, number, number]; s: [number, number, n
   );
 };
 
-/** World heights on the provider tile, for flat labels and the cable (multiply by `scale`). */
-export const PROVIDER = { top: 2.2, midY: 1.08, half: 1.06 };
+/** World sizes of a system box (multiply by `scale`): the top of its frame, half its width, the height of the
+ * cable, and the top-left corner of the frame for a small flat label. */
+export const PROVIDER = { top: 2.8, midY: 0.75, half: 1.25 };
+export const SERVICE = { top: 2.8, midY: 0.75, half: 1.25, ticketY: 2.0, ticketTop: 2.8 };
 
-const TILE = "#3a414c";
-const FACE = "#262b32";
-const INK3 = "#e8e4dc";
+const BAR = 0.07;
+const ROW_H = 0.36;
 
-/** The body both systems share: a solid tile that stands on the floor, a frame in the state colour behind it and a
- * darker face plate for the glyph. */
-const Tile3D: React.FC<{ line: string; lit: boolean }> = ({ line, lit }) => (
-  <group>
-    <RBox p={[0, 1.08, -0.08]} s={[2.16, 2.16, 0.44]} r={0.3} color={line} glow={lit ? 0.7 : 0.12} rough={0.4} />
-    <RBox p={[0, 1.08, 0]} s={[2.0, 2.0, 0.56]} r={0.26} color={TILE} glow={0.08} />
-    <RBox p={[0, 1.08, 0.27]} s={[1.72, 1.72, 0.04]} r={0.02} color={FACE} glow={0.02} rough={0.7} />
-  </group>
+/** The box a system lives in: a floor plate and an upright frame behind the database. `bar` adds a solid window bar
+ * on top (an in-house service). */
+const Zone3D: React.FC<{ line: string; lit: boolean; bar?: boolean }> = ({ line, lit, bar }) => {
+  const g = lit ? 0.7 : 0.14;
+  return (
+    <group>
+      <RBox p={[0, 0.05, 0]} s={[2.5, 0.1, 1.3]} r={0.04} color="#2b3038" glow={0.04} />
+      <RBox p={[0, 1.45, -0.52]} s={[2.5, 2.7, 0.04]} r={0.02} color="#3a414c" glow={0.03} opacity={0.38} />
+      <RBox p={[-1.25, 1.45, -0.5]} s={[BAR, 2.7, BAR]} r={0.02} color={line} glow={g} />
+      <RBox p={[1.25, 1.45, -0.5]} s={[BAR, 2.7, BAR]} r={0.02} color={line} glow={g} />
+      <RBox p={[0, 2.8, -0.5]} s={[2.5 + BAR, BAR, BAR]} r={0.02} color={line} glow={g} />
+      <RBox p={[0, 0.1, -0.5]} s={[2.5 + BAR, BAR, BAR]} r={0.02} color={line} glow={g} />
+      {bar ? <RBox p={[0, 2.62, -0.5]} s={[2.5, 0.3, 0.06]} r={0.02} color={line} glow={g * 0.6} opacity={0.55} /> : null}
+    </group>
+  );
+};
+
+/** One row of a database: a disc. `i` is its place from the bottom; `drop` (0..1) lowers it into place. */
+const Row3D: React.FC<{ i: number; color: string; glow?: number; drop?: number; opacity?: number }> = ({ i, color, glow = 0.08, drop = 1, opacity = 1 }) => (
+  <mesh position={[0, 0.1 + ROW_H * (i + 0.5) + (1 - drop) * 0.9, 0]}>
+    <cylinderGeometry args={[0.72, 0.72, ROW_H * 0.86, 56]} />
+    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={0.45} metalness={0.1} transparent={opacity < 1} opacity={opacity} />
+  </mesh>
 );
 
-/** The payment provider in 3D: a service tile with the bank card on its face. The card flies in from the left and
- * lands on the face as `card` goes 0..1; the frame turns green and a check badge appears when `paid`. */
+/** The payment provider in 3D: a box in another cloud with the transactions database inside. The bank card flies in
+ * from the left as `card` goes 0..1; when `paid`, the charge is a new green row on the database. */
 export const Provider3D: React.FC<{ x: number; z?: number; scale?: number; paid?: boolean; card?: number; showCard?: boolean }> = ({ x, z = 0, scale = 1, paid, card = 1, showCard = true }) => (
   <group position={[x, 0, z]} scale={scale}>
-    <Tile3D line={paid ? GREEN : "#8d939c"} lit={!!paid} />
-    {/* the place of the card on the face */}
-    <RBox p={[0, 1.08, 0.3]} s={[1.3, 0.84, 0.02]} r={0.01} color="#3a414c" glow={0.02} />
-    {showCard ? (
-      <group position={[-3.0 + 3.0 * card, 1.08, 0.34]}>
-        <RBox p={[0, 0, 0]} s={[1.3, 0.84, 0.05]} r={0.02} color={INK3} glow={0.18} />
+    <Zone3D line={paid ? GREEN : "#8d939c"} lit={!!paid} />
+    <Row3D i={0} color="#59616d" />
+    <Row3D i={1} color="#59616d" />
+    <Row3D i={2} color="#6b7480" />
+    {paid ? <Row3D i={3} color={GREEN} glow={0.75} /> : null}
+    {showCard && !paid ? (
+      <group position={[-3.2 + 3.2 * card, 1.75, 0.2]} scale={1 - 0.35 * card}>
+        <RBox p={[0, 0, 0]} s={[1.3, 0.84, 0.05]} r={0.02} color="#e8e4dc" glow={0.18} />
         <RBox p={[0, 0.17, 0.03]} s={[1.3, 0.16, 0.02]} r={0.005} color="#3a414c" glow={0} />
         <RBox p={[-0.36, -0.17, 0.03]} s={[0.3, 0.19, 0.02]} r={0.01} color="#8d939c" glow={0.04} />
-        <RBox p={[0.24, -0.17, 0.03]} s={[0.5, 0.07, 0.02]} r={0.01} color="#8d939c" glow={0.04} />
-      </group>
-    ) : null}
-    {paid ? (
-      <group position={[0.92, 0.42, 0.36]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.33, 0.33, 0.08, 40]} />
-          <meshStandardMaterial color={GREEN} emissive={GREEN} emissiveIntensity={0.9} roughness={0.3} />
-        </mesh>
-        <group position={[0, 0, 0.06]}>
-          <mesh position={[-0.11, -0.05, 0]} rotation={[0, 0, -Math.PI / 4]}>
-            <boxGeometry args={[0.18, 0.07, 0.02]} />
-            <meshBasicMaterial color="#12251a" />
-          </mesh>
-          <mesh position={[0.05, 0.01, 0]} rotation={[0, 0, Math.PI / 3.6]}>
-            <boxGeometry args={[0.34, 0.07, 0.02]} />
-            <meshBasicMaterial color="#12251a" />
-          </mesh>
-        </group>
       </group>
     ) : null}
   </group>
 );
 
-/** World heights on the order service (multiply by `scale`): its top, its middle, and the order ticket above it. */
-export const SERVICE = { top: 2.2, midY: 1.08, half: 1.06, ticketY: 2.78, ticketTop: 3.16 };
-
-/** The order service in 3D: the same tile with an order receipt on its face. `tickets` are how far each order ticket
- * has come up (0..1), left to right; the second one is the duplicate (red). `ghost` shows the place of the order that
- * was never made. */
+/** The order service in 3D: an in-house service box with the orders database inside. `tickets` are how far each new
+ * order row has dropped into place (0..1); the second one is the duplicate (red). `ghost` shows the empty place of
+ * the order that was never made. */
 export const Service3D: React.FC<{ x: number; z?: number; scale?: number; state?: Lamp; tickets?: number[]; ghost?: boolean }> = ({ x, z = 0, scale = 1, state = "idle", tickets = [], ghost }) => {
   const lit = state === "ok" || state === "bad";
-  const n = tickets.filter((t) => t > 0.01).length;
-  const w = n > 1 ? 0.86 : 1.0;
   return (
     <group position={[x, 0, z]} scale={scale}>
-      {tickets.map((t, i) => {
-        if (t <= 0.01) return null;
-        const px = n > 1 ? -0.5 + i * 1.0 : 0;
-        const dup = i > 0;
-        const o = Math.min(1, t * 2.5);
-        return (
-          <group key={i} position={[px, 2.1 + 0.68 * t, 0]}>
-            <RBox p={[0, 0, 0]} s={[w, 0.76, 0.05]} r={0.02} color={dup ? RED : PAPER} glow={dup ? 0.35 : 0.12} opacity={o} />
-            <RBox p={[0, 0.17, 0.03]} s={[w * 0.7, 0.075, 0.02]} r={0.01} color={dup ? "#5a1c1f" : "#8a8f98"} glow={0} opacity={o} />
-            <RBox p={[-w * 0.12, -0.05, 0.03]} s={[w * 0.46, 0.075, 0.02]} r={0.01} color={dup ? "#5a1c1f" : "#8a8f98"} glow={0} opacity={o} />
-          </group>
-        );
-      })}
-      {ghost ? <RBox p={[0, 2.78, 0]} s={[1.0, 0.76, 0.05]} r={0.02} color={RED} glow={0.5} opacity={0.22} /> : null}
-      <Tile3D line={lit ? lampColor(state) : "#8d939c"} lit={lit} />
-      {/* the order receipt */}
-      <RBox p={[0, 1.08, 0.31]} s={[0.92, 1.26, 0.04]} r={0.02} color={INK3} glow={0.16} />
-      <RBox p={[0, 1.42, 0.34]} s={[0.62, 0.09, 0.02]} r={0.01} color="#6f757e" glow={0} />
-      <RBox p={[-0.1, 1.19, 0.34]} s={[0.42, 0.09, 0.02]} r={0.01} color="#6f757e" glow={0} />
-      <RBox p={[-0.05, 0.96, 0.34]} s={[0.52, 0.09, 0.02]} r={0.01} color="#6f757e" glow={0} />
-      <RBox p={[0.16, 0.7, 0.34]} s={[0.3, 0.11, 0.02]} r={0.01} color="#3a414c" glow={0} />
+      <Zone3D line={lit ? lampColor(state) : "#8d939c"} lit={lit} bar />
+      <Row3D i={0} color="#59616d" />
+      <Row3D i={1} color="#59616d" />
+      {ghost ? <Row3D i={2} color={RED} glow={0.5} opacity={0.24} /> : null}
+      {tickets.map((t, i) => (t > 0.01 ? <Row3D key={i} i={2 + i} color={i > 0 ? RED : PAPER} glow={i > 0 ? 0.4 : 0.16} drop={t} opacity={Math.min(1, t * 2.5)} /> : null))}
     </group>
   );
 };
