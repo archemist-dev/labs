@@ -165,14 +165,17 @@ export const Questions: React.FC = () => {
           3 or more
         </Line>
         <Line at={at.three + 14} color={GREEN}>one place in charge of the steps</Line>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 26 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 22 }}>
           <Appear at={at.table} style={{ position: "relative" }}>
-            <Chip size={42}>a saga table</Chip>
+            <Chip size={36}>a saga table</Chip>
           </Appear>
           <Appear at={at.engine} style={{ position: "relative" }}>
-            <Chip size={42}>a workflow engine</Chip>
+            <Chip size={36}>a workflow engine</Chip>
           </Appear>
         </div>
+        <Appear at={at.engine + 8} style={{ position: "relative", marginTop: 10 }}>
+          <Muted size={34}>e.g. Temporal, Cadence</Muted>
+        </Appear>
       </QCard>
       <Sounds list={[["whoosh", at.q1, 0.22], ["buzz", at.not, 0.2], ["whoosh", at.q2, 0.22], ["chime", at.yes, 0.25], ["whoosh", at.q3, 0.22], ["pop", at.two, 0.2], ["pop", at.three, 0.2]]} />
     </Scene>
