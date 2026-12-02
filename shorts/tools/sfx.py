@@ -101,8 +101,59 @@ def slap():
     return 0.8 * bandnoise(n, 300, 4000) * np.exp(-np.arange(n) / SR / 0.02)
 
 
+# ---- added for the Saga long video (appended after the first nine, so those stay byte-identical) -----------------
+
+def chime():
+    """A payment approved: two soft rising notes."""
+    x = t(0.55)
+    out = np.zeros(len(x))
+    for f, start in ((1047, 0.0), (1568, 0.13)):
+        n = len(x) - int(start * SR)
+        y = t(n / SR)[:n]
+        note = (np.sin(2 * np.pi * f * y) + 0.3 * np.sin(2 * np.pi * 2 * f * y)) * env(n, 0.004, 0.14)
+        out[int(start * SR):int(start * SR) + n] += note
+    return 0.5 * out
+
+
+def coin():
+    """A coin: a short metallic ping with a faint second bounce."""
+    x = t(0.6)
+    ring = sum(a * np.sin(2 * np.pi * f * x) for f, a in ((2217, 0.5), (3323, 0.35), (5290, 0.2)))
+    hit = ring * env(len(x), 0.001, 0.09)
+    d = int(0.11 * SR)
+    hit[d:] += 0.35 * (ring * env(len(x), 0.001, 0.06))[:-d]
+    return 0.5 * hit
+
+
+def printer():
+    """A ticket printing: a short run of soft mechanical steps."""
+    n = int(0.5 * SR)
+    x = np.arange(n) / SR
+    steps = (np.sin(2 * np.pi * 34 * x) > 0).astype(float)
+    body = bandnoise(n, 900, 4200) * lowpass(steps, 900)
+    hum = 0.25 * np.sin(2 * np.pi * 180 * x)
+    shape = np.minimum(1, x / 0.03) * np.minimum(1, (x[-1] - x) / 0.08)
+    return 0.6 * (body + hum) * shape
+
+
+def pop():
+    """A small soft pop for a label or a chip that appears."""
+    x = t(0.12)
+    sweep = np.sin(2 * np.pi * np.cumsum(np.linspace(520, 880, len(x))) / SR)
+    return 0.5 * sweep * env(len(x), 0.003, 0.03)
+
+
+def powerdown():
+    """A process dying: a tone that falls and fades."""
+    x = t(0.8)
+    f = 330 * np.exp(-x / 0.35) + 45
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(2 * np.pi * np.cumsum(2 * f) / SR)
+    return 0.5 * lowpass(tone, 1800) * env(len(x), 0.01, 0.3)
+
+
 EFFECTS = {"impact": impact, "whoosh": whoosh, "stamp": stamp, "reveal": reveal, "buzz": buzz,
-           "alarm": alarm, "type": typing, "cricket": cricket, "slap": slap}
+           "alarm": alarm, "type": typing, "cricket": cricket, "slap": slap,
+           "chime": chime, "coin": coin, "print": printer, "pop": pop, "powerdown": powerdown}
 
 OUT.mkdir(parents=True, exist_ok=True)
 for name, fn in EFFECTS.items():
