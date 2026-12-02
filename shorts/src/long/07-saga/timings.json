@@ -3935,8 +3935,8 @@
  },
  "09": {
   "audio": null,
-  "seconds": 32.71,
-  "frames": 1012,
+  "seconds": 33.46,
+  "frames": 1034,
   "words": [
    {
     "w": "Three",
@@ -4354,9 +4354,19 @@
     "end": 32.12
    },
    {
-    "w": "engine.",
+    "w": "engine,",
     "start": 32.17,
     "end": 32.44
+   },
+   {
+    "w": "like",
+    "start": 32.59,
+    "end": 32.87
+   },
+   {
+    "w": "Temporal.",
+    "start": 32.92,
+    "end": 33.19
    }
   ]
  },

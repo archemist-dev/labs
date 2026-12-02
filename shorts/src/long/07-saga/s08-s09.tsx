@@ -137,7 +137,7 @@ export const Questions: React.FC = () => {
   const c = (w: string, n = 1) => cue("09", w, n);
   const at = {
     q1: c("Two-phase"), not: c("Not"), join: c("join"), q2: c("Hold"), yes: c("Yes,"), rel: c("releases"), many: c("many"),
-    q3: c("Events,"), two: c("two"), three: c("three", 2), table: c("table,"), engine: c("workflow"),
+    q3: c("Events,"), two: c("two"), three: c("three", 2), table: c("table,"), engine: c("workflow"), temporal: c("Temporal."),
   };
   return (
     <Scene id="09">
@@ -173,7 +173,7 @@ export const Questions: React.FC = () => {
             <Chip size={36}>a workflow engine</Chip>
           </Appear>
         </div>
-        <Appear at={at.engine + 8} style={{ position: "relative", marginTop: 10 }}>
+        <Appear at={at.temporal - 4} style={{ position: "relative", marginTop: 10 }}>
           <Muted size={34}>e.g. Temporal, Cadence</Muted>
         </Appear>
       </QCard>
