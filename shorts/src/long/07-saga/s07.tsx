@@ -7,7 +7,7 @@ import { interpolate, useCurrentFrame } from "remotion";
 import { ProductionFace } from "../../components/Production";
 import { BG, FG, GRAY, GREEN, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
 import logs from "./logs.json";
-import { Appear, BASKET, Card, CARD_BG, Check, Chip, cl, Cross, cue, fade, fmt, KEY, LogTable, Muted, Num, pounds, Scene, Sfx, Tag, Title, useWin } from "./common";
+import { Appear, BASKET, Card, CARD_BG, Check, Chip, cl, Cross, cue, fade, fmt, KEY, LogTable, Muted, Num, pounds, PrinterIcon, ProcessIcon, Scene, Sounds, Tag, TerminalIcon, Title, useWin } from "./common";
 
 const MEM = logs.rows[3];
 const DUR = logs.rows[4];
@@ -21,10 +21,14 @@ const REPORT: [string, number, string | null][] = [
   ["c45", 1947, "#1044"],
 ];
 
-const Box: React.FC<{ left: number; top: number; w: number; title: string; color?: string; children?: React.ReactNode; dark?: boolean }> = ({ left, top, w, title, color = LIGHT, children, dark }) => (
-  <div style={{ position: "absolute", left, top, width: w, height: 250, boxSizing: "border-box", borderRadius: 28, border: `5px solid ${color}`, background: dark ? "#15171a" : CARD_BG, padding: "24px 30px", opacity: dark ? 0.75 : 1 }}>
-    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 54, color: dark ? MUTED : FG }}>{title}</div>
-    {children}
+/** A step of the checkout: the drawn system that runs it, its name and its state. */
+const Box: React.FC<{ left: number; top: number; w: number; title: string; color?: string; children?: React.ReactNode; dark?: boolean; icon: React.ReactNode }> = ({ left, top, w, title, color = LIGHT, children, dark, icon }) => (
+  <div style={{ position: "absolute", left, top, width: w, height: 250, boxSizing: "border-box", borderRadius: 28, border: `5px solid ${color}`, background: dark ? "#15171a" : CARD_BG, padding: "20px 26px", display: "flex", alignItems: "center", gap: 24 }}>
+    {icon}
+    <div>
+      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 54, color: dark ? MUTED : FG, whiteSpace: "nowrap" }}>{title}</div>
+      {children}
+    </div>
   </div>
 );
 
@@ -151,20 +155,23 @@ export const Story: React.FC = () => {
       {/* C: rows 4 and 5 */}
       <div style={{ position: "absolute", inset: 0, opacity: C }}>
         {/* the checkout as three steps; the process that runs them */}
-        <Box left={120} top={330} w={560} title="charge" color={GREEN}>
+        <Box left={120} top={330} w={560} title="charge" color={GREEN} icon={<TerminalIcon size={190} state="ok" />}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 14 }}>
             <Check size={60} />
             <Tag size={52} mono>{BASKET}</Tag>
           </div>
         </Box>
-        <Box left={790} top={330} w={760} title="the process" color={dead && !resumed ? RED : LIGHT} dark={dead}>
-          <div style={{ marginTop: 14, opacity: saved ? 0.25 : lostNote, fontFamily: MONO, fontWeight: 700, fontSize: 42, color: FG, padding: "10px 18px", borderRadius: 12, border: `3px dashed ${LIGHT}`, display: "inline-block" }}>in memory: paid · order not finished</div>
-          {dead ? <div style={{ position: "absolute", right: 26, top: 22 }}><Cross size={70} /></div> : null}
+        <Box left={790} top={330} w={760} title="the process" color={dead && !resumed ? RED : LIGHT} dark={dead && !resumed} icon={<ProcessIcon size={190} alive={!dead || resumed} />}>
+          <div style={{ marginTop: 10, opacity: saved ? 0.25 : lostNote, fontFamily: MONO, fontWeight: 700, fontSize: 36, lineHeight: 1.3, color: FG, padding: "8px 16px", borderRadius: 12, border: `3px dashed ${LIGHT}`, display: "inline-block", whiteSpace: "nowrap" }}>
+            in memory: paid ·
+            <br />
+            order not finished
+          </div>
         </Box>
-        <Box left={1660} top={330} w={780} title="create the order" color={resumed ? GREEN : GRAY}>
+        <Box left={1660} top={330} w={780} title="create the order" color={resumed ? GREEN : GRAY} icon={<PrinterIcon size={190} print={fade(frame, at.job + 30, 16)} state={resumed ? "ok" : dead ? "dead" : "idle"} ghost={dead && !resumed} />}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 14 }}>
             {resumed ? <Check size={60} /> : <Tag size={52} color={MUTED}>{dead ? "never ran" : "next"}</Tag>}
-            {resumed ? <Tag size={52} color={GREEN}>finished by the job</Tag> : null}
+            {resumed ? <Tag size={46} color={GREEN}>finished by the job</Tag> : null}
           </div>
         </Box>
         <Appear at={at.nothing} until={at.write - 4} style={{ left: 520, top: 610 }}>
@@ -212,11 +219,14 @@ export const Story: React.FC = () => {
           </div>
         </Appear>
       </div>
-      <Sfx name="buzz" from={at.failed} volume={0.25} />
-      <Sfx name="buzz" from={at.prod + 10} volume={0.3} />
-      <Sfx name="type" from={at.row4 - 10} volume={0.3} />
-      <Sfx name="type" from={at.row5 - 10} volume={0.3} />
-      <Sfx name="reveal" from={at.zero} volume={0.4} />
+      <Sounds
+        list={[
+          ["chime", at.hook, 0.3], ["buzz", at.failed, 0.25], ["pop", at.hand - 20, 0.2], ["alarm", at.missed, 0.16], ["type", at.fin - 10, 0.25],
+          ["whoosh", at.fix - 6, 0.25], ["pop", at.key, 0.25], ["coin", at.refund, 0.25], ["slap", at.prod, 0.3], ["buzz", at.prod + 10, 0.3],
+          ["whoosh", at.replay - 6, 0.25], ["type", at.row4 - 10, 0.3], ["powerdown", at.died, 0.4], ["cricket", at.nothing, 0.25],
+          ["pop", at.table - 20, 0.25], ["chime", at.job + 30, 0.3], ["print", at.job + 30, 0.25], ["type", at.row5 - 10, 0.3], ["reveal", at.zero, 0.4], ["coin", at.price, 0.25],
+        ]}
+      />
     </Scene>
   );
 };

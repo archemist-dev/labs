@@ -12,6 +12,17 @@ import timings from "./timings.json";
 
 export { AMBER, Appear, Block, Card, cl, ease, LH, LW, Muted, proj, Sfx, Stage, Stamp, Tag, Title, usePop, useT } from "../01-payload/common";
 export { BankCard, Coin } from "../../shorts/06-saga-compensation/Short3";
+export { BellIcon, Cable3D, PRINTER, Printer3D, PrinterIcon, ProcessIcon, RBox, TERMINAL, Terminal3D, TerminalIcon } from "./objects";
+import { Sfx as SfxOne } from "../01-payload/common";
+
+/** Several sound effects at once: [name, frame, volume]. Volumes stay low: the voice is always on top. */
+export const Sounds: React.FC<{ list: [string, number, number?][] }> = ({ list }) => (
+  <>
+    {list.map(([name, from, volume], i) => (
+      <SfxOne key={`${name}${i}`} name={name} from={from} volume={volume ?? 0.3} />
+    ))}
+  </>
+);
 
 type Word = { w: string; start: number; end: number };
 const T = timings as unknown as Record<string, { audio: string | null; seconds: number; frames: number; words: Word[] }>;
@@ -81,7 +92,8 @@ export const Chip: React.FC<{ children: React.ReactNode; color?: string; size?: 
   <div style={{ display: "inline-flex", alignItems: "center", gap: 16, padding: `${size * 0.3}px ${size * 0.6}px`, borderRadius: size, border: `4px solid ${color}`, background: fill ?? CARD_BG, fontFamily: mono ? MONO : SANS, fontWeight: mono ? 800 : 700, fontSize: size, color: FG, whiteSpace: "nowrap", ...style }}>{children}</div>
 );
 
-/** A straight arrow that draws from (x1,y) to (x2,y) between `at` and `at + len`; `lost` (0..1) fades its far half. */
+/** A message on a connection: a dim dashed track from (x1,y) to (x2,y), and a bead that travels along it between
+ * `at` and `at + len`, leaving a solid line behind. It lands as an arrowhead; a lost message stops halfway. */
 export const Arrow: React.FC<{ x1: number; x2: number; y: number; at: number; len?: number; color?: string; label?: string; lostAt?: number; dashed?: boolean }> = ({ x1, x2, y, at, len = 36, color = LIGHT, label, lostAt, dashed }) => {
   const frame = useCurrentFrame();
   if (frame < at) return null;
@@ -94,10 +106,17 @@ export const Arrow: React.FC<{ x1: number; x2: number; y: number; at: number; le
   return (
     <div style={{ position: "absolute", left: 0, top: 0 }}>
       <svg width={2560} height={1440} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+        <line x1={x1} y1={y} x2={x2} y2={y} stroke={GRAY} strokeWidth={4} strokeLinecap="round" strokeDasharray="4 16" opacity={0.7 * fade(frame, at, 8)} />
         <line x1={x1} y1={y} x2={xe} y2={y} stroke={col} strokeWidth={8} strokeLinecap="round" strokeDasharray={dashed ? "18 16" : undefined} />
+        {!lost && p < 0.99 ? (
+          <>
+            <circle cx={xe} cy={y} r={30} fill={col} opacity={0.18} />
+            <circle cx={xe} cy={y} r={16} fill={FG} />
+          </>
+        ) : null}
         {lost ? (
           <path d={`M${xe - 22} ${y - 22} L${xe + 22} ${y + 22} M${xe + 22} ${y - 22} L${xe - 22} ${y + 22}`} stroke={RED} strokeWidth={9} strokeLinecap="round" />
-        ) : (
+        ) : p < 0.99 ? null : (
           <path d={`M${xe - dir * 26} ${y - 20} L${xe} ${y} L${xe - dir * 26} ${y + 20}`} fill="none" stroke={col} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
         )}
       </svg>

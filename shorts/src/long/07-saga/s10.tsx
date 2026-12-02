@@ -3,7 +3,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { FG, GOLD, GRAY, GREEN, LIGHT, MONO, MUTED, SANS } from "../../theme";
-import { AMBER, Appear, Block, Card, cl, cue, ease, Muted, Scene, Sfx, Stage, Tag, Title } from "./common";
+import { AMBER, Appear, Block, Card, cl, cue, ease, Muted, Scene, Sounds, Stage, Tag, Title } from "./common";
 
 const BCAM = { pos: [0, 4.6, 11.5] as [number, number, number], look: [0, 3.3, 0] as [number, number, number], fov: 38 };
 
@@ -105,7 +105,7 @@ export const Decision: React.FC = () => {
           </Card>
         </Appear>
       </div>
-      <Sfx name="reveal" from={prinAt} volume={0.4} />
+      <Sounds list={[...rows.map((r): [string, number, number] => ["pop", r.at, 0.25]), ["whoosh", tradeAt - 8, 0.25], ...costs.map((k): [string, number, number] => ["slap", k.at, 0.2]), ["reveal", prinAt, 0.4], ["pop", qAt, 0.25]]} />
     </Scene>
   );
 };

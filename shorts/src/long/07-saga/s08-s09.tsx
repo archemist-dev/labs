@@ -5,7 +5,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { FG, GRAY, GREEN, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
-import { AMBER, Appear, BankCard, BASKET, Card, CARD_BG, Chip, cue, Down, fade, KEY, LogTable, Muted, Scene, Sfx, Tag, Ticket, Title, useWin } from "./common";
+import { AMBER, Appear, BankCard, BASKET, Card, CARD_BG, Chip, cue, Down, fade, KEY, LogTable, Muted, Scene, Sounds, Tag, TerminalIcon, Ticket, Title, useWin } from "./common";
 
 const SX = [220, 1050, 1900]; // the three steps
 const SY = 330;
@@ -79,7 +79,10 @@ export const OrderFirst: React.FC = () => {
               </div>
               <Tag size={60} color={MUTED} style={{ opacity: fade(frame, at.asks) }}>→</Tag>
               <div style={{ opacity: fade(frame, at.asks) }}>
-                <Chip size={46}>asks the provider</Chip>
+                <Chip size={46}>
+                  <TerminalIcon size={62} card={0} />
+                  asks the provider
+                </Chip>
               </div>
             </div>
             <Tag size={54} color={GREEN} style={{ marginTop: 14, opacity: fade(frame, at.confirms) }}>confirms it, or cancels it</Tag>
@@ -105,8 +108,12 @@ export const OrderFirst: React.FC = () => {
           <Muted size={44} style={{ fontFamily: MONO }}>not in the test: a provider that fails</Muted>
         </Appear>
       </div>
-      <Sfx name="type" from={at.row} volume={0.3} />
-      <Sfx name="reveal" from={at.ref} volume={0.4} />
+      <Sounds
+        list={[
+          ["print", at.pending - 16, 0.3], ["pop", at.key - 30, 0.2], ["chime", at.charge, 0.3], ["stamp", at.confirm, 0.35], ["pop", at.rej, 0.25], ["powerdown", at.dies, 0.35],
+          ["pop", at.sweeper, 0.25], ["pop", at.asks, 0.2], ["chime", at.confirms, 0.25], ["whoosh", at.row - 6, 0.25], ["type", at.row, 0.3], ["reveal", at.ref, 0.4], ["pop", at.caution, 0.25],
+        ]}
+      />
     </Scene>
   );
 };
@@ -167,6 +174,7 @@ export const Questions: React.FC = () => {
           </Appear>
         </div>
       </QCard>
+      <Sounds list={[["whoosh", at.q1, 0.22], ["buzz", at.not, 0.2], ["whoosh", at.q2, 0.22], ["chime", at.yes, 0.25], ["whoosh", at.q3, 0.22], ["pop", at.two, 0.2], ["pop", at.three, 0.2]]} />
     </Scene>
   );
 };

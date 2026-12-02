@@ -5,7 +5,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { FG, GRAY, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
 import logs from "./logs.json";
-import { AMBER, Appear, BASKET, Card, Chip, cue, fade, fmt, HATCH, LogTable, Muted, Num, Scene, Sfx, Tag, Title, useWin } from "./common";
+import { AMBER, Appear, BASKET, Card, Chip, cue, fade, fmt, HATCH, LogTable, Muted, Num, Scene, Sounds, Tag, Title, useWin } from "./common";
 
 const [ONCE, RETRY] = logs.rows;
 const RT = logs.rates;
@@ -99,9 +99,13 @@ export const LabYear: React.FC = () => {
           </div>
         </Appear>
       </div>
-      <Sfx name="type" from={at.row1 - 16} volume={0.3} />
-      <Sfx name="type" from={at.row2 - 16} volume={0.3} />
-      <Sfx name="reveal" from={at.dup} volume={0.4} />
+      <Sounds
+        list={[
+          ["pop", at.day, 0.25], ["type", at.row1 - 16, 0.3], ["reveal", at.one, 0.3], ["whoosh", at.where - 6, 0.25],
+          ["pop", at.r1, 0.25], ["pop", at.r2, 0.25], ["powerdown", at.r3, 0.25], ["coin", at.r4, 0.25],
+          ["whoosh", at.now - 6, 0.25], ["type", at.row2 - 16, 0.3], ["buzz", at.dup, 0.25], ["slap", at.food, 0.3],
+        ]}
+      />
     </Scene>
   );
 };

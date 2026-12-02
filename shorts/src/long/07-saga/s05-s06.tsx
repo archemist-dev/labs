@@ -1,4 +1,5 @@
-// Scene 5: a timeout is a question. Two lanes with the same three messages (create order, the lost reply, the retry):
+// Scene 5: a timeout is a question. Two lanes (the checkout process as a window with a gear, the order service as a
+// ticket printer) with the same three messages (create order, the lost reply, the retry):
 // without a key the retry creates a second order; with the same key it returns the first one. Then log row 3.
 // Scene 6: you can't retry a "no". What is left after the key (order rejected / process died, logs.json "left"), the
 // refund as the step that makes up for the charge, and the chain of steps that is the Saga pattern.
@@ -6,17 +7,19 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { FG, GOLD, GRAY, GREEN, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
 import logs from "./logs.json";
-import { Appear, Arrow, BankCard, BASKET, Card, CARD_BG, Chip, cl, Coin, Cross, cue, ease, fade, fmt, KEY, LogTable, Muted, Num, ORDER, ORDER2, Scene, Sfx, Stamp, Tag, Ticket, Title, useWin } from "./common";
+import { Appear, Arrow, BankCard, BASKET, BellIcon, Card, CARD_BG, Chip, cl, Coin, Cross, cue, ease, fade, fmt, KEY, LogTable, Muted, Num, ORDER, ORDER2, PrinterIcon, ProcessIcon, Scene, Sounds, Stamp, Tag, TerminalIcon, Ticket, Title, useWin } from "./common";
 
-const NODE_W = 430;
+const NODE_W = 300;
 const AX1 = 120 + NODE_W + 30; // arrows run between the two nodes
 const AX2 = 1330;
-const TX = AX2 + NODE_W + 50; // tickets
+const TX = AX2 + NODE_W + 70; // tickets
 
-const Node: React.FC<{ left: number; top: number; title: string; note: string; color?: string }> = ({ left, top, title, note, color = LIGHT }) => (
-  <div style={{ position: "absolute", left, top, width: NODE_W, height: 290, boxSizing: "border-box", borderRadius: 28, border: `5px solid ${color}`, background: CARD_BG, padding: "30px 34px" }}>
-    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 52, color: FG, whiteSpace: "nowrap" }}>{title}</div>
-    <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 40, color: MUTED, marginTop: 14, whiteSpace: "pre-line", lineHeight: 1.4 }}>{note}</div>
+/** A system in a lane: the drawn object, its name under it and one line of what it does. */
+const Node: React.FC<{ left: number; top: number; title: string; note: string; color?: string; children: React.ReactNode }> = ({ left, top, title, note, color = FG, children }) => (
+  <div style={{ position: "absolute", left: left - 150, top, width: NODE_W + 300, textAlign: "center" }}>
+    <div style={{ display: "flex", justifyContent: "center", height: 236 }}>{children}</div>
+    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 50, color, whiteSpace: "nowrap", lineHeight: 1.15 }}>{title}</div>
+    <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: MUTED, whiteSpace: "nowrap", marginTop: 4 }}>{note}</div>
   </div>
 );
 
@@ -27,11 +30,15 @@ const Lane: React.FC<{ top: number; name: string; keyed: boolean; at: LaneAt }> 
   return (
     <div style={{ position: "absolute", inset: 0, opacity: fade(frame, at.show) }}>
       <Tag size={52} color={keyed ? GREEN : LIGHT} style={{ position: "absolute", left: 120, top: top - 74 }}>{name}</Tag>
-      <Node left={120} top={top} title="checkout" note={`paid ${BASKET}\nonce`} />
-      <Node left={AX2} top={top} title="order service" note={keyed ? `stores the key\nwith the order` : "creates what\nit is asked"} color={keyed && frame >= at.again ? GREEN : LIGHT} />
-      <Arrow x1={AX1} x2={AX2 - 30} y={top + 70} at={at.call} label={`create order${k}`} />
-      <Arrow x1={AX2 - 30} x2={AX1} y={top + 160} at={at.made + 14} lostAt={at.lost} label={frame >= at.lost ? "reply lost" : "reply"} color={MUTED} />
-      <Arrow x1={AX1} x2={AX2 - 30} y={top + 250} at={at.retry} label={`retry${k}`} />
+      <Node left={120} top={top} title="checkout" note={`paid ${BASKET} once`}>
+        <ProcessIcon size={236} />
+      </Node>
+      <Node left={AX2} top={top} title="order service" note={keyed ? "stores the key with the order" : "creates what it is asked"} color={keyed && frame >= at.again ? GREEN : FG}>
+        <PrinterIcon size={236} print={fade(frame, at.made, 14)} dup={keyed ? 0 : fade(frame, at.again, 14)} state={frame < at.made ? "idle" : frame < at.again ? "ok" : keyed ? "ok" : "bad"} />
+      </Node>
+      <Arrow x1={AX1} x2={AX2 - 30} y={top + 60} at={at.call} label={`create order${k}`} />
+      <Arrow x1={AX2 - 30} x2={AX1} y={top + 150} at={at.made + 14} lostAt={at.lost} label={frame >= at.lost ? "reply lost" : "reply"} color={MUTED} />
+      <Arrow x1={AX1} x2={AX2 - 30} y={top + 240} at={at.retry} label={`retry${k}`} />
       <div style={{ position: "absolute", left: TX, top: top + 10, opacity: fade(frame, at.made) }}>
         <Ticket width={300} id={ORDER} tone={keyed && frame >= at.again ? "ok" : "plain"} />
       </div>
@@ -66,9 +73,9 @@ export const Timeout: React.FC = () => {
         <Appear at={at.know} until={a1.made} style={{ left: TX, top: 440 }}>
           <Tag size={150} color={MUTED} mono>?</Tag>
         </Appear>
-        <Stamp at={at.pay} label="1 PAYMENT · 2 ORDERS" color={RED} size={46} style={{ left: TX - 10, top: 690 }} />
+        <Stamp at={at.pay} label="1 PAYMENT · 2 ORDERS" color={RED} size={44} style={{ left: TX + 70, top: 672 }} />
         <Lane top={900} name="the same key on every attempt" keyed at={a2} />
-        <Appear at={c("checkout")} style={{ left: 120, top: 1220 }}>
+        <Appear at={c("checkout")} style={{ left: 520, top: 1290 }}>
           <Chip size={48} mono color={GREEN}>
             idempotency key = the checkout id <span style={{ color: GREEN }}>{KEY}</span>
           </Chip>
@@ -91,26 +98,35 @@ export const Timeout: React.FC = () => {
           </div>
         </Appear>
       </div>
-      <Sfx name="buzz" from={a1.lost} volume={0.25} />
-      <Sfx name="stamp" from={at.pay} volume={0.5} />
-      <Sfx name="type" from={at.row} volume={0.3} />
+      <Sounds
+        list={[
+          ["whoosh", a1.call, 0.2], ["print", a1.made, 0.3], ["buzz", a1.lost, 0.25], ["cricket", at.know, 0.22], ["whoosh", a1.retry, 0.2], ["print", a1.again, 0.3], ["stamp", at.pay, 0.5],
+          ["whoosh", a2.call, 0.2], ["print", a2.made, 0.3], ["whoosh", a2.retry, 0.2], ["chime", a2.again, 0.3],
+          ["whoosh", at.row - 6, 0.25], ["type", at.row, 0.3], ["reveal", at.zero, 0.35], ["buzz", at.miss, 0.2],
+        ]}
+      />
     </Scene>
   );
 };
 
 // ---- Scene 6 ---------------------------------------------------------------------------------------------------
 
-const Pile: React.FC<{ title: string; n: number; children?: React.ReactNode; dim?: boolean }> = ({ title, n, children, dim }) => (
-  <Card color={dim ? GRAY : RED} style={{ width: 1090, height: 620, boxSizing: "border-box", opacity: dim ? 0.6 : 1 }}>
+const Pile: React.FC<{ title: string; n: number; children?: React.ReactNode; dim?: boolean; icon: React.ReactNode }> = ({ title, n, children, dim, icon }) => (
+  <Card color={dim ? GRAY : RED} style={{ position: "relative", width: 1090, height: 620, boxSizing: "border-box", opacity: dim ? 0.6 : 1 }}>
+    <div style={{ position: "absolute", right: 44, top: 96 }}>{icon}</div>
     <Tag size={60}>{title}</Tag>
     <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 190, color: dim ? LIGHT : RED, lineHeight: 1.1 }}>{fmt(n)}</div>
     {children}
   </Card>
 );
 
-const StepPill: React.FC<{ label: string; color?: string; dashed?: boolean }> = ({ label, color = LIGHT, dashed }) => (
-  <div style={{ width: 560, height: 130, boxSizing: "border-box", borderRadius: 24, border: `5px ${dashed ? "dashed" : "solid"} ${color}`, background: CARD_BG, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 800, fontSize: 54, color: FG }}>{label}</div>
+const StepPill: React.FC<{ label: string; color?: string; dashed?: boolean; icon?: React.ReactNode }> = ({ label, color = LIGHT, dashed, icon }) => (
+  <div style={{ width: 560, height: 150, boxSizing: "border-box", borderRadius: 24, border: `5px ${dashed ? "dashed" : "solid"} ${color}`, background: CARD_BG, display: "flex", alignItems: "center", justifyContent: "center", gap: 20, fontFamily: SANS, fontWeight: 800, fontSize: 48, color: FG, whiteSpace: "nowrap" }}>
+    {icon}
+    {label}
+  </div>
 );
+const STEP_ICONS = [<TerminalIcon key="t" size={104} state="ok" />, <PrinterIcon key="p" size={104} print={1} state="ok" />, <BellIcon key="b" size={84} />];
 
 export const NoRetry: React.FC = () => {
   const frame = useCurrentFrame();
@@ -139,7 +155,7 @@ export const NoRetry: React.FC = () => {
           </Muted>
         </Appear>
         <Appear at={at.left} style={{ left: 120, top: 420 }}>
-          <Pile title="the order service said no" n={logs.left.rejected}>
+          <Pile title="the order service said no" n={logs.left.rejected} icon={<PrinterIcon size={250} state="bad" ghost />}>
             <div style={{ display: "flex", gap: 20, marginTop: 6 }}>
               <div style={{ opacity: fade(frame, at.item) }}>
                 <Chip size={42}>item sold out</Chip>
@@ -157,7 +173,7 @@ export const NoRetry: React.FC = () => {
           </Pile>
         </Appear>
         <Appear at={at.left + 12} style={{ left: 1350, top: 420 }}>
-          <Pile title="the process died" n={logs.left.died} dim>
+          <Pile title="the process died" n={logs.left.died} dim icon={<ProcessIcon size={250} alive={false} />}>
             <Muted size={46} style={{ marginTop: 6 }}>after the charge · later in this video</Muted>
           </Pile>
         </Appear>
@@ -205,17 +221,17 @@ export const NoRetry: React.FC = () => {
         <div style={{ position: "absolute", left: 200, top: 420, display: "flex", alignItems: "center", gap: 40 }}>
           {["charge the card", "create the order", "notify"].map((s, i) => (
             <React.Fragment key={s}>
-              <StepPill label={s} />
+              <StepPill label={s} icon={STEP_ICONS[i]} />
               {i < 2 ? <Tag size={90} color={MUTED}>→</Tag> : null}
             </React.Fragment>
           ))}
         </div>
-        <Appear at={at.undo - 10} style={{ left: 200, top: 580 }}>
+        <Appear at={at.undo - 10} style={{ left: 200, top: 596 }}>
           <Muted size={46} style={{ width: 560, textAlign: "center" }}>can't be undone</Muted>
         </Appear>
-        <Appear at={at.makes} style={{ left: 200, top: 700 }}>
+        <Appear at={at.makes} style={{ left: 200, top: 716 }}>
           <div style={{ width: 560, textAlign: "center", fontFamily: MONO, fontWeight: 800, fontSize: 90, color: GREEN, lineHeight: 0.9 }}>↑</div>
-          <StepPill label="refund" color={GREEN} dashed />
+          <StepPill label="refund" color={GREEN} dashed icon={<Coin size={96} />} />
           <Muted size={46} style={{ width: 560, textAlign: "center", marginTop: 14 }}>its compensation</Muted>
         </Appear>
         <Appear at={at.saga} style={{ left: 960, top: 800 }}>
@@ -224,8 +240,13 @@ export const NoRetry: React.FC = () => {
           <Muted size={54} style={{ marginTop: 22 }}>steps · and a step that makes up for each one you can't undo</Muted>
         </Appear>
       </div>
-      <Sfx name="buzz" from={at.every} volume={0.25} />
-      <Sfx name="reveal" from={at.saga} volume={0.4} />
+      <Sounds
+        list={[
+          ["pop", at.left, 0.25], ["pop", at.item, 0.2], ["pop", at.slot, 0.2], ["slap", at.every, 0.22], ["slap", at.every + 16, 0.22], ["slap", at.every + 32, 0.22], ["buzz", at.every + 44, 0.25],
+          ["whoosh", at.once - 6, 0.25], ["buzz", at.roll, 0.18], ["coin", at.back - 6, 0.4], ["pop", at.comp, 0.25], ["slap", at.fail, 0.3],
+          ["whoosh", at.chain - 6, 0.25], ["coin", at.makes, 0.3], ["reveal", at.saga, 0.4],
+        ]}
+      />
     </Scene>
   );
 };

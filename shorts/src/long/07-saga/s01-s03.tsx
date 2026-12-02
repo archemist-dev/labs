@@ -1,17 +1,18 @@
-// Scene 1: the cold hook. 3D, moving from frame 0: the card slides into the payment terminal and its lamp turns
-// green; the order tray beside it stays empty (3,997 times in the replayed year, 11 a day: logs.json). Then the retry:
-// one payment, two order slabs land in the tray, the second one red.
+// Scene 1: the cold hook. 3D, moving from frame 0: the card slides into the card terminal (the payment provider) and
+// its screen turns green; the ticket printer beside it (the order service) prints nothing, and the cable between them
+// breaks (3,997 times in the replayed year, 11 a day: logs.json). Then the retry: one payment, two order tickets come
+// out of the printer, the second one red.
 // Scene 3: the problem. Two systems, two steps, and no transaction that covers both.
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { FG, GRAY, GREEN, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
 import logs from "./logs.json";
-import { Appear, BASKET, Block, Chip, cl, cue, ease, fade, fmt, Muted, ORDER, ORDER2, proj, Scene, Sfx, Stage, Stamp, Tag, Title, useWin } from "./common";
+import { Appear, BASKET, Block, Cable3D, Chip, cl, cue, ease, fade, fmt, Muted, ORDER, ORDER2, PRINTER, Printer3D, proj, Scene, Sounds, Stage, Stamp, Tag, TERMINAL, Terminal3D, Title, useWin } from "./common";
 
 const CAM = { pos: [1.55, 3.3, 9.6] as [number, number, number], look: [1.55, 2.05, 0] as [number, number, number], fov: 38 };
 const P = (pt: [number, number, number]) => proj(CAM.pos, CAM.look, CAM.fov, pt);
-const TX = 2.2; // payment terminal
-const OX = 5.0; // order tray
+const TX = 2.0; // the card terminal
+const OX = 5.1; // the ticket printer
 const ONCE = logs.rows[0];
 
 export const Hook: React.FC = () => {
@@ -26,41 +27,26 @@ export const Hook: React.FC = () => {
   const d1 = drop(at.retry - 4);
   const d2 = drop(at.dbl - 4);
   const count = Math.round(ONCE.missing * ease(interpolate(frame, [at.n - 2, at.n + 14], [0, 1], cl)));
-  const term = P([TX, 2.9, 0.8]);
+  const term = P([TX, TERMINAL.top, 0]);
   const tray = P([OX, 0, 0.9]);
-  const trayTop = P([OX, 1.5, 0]);
+  const trayTop = P([OX, PRINTER.ticketTop, 0]);
+  const none = frame >= at.no && frame < at.retry - 4;
+  const bead = frame < at.dbl - 24 ? interpolate(frame, [at.retry - 24, at.retry - 4], [0, 1], cl) : interpolate(frame, [at.dbl - 24, at.dbl - 4], [0, 1], cl);
   return (
     <Scene id="01" noFadeIn>
       <Stage pos={CAM.pos} look={CAM.look} fov={CAM.fov}>
         <pointLight position={[4, 7, 5]} intensity={18} distance={18} />
-        {/* payment terminal with its slot and lamp */}
-        <Block p={[TX, 1.2, 0]} s={[1.8, 2.4, 1.6]} color="#59616d" glow={0.08} />
-        <Block p={[TX - 0.2, 1.62, 0.82]} s={[1.3, 0.1, 0.06]} color="#15171a" glow={0} />
-        <Block p={[TX + 0.55, 2.1, 0.82]} s={[0.26, 0.26, 0.08]} color={paid ? GREEN : GRAY} glow={paid ? 0.9 : 0.05} />
-        {/* the card: slides in from the left, the camera holds */}
-        <Block p={[TX - 2.6 + 2.0 * slide, 1.62, 0.95]} s={[1.15, 0.07, 0.74]} color="#c9ced6" glow={0.12} />
-        {/* the link to the order side */}
-        <Block p={[(TX + OX) / 2, 0.5, 0]} s={[OX - TX - 2.2, 0.06, 0.06]} color={frame >= at.no ? RED : GRAY} glow={0.2} />
-        {/* the order tray: a red frame, empty */}
-        <Block p={[OX, 0.08, 0]} s={[2.2, 0.16, 1.7]} color="#2a2e35" glow={0.02} />
-        {[
-          [0, 0.2, 0.85, 2.2, 0.08],
-          [0, 0.2, -0.85, 2.2, 0.08],
-          [-1.1, 0.2, 0, 0.08, 1.7],
-          [1.1, 0.2, 0, 0.08, 1.7],
-        ].map(([x, y, z, w, d], i) => (
-          <Block key={i} p={[OX + x, y, z]} s={[w, 0.1, d]} color={frame >= at.no && frame < at.retry ? RED : GRAY} glow={0.35} />
-        ))}
-        {frame >= at.retry - 4 ? <Block p={[OX, 0.3 + (1 - d1) * 2.2, 0]} s={[1.7, 0.16, 1.2]} color="#c9ced6" glow={0.1} opacity={0.3 + 0.7 * d1} /> : null}
-        {frame >= at.dbl - 4 ? <Block p={[OX, 0.54 + (1 - d2) * 2.2, 0]} s={[1.7, 0.16, 1.2]} color={RED} glow={0.3} opacity={0.3 + 0.7 * d2} /> : null}
+        <Terminal3D x={TX} paid={paid} card={slide} />
+        <Cable3D x1={TX + 0.95} x2={OX - 1.25} broken={none} bead={none ? undefined : bead} color={GRAY} />
+        <Printer3D x={OX} state={frame < at.no ? "idle" : frame < at.retry ? "bad" : frame < at.dbl ? "ok" : "bad"} tickets={[d1, d2]} ghost={none} />
       </Stage>
-      <div style={{ position: "absolute", left: term.x - 300, width: 600, top: term.y - 130, textAlign: "center", opacity: fade(frame, 22) }}>
+      <div style={{ position: "absolute", left: term.x - 300, width: 600, top: term.y - 110, textAlign: "center", opacity: fade(frame, 22) }}>
         <Tag size={64} color={GREEN} style={{ display: "inline-block" }}>paid {BASKET}</Tag>
       </div>
       <div style={{ position: "absolute", left: tray.x - 300, width: 600, top: tray.y + 30, textAlign: "center" }}>
         <Tag size={56} color={frame >= at.no && frame < at.retry ? RED : FG} style={{ display: "inline-block" }}>{frame < at.retry ? "order: none" : frame < at.dbl ? `order ${ORDER}` : `orders ${ORDER} + ${ORDER2}`}</Tag>
       </div>
-      <Stamp at={at.dbl + 14} label="1 PAYMENT · 2 ORDERS" color={RED} size={56} style={{ left: trayTop.x - 470, top: trayTop.y - 300 }} />
+      <Stamp at={at.dbl + 14} label="1 PAYMENT · 2 ORDERS" color={RED} size={56} style={{ left: trayTop.x - 420, top: trayTop.y - 150 }} />
 
       <div style={{ position: "absolute", inset: 0, opacity: story }}>
         <Appear at={0} style={{ left: 160, top: 250 }}>
@@ -88,16 +74,19 @@ export const Hook: React.FC = () => {
           <Tag size={104} color={RED}>double orders</Tag>
         </Appear>
       </div>
-      <Sfx name="impact" from={0} volume={0.3} />
-      <Sfx name="reveal" from={at.n} volume={0.4} />
-      <Sfx name="stamp" from={at.dbl + 14} volume={0.5} />
+      <Sounds
+        list={[
+          ["impact", 0, 0.3], ["chime", 22, 0.3], ["buzz", at.no, 0.25], ["reveal", at.n, 0.4], ["pop", at.day, 0.3], ["whoosh", at.fix, 0.25],
+          ["print", at.retry - 4, 0.35], ["print", at.dbl - 4, 0.35], ["stamp", at.dbl + 14, 0.5],
+        ]}
+      />
     </Scene>
   );
 };
 
 // ---- Scene 3 ---------------------------------------------------------------------------------------------------
 
-const CAM3 = { pos: [0, 3.9, 13.5] as [number, number, number], look: [0, 2.15, 0] as [number, number, number], fov: 38 };
+const CAM3 = { pos: [0, 3.6, 13.5] as [number, number, number], look: [0, 1.8, 0] as [number, number, number], fov: 38 };
 const P3 = (pt: [number, number, number]) => proj(CAM3.pos, CAM3.look, CAM3.fov, pt);
 const LX = -3.6;
 const RX = 3.6;
@@ -114,8 +103,9 @@ export const Problem: React.FC = () => {
   const failed = frame >= at.fails;
   const l = P3([LX, 0, 1]);
   const r = P3([RX, 0, 1]);
-  const lt = P3([LX, 3.5, 0]);
-  const rt = P3([RX, 3.5, 0]);
+  const lt = P3([LX, 3.55, 0]);
+  const rt = P3([RX, 3.55, 0]);
+  const callP = interpolate(frame, [at.create - 6, at.create + 20], [0, 1], cl);
   const mid = P3([0, 3.9, 0]);
   const wrapX = RX * brk; // slides from the middle to the order side
   const wrapW = 11.4 - 7.4 * brk;
@@ -124,20 +114,12 @@ export const Problem: React.FC = () => {
       <Title text="Two steps, two systems" at={0} />
       <Stage pos={CAM3.pos} look={CAM3.look} fov={CAM3.fov}>
         <pointLight position={[0, 7, 6]} intensity={16} distance={20} />
-        <Block p={[LX, 1.5, 0]} s={[2.6, 3.0, 1.8]} color="#59616d" glow={0.08} />
-        <Block p={[RX, 1.5, 0]} s={[2.6, 3.0, 1.8]} color="#59616d" glow={0.08} />
-        {[0.7, 1.5, 2.3].map((y) => (
-          <React.Fragment key={y}>
-            <Block p={[LX, y, 0.92]} s={[2.0, 0.08, 0.04]} color="#2a2e35" glow={0} />
-            <Block p={[RX, y, 0.92]} s={[2.0, 0.08, 0.04]} color="#2a2e35" glow={0} />
-          </React.Fragment>
-        ))}
-        <Block p={[LX + 0.9, 2.65, 0.93]} s={[0.22, 0.22, 0.06]} color={frame >= at.take ? GREEN : GRAY} glow={frame >= at.take ? 0.9 : 0.05} />
-        <Block p={[RX + 0.9, 2.65, 0.93]} s={[0.22, 0.22, 0.06]} color={failed ? RED : GRAY} glow={failed ? 0.9 : 0.05} />
-        {/* the call between them */}
-        <Block p={[0, 1.5, 0]} s={[4.4 * ease(interpolate(frame, [at.create - 6, at.create + 16], [0, 1], cl)), 0.07, 0.07]} color={failed ? RED : LIGHT} glow={0.3} />
+        <Terminal3D x={LX} scale={1.12} paid={frame >= at.take} card={ease(interpolate(frame, [at.take - 22, at.take], [0, 1], cl))} />
+        <Printer3D x={RX} scale={1.2} state={failed ? "bad" : "idle"} ghost={failed} />
+        {/* the connection between them: the message for step 2 */}
+        <Cable3D x1={LX + 1.15} x2={RX - 1.55} draw={ease(callP)} bead={failed ? undefined : callP * 0.5} broken={failed} />
         {/* the transaction: wraps both for a moment, then only reaches your own side */}
-        {wrap > 0 ? <Block p={[wrapX, 1.6, 0]} s={[wrapW, 3.6, 2.4]} color={brk > 0.5 ? GRAY : GREEN} glow={0.25} opacity={0.16 * wrap} /> : null}
+        {wrap > 0 ? <Block p={[wrapX, 1.95, 0]} s={[wrapW, 4.1, 2.6]} color={brk > 0.5 ? GRAY : GREEN} glow={0.25} opacity={0.16 * wrap} /> : null}
       </Stage>
       <div style={{ position: "absolute", left: l.x - 400, width: 800, top: l.y + 24, textAlign: "center" }}>
         <Tag size={60} style={{ display: "inline-block" }}>payment provider</Tag>
@@ -151,10 +133,10 @@ export const Problem: React.FC = () => {
       <Appear at={at.create} style={{ left: rt.x - 400, width: 800, top: rt.y - 120, textAlign: "center" }}>
         <Chip size={52} color={failed ? RED : LIGHT}>2 · create the order</Chip>
       </Appear>
-      <Appear at={at.tx} until={at.fails - 10} style={{ left: mid.x - 600, width: 1200, top: 250, textAlign: "center" }}>
+      <Appear at={at.tx} until={at.fails - 10} style={{ left: mid.x - 600, width: 1200, top: 232, textAlign: "center" }}>
         <Tag size={64} color={brk > 0.5 ? RED : FG} style={{ display: "inline-block" }}>{brk > 0.5 ? "no transaction covers both" : "one transaction?"}</Tag>
       </Appear>
-      <div style={{ position: "absolute", left: 120, right: 120, top: 250, display: "flex", gap: 30, alignItems: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1205, display: "flex", gap: 30, alignItems: "center", justifyContent: "center" }}>
         {[
           ["fails", at.fails],
           ["times out", at.times],
@@ -165,14 +147,14 @@ export const Problem: React.FC = () => {
           </div>
         ))}
       </div>
-      <Appear at={at.taken} style={{ left: 0, right: 0, top: 1290, textAlign: "center" }}>
-        <Tag size={76} style={{ display: "inline-block" }}>
+      <Appear at={at.taken} style={{ left: 0, right: 0, top: 1318, textAlign: "center" }}>
+        <Tag size={68} style={{ display: "inline-block" }}>
           <span style={{ color: GREEN }}>money taken</span>
           <span style={{ color: MUTED }}> · </span>
           <span style={{ color: RED, opacity: fade(frame, at.none) }}>no order</span>
         </Tag>
       </Appear>
-      <Sfx name="buzz" from={at.fails} volume={0.3} />
+      <Sounds list={[["chime", at.take, 0.3], ["pop", at.create, 0.3], ["whoosh", at.tx - 6, 0.25], ["buzz", at.fails, 0.3], ["pop", at.times, 0.25], ["pop", at.deploy, 0.25], ["alarm", at.taken, 0.18]]} />
     </Scene>
   );
 };
