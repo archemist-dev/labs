@@ -1,0 +1,629 @@
+{
+ "segments": [
+  {
+   "text": " A refund step covered every failed order, except 378 a year, in my test.",
+   "start": 0.0,
+   "end": 6.48,
+   "words": [
+    {
+     "word": " A",
+     "start": 0.0,
+     "end": 0.58
+    },
+    {
+     "word": " refund",
+     "start": 0.58,
+     "end": 0.84
+    },
+    {
+     "word": " step",
+     "start": 0.84,
+     "end": 1.24
+    },
+    {
+     "word": " covered",
+     "start": 1.24,
+     "end": 1.68
+    },
+    {
+     "word": " every",
+     "start": 1.68,
+     "end": 2.16
+    },
+    {
+     "word": " failed",
+     "start": 2.16,
+     "end": 2.56
+    },
+    {
+     "word": " order,",
+     "start": 2.56,
+     "end": 3.02
+    },
+    {
+     "word": " except",
+     "start": 3.52,
+     "end": 3.84
+    },
+    {
+     "word": " 378",
+     "start": 3.84,
+     "end": 4.74
+    },
+    {
+     "word": " a",
+     "start": 4.74,
+     "end": 5.28
+    },
+    {
+     "word": " year,",
+     "start": 5.28,
+     "end": 5.58
+    },
+    {
+     "word": " in",
+     "start": 5.82,
+     "end": 5.92
+    },
+    {
+     "word": " my",
+     "start": 5.92,
+     "end": 6.1
+    },
+    {
+     "word": " test.",
+     "start": 6.1,
+     "end": 6.48
+    }
+   ]
+  },
+  {
+   "text": " Paid, no order, no refund.",
+   "start": 6.98,
+   "end": 9.1,
+   "words": [
+    {
+     "word": " Paid,",
+     "start": 6.98,
+     "end": 7.2
+    },
+    {
+     "word": " no",
+     "start": 7.54,
+     "end": 7.78
+    },
+    {
+     "word": " order,",
+     "start": 7.78,
+     "end": 8.08
+    },
+    {
+     "word": " no",
+     "start": 8.5,
+     "end": 8.66
+    },
+    {
+     "word": " refund.",
+     "start": 8.66,
+     "end": 9.1
+    }
+   ]
+  },
+  {
+   "text": " The checkout takes the money, then creates the order, and refunds if the order fails.",
+   "start": 11.16,
+   "end": 15.98,
+   "words": [
+    {
+     "word": " The",
+     "start": 11.16,
+     "end": 11.44
+    },
+    {
+     "word": " checkout",
+     "start": 11.44,
+     "end": 11.68
+    },
+    {
+     "word": " takes",
+     "start": 11.68,
+     "end": 12.08
+    },
+    {
+     "word": " the",
+     "start": 12.08,
+     "end": 12.3
+    },
+    {
+     "word": " money,",
+     "start": 12.3,
+     "end": 12.56
+    },
+    {
+     "word": " then",
+     "start": 12.84,
+     "end": 13.0
+    },
+    {
+     "word": " creates",
+     "start": 13.0,
+     "end": 13.42
+    },
+    {
+     "word": " the",
+     "start": 13.42,
+     "end": 13.68
+    },
+    {
+     "word": " order,",
+     "start": 13.68,
+     "end": 13.94
+    },
+    {
+     "word": " and",
+     "start": 14.24,
+     "end": 14.4
+    },
+    {
+     "word": " refunds",
+     "start": 14.4,
+     "end": 14.82
+    },
+    {
+     "word": " if",
+     "start": 14.82,
+     "end": 15.12
+    },
+    {
+     "word": " the",
+     "start": 15.12,
+     "end": 15.32
+    },
+    {
+     "word": " order",
+     "start": 15.32,
+     "end": 15.46
+    },
+    {
+     "word": " fails.",
+     "start": 15.46,
+     "end": 15.98
+    }
+   ]
+  },
+  {
+   "text": " Which step it has reached is kept in memory, inside the running process.",
+   "start": 17.4,
+   "end": 21.16,
+   "words": [
+    {
+     "word": " Which",
+     "start": 17.4,
+     "end": 17.68
+    },
+    {
+     "word": " step",
+     "start": 17.68,
+     "end": 17.92
+    },
+    {
+     "word": " it",
+     "start": 17.92,
+     "end": 18.06
+    },
+    {
+     "word": " has",
+     "start": 18.06,
+     "end": 18.2
+    },
+    {
+     "word": " reached",
+     "start": 18.2,
+     "end": 18.58
+    },
+    {
+     "word": " is",
+     "start": 18.58,
+     "end": 18.82
+    },
+    {
+     "word": " kept",
+     "start": 18.82,
+     "end": 19.04
+    },
+    {
+     "word": " in",
+     "start": 19.04,
+     "end": 19.34
+    },
+    {
+     "word": " memory,",
+     "start": 19.34,
+     "end": 19.6
+    },
+    {
+     "word": " inside",
+     "start": 19.88,
+     "end": 20.2
+    },
+    {
+     "word": " the",
+     "start": 20.2,
+     "end": 20.44
+    },
+    {
+     "word": " running",
+     "start": 20.44,
+     "end": 20.66
+    },
+    {
+     "word": " process.",
+     "start": 20.66,
+     "end": 21.16
+    }
+   ]
+  },
+  {
+   "text": " Then the process dies, right after the charge. A deploy, a crash.",
+   "start": 22.2,
+   "end": 27.2,
+   "words": [
+    {
+     "word": " Then",
+     "start": 22.2,
+     "end": 22.48
+    },
+    {
+     "word": " the",
+     "start": 22.48,
+     "end": 22.72
+    },
+    {
+     "word": " process",
+     "start": 22.72,
+     "end": 23.08
+    },
+    {
+     "word": " dies,",
+     "start": 23.08,
+     "end": 23.64
+    },
+    {
+     "word": " right",
+     "start": 23.98,
+     "end": 24.2
+    },
+    {
+     "word": " after",
+     "start": 24.2,
+     "end": 24.5
+    },
+    {
+     "word": " the",
+     "start": 24.5,
+     "end": 24.74
+    },
+    {
+     "word": " charge.",
+     "start": 24.74,
+     "end": 25.1
+    },
+    {
+     "word": " A",
+     "start": 25.56,
+     "end": 25.76
+    },
+    {
+     "word": " deploy,",
+     "start": 25.76,
+     "end": 26.14
+    },
+    {
+     "word": " a",
+     "start": 26.62,
+     "end": 26.88
+    },
+    {
+     "word": " crash.",
+     "start": 26.88,
+     "end": 27.2
+    }
+   ]
+  },
+  {
+   "text": " The memory is gone. Nothing knows a paid checkout is still waiting.",
+   "start": 28.3,
+   "end": 32.58,
+   "words": [
+    {
+     "word": " The",
+     "start": 28.3,
+     "end": 28.94
+    },
+    {
+     "word": " memory",
+     "start": 28.94,
+     "end": 29.24
+    },
+    {
+     "word": " is",
+     "start": 29.24,
+     "end": 29.46
+    },
+    {
+     "word": " gone.",
+     "start": 29.46,
+     "end": 29.74
+    },
+    {
+     "word": " Nothing",
+     "start": 30.2,
+     "end": 30.46
+    },
+    {
+     "word": " knows",
+     "start": 30.46,
+     "end": 30.82
+    },
+    {
+     "word": " a",
+     "start": 30.82,
+     "end": 31.04
+    },
+    {
+     "word": " paid",
+     "start": 31.04,
+     "end": 31.26
+    },
+    {
+     "word": " checkout",
+     "start": 31.26,
+     "end": 31.6
+    },
+    {
+     "word": " is",
+     "start": 31.6,
+     "end": 31.86
+    },
+    {
+     "word": " still",
+     "start": 31.86,
+     "end": 32.08
+    },
+    {
+     "word": " waiting.",
+     "start": 32.08,
+     "end": 32.58
+    }
+   ]
+  },
+  {
+   "text": " The fix. Before each step, save the progress to a table.",
+   "start": 34.5,
+   "end": 38.12,
+   "words": [
+    {
+     "word": " The",
+     "start": 34.5,
+     "end": 34.56
+    },
+    {
+     "word": " fix.",
+     "start": 34.56,
+     "end": 34.9
+    },
+    {
+     "word": " Before",
+     "start": 35.4,
+     "end": 35.66
+    },
+    {
+     "word": " each",
+     "start": 35.66,
+     "end": 35.96
+    },
+    {
+     "word": " step,",
+     "start": 35.96,
+     "end": 36.32
+    },
+    {
+     "word": " save",
+     "start": 36.68,
+     "end": 36.84
+    },
+    {
+     "word": " the",
+     "start": 36.84,
+     "end": 37.06
+    },
+    {
+     "word": " progress",
+     "start": 37.06,
+     "end": 37.36
+    },
+    {
+     "word": " to",
+     "start": 37.36,
+     "end": 37.6
+    },
+    {
+     "word": " a",
+     "start": 37.6,
+     "end": 37.82
+    },
+    {
+     "word": " table.",
+     "start": 37.82,
+     "end": 38.12
+    }
+   ]
+  },
+  {
+   "text": " A job reads that table, and finishes whatever stopped halfway.",
+   "start": 38.58,
+   "end": 41.9,
+   "words": [
+    {
+     "word": " A",
+     "start": 38.58,
+     "end": 38.72
+    },
+    {
+     "word": " job",
+     "start": 38.72,
+     "end": 38.92
+    },
+    {
+     "word": " reads",
+     "start": 38.92,
+     "end": 39.24
+    },
+    {
+     "word": " that",
+     "start": 39.24,
+     "end": 39.52
+    },
+    {
+     "word": " table,",
+     "start": 39.52,
+     "end": 39.86
+    },
+    {
+     "word": " and",
+     "start": 40.06,
+     "end": 40.24
+    },
+    {
+     "word": " finishes",
+     "start": 40.24,
+     "end": 40.56
+    },
+    {
+     "word": " whatever",
+     "start": 40.56,
+     "end": 40.96
+    },
+    {
+     "word": " stopped",
+     "start": 40.96,
+     "end": 41.4
+    },
+    {
+     "word": " halfway.",
+     "start": 41.4,
+     "end": 41.9
+    }
+   ]
+  },
+  {
+   "text": " Missing orders? Zero. A saga's progress has to outlive the process.",
+   "start": 44.06,
+   "end": 48.8,
+   "words": [
+    {
+     "word": " Missing",
+     "start": 44.06,
+     "end": 44.32
+    },
+    {
+     "word": " orders?",
+     "start": 44.32,
+     "end": 44.7
+    },
+    {
+     "word": " Zero.",
+     "start": 45.18,
+     "end": 45.54
+    },
+    {
+     "word": " A",
+     "start": 46.08,
+     "end": 46.22
+    },
+    {
+     "word": " saga's",
+     "start": 46.22,
+     "end": 46.66
+    },
+    {
+     "word": " progress",
+     "start": 46.66,
+     "end": 46.98
+    },
+    {
+     "word": " has",
+     "start": 46.98,
+     "end": 47.3
+    },
+    {
+     "word": " to",
+     "start": 47.3,
+     "end": 47.56
+    },
+    {
+     "word": " outlive",
+     "start": 47.56,
+     "end": 48.02
+    },
+    {
+     "word": " the",
+     "start": 48.02,
+     "end": 48.32
+    },
+    {
+     "word": " process.",
+     "start": 48.32,
+     "end": 48.8
+    }
+   ]
+  },
+  {
+   "text": " Follow for one tested architecture decision a week.",
+   "start": 50.3,
+   "end": 53.06,
+   "words": [
+    {
+     "word": " Follow",
+     "start": 50.3,
+     "end": 50.6
+    },
+    {
+     "word": " for",
+     "start": 50.6,
+     "end": 50.88
+    },
+    {
+     "word": " one",
+     "start": 50.88,
+     "end": 51.12
+    },
+    {
+     "word": " tested",
+     "start": 51.12,
+     "end": 51.52
+    },
+    {
+     "word": " architecture",
+     "start": 51.52,
+     "end": 52.02
+    },
+    {
+     "word": " decision",
+     "start": 52.02,
+     "end": 52.54
+    },
+    {
+     "word": " a",
+     "start": 52.54,
+     "end": 52.84
+    },
+    {
+     "word": " week.",
+     "start": 52.84,
+     "end": 53.06
+    }
+   ]
+  }
+ ]
+}

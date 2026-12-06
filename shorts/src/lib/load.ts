@@ -5,6 +5,9 @@ import type { ShortProps } from "../components/Shell";
 
 // Effects from the playbook's sound table; drop files named like this into public/sfx/.
 const SFX = ["stamp", "reveal", "buzz", "whoosh", "slap", "cricket", "impact", "alarm", "type"];
+// The sound bank (tools/sfx_bank.py): one picked take per effect in public/sfx/bank/picks/ (not committed). A pick
+// replaces the synthesized file of the same name; these extra names exist only in the bank.
+const BANK = ["bell", "click", "coins", "counter", "crack", "disk", "error-thud", "lock", "ping", "pop", "power-down", "power-up", "register", "row-land", "success", "sweep", "tick", "unlock", "whoosh-low"];
 const AUDIO_EXT = ["wav", "m4a", "mp3"];
 
 async function exists(path: string) {
@@ -36,8 +39,8 @@ export async function loadShort(props: ShortProps, script: Beat[]) {
   const transcript = await json(`transcripts/${base}.json`);
   const audio = await firstExisting(AUDIO_EXT.map((e) => `audio/${base}.${e}`));
   const sfx: Record<string, string> = {};
-  for (const name of SFX) {
-    const path = await firstExisting([`sfx/${name}.wav`, `sfx/${name}.mp3`]);
+  for (const name of [...SFX, ...BANK]) {
+    const path = await firstExisting([`sfx/bank/picks/${name}.wav`, `sfx/${name}.wav`, `sfx/${name}.mp3`]);
     if (path) sfx[name] = path;
   }
   const track = buildTrack(script, transcript);
