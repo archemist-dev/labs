@@ -71,6 +71,7 @@ import { L01_SCENES, L01_TOTAL, LongFull as L01Full } from "./long/01-payload";
 import { L08_SCENES, L08_TOTAL, LongFull as L08Full } from "./long/08-table-bloat";
 import { L07_SCENES, L07_TOTAL, LongFull as L07Full } from "./long/07-saga";
 import { Thumb as L07Thumb, ThumbQuestion as L07ThumbC, ThumbStakes as L07ThumbB, TW as L07TW, TH as L07TH } from "./long/07-saga/Thumb";
+import { Thumb3D as L07Thumb3D, ThumbStakes3D as L07ThumbB3D } from "./long/07-saga/Thumb3D";
 import { Thumb as L08Thumb, ThumbStakes as L08ThumbB, ThumbWall as L08ThumbC, TH as L08TH, TW as L08TW } from "./long/08-table-bloat/Thumb";
 import { Thumb as L01Thumb, TH as L01TH, TW as L01TW } from "./long/01-payload/Thumb";
 
@@ -140,6 +141,8 @@ export const Root: React.FC = () => (
     <Still id="long-07-thumb" component={L07Thumb} width={L07TW} height={L07TH} />
     <Still id="long-07-thumb-b" component={L07ThumbB} width={L07TW} height={L07TH} />
     <Still id="long-07-thumb-c" component={L07ThumbC} width={L07TW} height={L07TH} />
+    <Still id="long-07-thumb-3d" component={L07Thumb3D} width={L07TW} height={L07TH} />
+    <Still id="long-07-thumb-b-3d" component={L07ThumbB3D} width={L07TW} height={L07TH} />
     <Still id="long-08-thumb" component={L08Thumb} width={L08TW} height={L08TH} />
     <Still id="long-08-thumb-b" component={L08ThumbB} width={L08TW} height={L08TH} />
     <Still id="long-08-thumb-c" component={L08ThumbC} width={L08TW} height={L08TH} />
