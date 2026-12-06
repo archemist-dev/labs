@@ -73,6 +73,7 @@ import { L07_SCENES, L07_TOTAL, LongFull as L07Full } from "./long/07-saga";
 import { Thumb as L07Thumb, ThumbQuestion as L07ThumbC, ThumbStakes as L07ThumbB, TW as L07TW, TH as L07TH } from "./long/07-saga/Thumb";
 import { Thumb3D as L07Thumb3D, ThumbQuestion3D as L07ThumbC3D, ThumbStakes3D as L07ThumbB3D } from "./long/07-saga/Thumb3D";
 import { Thumb as L08Thumb, ThumbStakes as L08ThumbB, ThumbWall as L08ThumbC, TH as L08TH, TW as L08TW } from "./long/08-table-bloat/Thumb";
+import { Thumb3D as L08Thumb3D, ThumbStakes3D as L08ThumbB3D, ThumbWall3D as L08ThumbC3D } from "./long/08-table-bloat/Thumb3D";
 import { Thumb as L01Thumb, TH as L01TH, TW as L01TW } from "./long/01-payload/Thumb";
 
 // One entry per Short; each language becomes its own composition, e.g. "02-short1-uz".
@@ -147,6 +148,9 @@ export const Root: React.FC = () => (
     <Still id="long-08-thumb" component={L08Thumb} width={L08TW} height={L08TH} />
     <Still id="long-08-thumb-b" component={L08ThumbB} width={L08TW} height={L08TH} />
     <Still id="long-08-thumb-c" component={L08ThumbC} width={L08TW} height={L08TH} />
+    <Still id="long-08-thumb-3d" component={L08Thumb3D} width={L08TW} height={L08TH} />
+    <Still id="long-08-thumb-b-3d" component={L08ThumbB3D} width={L08TW} height={L08TH} />
+    <Still id="long-08-thumb-c-3d" component={L08ThumbC3D} width={L08TW} height={L08TH} />
     <Composition id="long-08-full" component={L08Full} width={LW} height={LH} fps={FPS} durationInFrames={L08_TOTAL} />
     <Still id="long-01-thumb" component={L01Thumb} width={L01TW} height={L01TH} />
     <Composition id="long-01-full" component={L01Full} width={LW} height={LH} fps={FPS} durationInFrames={L01_TOTAL} />
