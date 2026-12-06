@@ -11,31 +11,31 @@ import logs from "./logs.json";
 import { TH, TW } from "./Thumb";
 
 type V3 = [number, number, number];
-const Flask: React.FC = () => (
+export const Flask: React.FC = () => (
   <Img src={staticFile("long/archemist-logo-transparent-512.png")} style={{ position: "absolute", right: 70, bottom: 60, width: 150, height: 150, opacity: 0.9 }} />
 );
 // The text column sits on a left-to-right fade so the floor grid never runs under a letter.
-const Shade: React.FC<{ to: number }> = ({ to }) => (
+export const Shade: React.FC<{ to: number }> = ({ to }) => (
   <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: to, background: `linear-gradient(90deg, ${BG} 0%, ${BG} 78%, rgba(0,0,0,0) 100%)` }} />
 );
 // A soft pool of light on the floor under an object.
-const Pool: React.FC<{ x: number; y: number; w: number; color: string }> = ({ x, y, w, color }) => (
+export const Pool: React.FC<{ x: number; y: number; w: number; color: string }> = ({ x, y, w, color }) => (
   <div style={{ position: "absolute", left: x - w / 2, top: y - w * 0.16, width: w, height: w * 0.32, borderRadius: "50%", background: `radial-gradient(closest-side, ${color}55, ${color}00)`, filter: "blur(6px)" }} />
 );
 
 // ---- drawn icons (no product logos) --------------------------------------------------------------------------------
-const Svg: React.FC<{ size: number; children: React.ReactNode }> = ({ size, children }) => (
+export const Svg: React.FC<{ size: number; children: React.ReactNode }> = ({ size, children }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
     {children}
   </svg>
 );
-const RetryIcon: React.FC<{ size?: number }> = ({ size = 44 }) => (
+export const RetryIcon: React.FC<{ size?: number }> = ({ size = 44 }) => (
   <Svg size={size}>
     <path d="M20 12a8 8 0 1 1-2.6-5.9" />
     <path d="M20 3.5v5h-5" />
   </Svg>
 );
-const KeyIcon: React.FC<{ size?: number }> = ({ size = 44 }) => (
+export const KeyIcon: React.FC<{ size?: number }> = ({ size = 44 }) => (
   <Svg size={size}>
     <circle cx="7.5" cy="14.5" r="4" />
     <path d="M10.5 11.5 20 2M16 6l3 3M13.5 8.5l2.5 2.5" />
@@ -47,17 +47,17 @@ const SagaIcon: React.FC<{ size?: number }> = ({ size = 44 }) => (
     <path d="M21 16H4M8 12l-4 4 4 4" />
   </Svg>
 );
-const Pill: React.FC<{ color?: string; children: React.ReactNode; size?: number }> = ({ color = LIGHT, children, size = 36 }) => (
+export const Pill: React.FC<{ color?: string; children: React.ReactNode; size?: number }> = ({ color = LIGHT, children, size = 36 }) => (
   <div style={{ display: "inline-flex", alignItems: "center", gap: 14, padding: `${size * 0.32}px ${size * 0.62}px`, borderRadius: size, border: `4px solid ${color}`, background: "#22262c", color, fontFamily: MONO, fontWeight: 800, fontSize: size, letterSpacing: 1, whiteSpace: "nowrap" }}>{children}</div>
 );
 // A tag centred on a screen point.
-const At: React.FC<{ p: { x: number; y: number }; dx?: number; dy?: number; children: React.ReactNode }> = ({ p, dx = 0, dy = 0, children }) => (
+export const At: React.FC<{ p: { x: number; y: number }; dx?: number; dy?: number; children: React.ReactNode }> = ({ p, dx = 0, dy = 0, children }) => (
   <div style={{ position: "absolute", left: p.x + dx, top: p.y + dy, transform: "translate(-50%, -50%)", whiteSpace: "nowrap" }}>{children}</div>
 );
-const Tag: React.FC<{ color: string; children: React.ReactNode; size?: number }> = ({ color, children, size = 46 }) => (
+export const Tag: React.FC<{ color: string; children: React.ReactNode; size?: number }> = ({ color, children, size = 46 }) => (
   <div style={{ padding: `${size * 0.22}px ${size * 0.5}px`, borderRadius: 14, background: color, color: "#15171a", fontFamily: MONO, fontWeight: 800, fontSize: size, boxShadow: "0 8px 26px rgba(0,0,0,.55)" }}>{children}</div>
 );
-const Name: React.FC<{ color?: string; children: React.ReactNode }> = ({ color = FG, children }) => (
+export const Name: React.FC<{ color?: string; children: React.ReactNode }> = ({ color = FG, children }) => (
   <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 42, color, textShadow: "0 4px 14px rgba(0,0,0,.8)" }}>{children}</div>
 );
 // The bank card of the customer, standing tilted in front of the provider.
@@ -204,7 +204,7 @@ export const ThumbStakes3D: React.FC = () => {
   );
 };
 
-const ClockIcon: React.FC<{ size?: number }> = ({ size = 44 }) => (
+export const ClockIcon: React.FC<{ size?: number }> = ({ size = 44 }) => (
   <Svg size={size}>
     <circle cx="12" cy="12" r="9" />
     <path d="M12 7v5l3.5 2" />
