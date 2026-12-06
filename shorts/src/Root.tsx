@@ -48,6 +48,7 @@ import { SCENES5 as sagaScenes5 } from "./shorts/06-saga-compensation/Short5";
 import { SCENES3 as sagaScenes3 } from "./shorts/06-saga-compensation/Short3";
 import { Thumbnail3 as sagaThumb3 } from "./shorts/06-saga-compensation/Thumbnail3";
 import { Thumbnail4 as sagaThumb4, Thumbnail5 as sagaThumb5 } from "./shorts/06-saga-compensation/Thumbnail45";
+import { Thumbnail4_3D as sagaThumb4_3d } from "./shorts/06-saga-compensation/Thumbnail3D";
 import { short1 as bloatShort1 } from "./shorts/08-table-bloat/script";
 import { SCENES1 as bloatScenes1 } from "./shorts/08-table-bloat/Short1";
 import { Thumbnail as bloatThumb1 } from "./shorts/08-table-bloat/Thumbnail";
@@ -163,6 +164,7 @@ export const Root: React.FC = () => (
     <Still id="06-short2-thumb" component={sagaThumb2} width={W} height={H} />
     <Still id="06-short3-thumb" component={sagaThumb3} width={W} height={H} />
     <Still id="06-short4-thumb" component={sagaThumb4} width={W} height={H} />
+    <Still id="06-short4-thumb3d" component={sagaThumb4_3d} width={W} height={H} />
     <Still id="06-short5-thumb" component={sagaThumb5} width={W} height={H} />
     <Still id="07-short1-thumb" component={bloatThumb1} width={W} height={H} />
     <Still id="07-short2-thumb" component={bloatThumb2} width={W} height={H} />
