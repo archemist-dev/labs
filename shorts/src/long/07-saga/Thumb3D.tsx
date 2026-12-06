@@ -203,3 +203,88 @@ export const ThumbStakes3D: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+const ClockIcon: React.FC<{ size?: number }> = ({ size = 44 }) => (
+  <Svg size={size}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3.5 2" />
+  </Svg>
+);
+// The checkout app that makes the call: a window standing on a plate, three dots in its title bar.
+const App3D: React.FC<{ x: number; scale?: number }> = ({ x, scale = 1 }) => (
+  <group position={[x, 0, 0]} scale={scale}>
+    <RBox p={[0, 0.05, 0]} s={[2.5, 0.1, 1.3]} r={0.04} color="#2b3038" glow={0.04} />
+    <RBox p={[0, 1.3, -0.1]} s={[2.2, 2.2, 0.22]} r={0.08} color="#3a414c" glow={0.06} />
+    <RBox p={[0, 2.22, 0.02]} s={[2.2, 0.36, 0.06]} r={0.03} color="#8d939c" glow={0.12} />
+    {[0, 1, 2].map((k) => (
+      <mesh key={k} position={[-0.85 + k * 0.24, 2.22, 0.08]}>
+        <sphereGeometry args={[0.07, 16, 12]} />
+        <meshStandardMaterial color="#22262c" />
+      </mesh>
+    ))}
+  </group>
+);
+
+/** C in 3D: a timeout is a question. The request went out, no reply came back, and the caller can't know. */
+export const ThumbQuestion3D: React.FC = () => {
+  const pos: V3 = [-4.6, 4.3, 10.6];
+  const look: V3 = [-1.3, 1.55, 0];
+  const S = 1.05, AX = 0.3, SX = 4.6;
+  const A2 = AX + 1.2, S1 = SX - 1.38;
+  const P = (pt: V3) => proj(pos, look, 38, pt, TW, TH);
+  return (
+    <AbsoluteFill style={{ background: BG }}>
+      <Stage pos={pos} look={look} fov={38} width={TW} height={TH}>
+        <pointLight position={[2.6, 6, 6]} intensity={34} distance={22} color="#ffffff" />
+        <pointLight position={[SX, 2.2, 2.4]} intensity={7} distance={7} color="#ffffff" />
+        <App3D x={AX} scale={S} />
+        {/* the request arrives */}
+        <Cable3D x1={A2} x2={S1} y={1.5} z={0.3} color={LIGHT} bead={0.93} />
+        {/* the reply never comes back */}
+        <Cable3D x1={A2} x2={S1} y={0.7} z={0.3} broken />
+        <Service3D x={SX} scale={S} state="idle" tickets={[1]} />
+      </Stage>
+      <Pool x={P([AX, 0, 0.4]).x} y={P([AX, 0, 0.4]).y} w={560} color={RED} />
+      <Shade to={860} />
+      <At p={P([AX, 1.35 * S, 0.1])}>
+        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 190, color: FG, lineHeight: 1, textShadow: "0 8px 30px rgba(0,0,0,.7)" }}>?</div>
+      </At>
+      <At p={P([SX, 2.8 * S, -0.5 * S])} dy={-54}>
+        <Tag color="#f2efe9">order: ?</Tag>
+      </At>
+      <At p={P([AX, 0, 0.75 * S])} dy={60}>
+        <Name>checkout app</Name>
+      </At>
+      <At p={P([SX, 0, 0.75 * S])} dy={58}>
+        <Name>order service</Name>
+      </At>
+      <At p={P([(A2 + S1) / 2, 1.5, 0.3])} dy={-46}>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 34, color: LIGHT, textShadow: "0 4px 14px rgba(0,0,0,.9)" }}>POST /orders</div>
+      </At>
+      <At p={P([(A2 + S1) / 2, 0.7, 0.3])} dy={50}>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 34, color: RED, textShadow: "0 4px 14px rgba(0,0,0,.9)" }}>no reply ✕</div>
+      </At>
+      <div style={{ position: "absolute", left: 1080, top: 40, display: "flex", gap: 18, alignItems: "center" }}>
+        <Pill color={RED}>
+          <ClockIcon />
+          TIMEOUT
+        </Pill>
+        <Pill>
+          <RetryIcon />
+          RETRY?
+        </Pill>
+      </div>
+      <div style={{ position: "absolute", left: 92, top: 60, fontFamily: SANS, fontWeight: 800, fontSize: 230, color: FG, lineHeight: 0.98 }}>
+        DID IT
+        <br />
+        WORK?
+      </div>
+      <div style={{ position: "absolute", left: 104, top: 560, width: 300, height: 14, borderRadius: 7, background: GOLD }} />
+      <div style={{ position: "absolute", left: 96, top: 620, fontFamily: SANS, fontWeight: 800, fontSize: 150, color: RED, lineHeight: 1 }}>no reply</div>
+      <div style={{ position: "absolute", left: 100, top: 830, fontFamily: SANS, fontWeight: 700, fontSize: 100, color: LIGHT }}>
+        <span style={{ fontFamily: MONO, fontWeight: 800 }}>1</span> call in <span style={{ fontFamily: MONO, fontWeight: 800 }}>100</span>
+      </div>
+      <Flask />
+    </AbsoluteFill>
+  );
+};
