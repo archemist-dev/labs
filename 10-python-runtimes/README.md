@@ -70,11 +70,22 @@ AWS EC2 t3.small (unlimited credits on), eu-central-1, Intel Xeon Platinum 8259C
 | CPython 3.14t (no GIL) | 4.41 to 4.45 s | 2.34 to 2.42 s | | | 0.26 to 0.27 s |
 | PyPy 3.11 | 0.56 to 0.64 s | 0.20 to 0.21 s | | | 1.32 to 1.50 s |
 
-Against CPython 3.12 naive (about 4.0 s): the loop fix 1.9x, mypyc 3.4x, Cython on unchanged code 2.2x, the 3.14 JIT 1.1x on naive and nothing on the fixed loop, Rust 15x, PyPy 6.6x on naive and 19x on the fixed loop. PyPy's first (cold) run of the fixed loop: 0.25 s. Runs agree within 5% except PyPy naive (14%), PyPy + Rust (14%) and Rust on 3.12 (7%): quote those as ranges.
+Against CPython 3.12 naive (about 4.0 s): the loop fix 1.9x, the fixed file compiled with mypyc 3.4x and with Cython 2.2x (both include the loop fix; on top of it they add 1.8x and 1.1x), the 3.14 JIT 1.1x on naive and nothing on the fixed loop, Rust 15x, PyPy 6.6x on naive and 19x on the fixed loop. PyPy's first (cold) run of the fixed loop: 0.25 s. Runs agree within 5% except PyPy naive (14%), PyPy + Rust (14%) and Rust on 3.12 (7%): quote those as ranges.
 
 Memory (peak RSS, includes the 100,000 orders): CPython 135 to 142 MB, 3.14t 157 MB, PyPy 314 to 325 MB, PyPy calling the Rust module 757 MB (PyPy emulates CPython's C API for extensions: slower and much bigger).
 
 Threads (`fast`): 3.14 2.09 to 2.15 s on 1 thread, 2.11 to 2.13 s on 2 (the GIL). 3.14t 2.35 to 2.38 s on 1, 2.39 to 2.41 s on 2: no gain, because the 2 vCPUs are one physical core. Rust on 3.14t: 0.26 s on 1 and on 2 threads. (On the laptop, 14 cores, the same code on 3.14t ran 1.9x faster on 2 threads.)
+
+### Follow-up: the loop fixed in Rust too (EC2, 2026-12-07)
+
+The Rust function above is a direct port of `pricing_naive.py`, so comparing it with PyPy on the fixed loop is not like for like. `price_all_fast` in `rust_pricing/src/lib.rs` (variant `rustfast`) applies the same loop fix. Run with `./run_rust_fast.sh` on a second t3.small (eu-central-1, same CPU model, Ubuntu 26.04.1, same versions); raw log [results-ec2-t3small-rustfast-2026-12-07.txt](results-ec2-t3small-rustfast-2026-12-07.txt), results `cpu-rustfast-run1.json`, `cpu-rustfast-run2.json`. Run 1 / run 2, same checksum:
+
+| Runtime | naive | fast | Rust | Rust, loop fixed |
+| --- | --- | --- | --- | --- |
+| CPython 3.12 | 3.83 / 3.86 s | 2.02 / 2.04 s | 0.27 / 0.26 s | 0.168 / 0.169 s |
+| PyPy 3.11 | 0.54 / 0.55 s | 0.20 / 0.20 s | 1.31 / 1.48 s | 1.39 / 1.39 s |
+
+Rust with the loop fixed is 23x against this run's naive and about 1.2x faster than PyPy on the fixed loop. The fix gains less in Rust (1.6x) than in Python (1.9x) because reading the Python dicts is most of what is left.
 
 ### Web API (5 ms simulated database call; run 1 / run 2)
 
