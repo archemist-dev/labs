@@ -1,0 +1,95 @@
+# 10 - Faster Python without a rewrite
+
+Article: (pending)
+
+One Python job, made faster step by step, cheapest first: upgrade CPython, fix the hot loop, switch the runtime (PyPy, CPython's JIT, the free-threaded build), compile the module (mypyc, Cython), and move only the hot function to Rust (PyO3). Then the same steps on a small web API, and whether common packages even install on each runtime.
+
+## The tests
+
+**1. CPU job** (`cpu_test.py`, `run_cpu.sh`): price 100,000 typical orders (1 to 5 lines, 3 on average, GBP in integer pence): the nearest of 50 stores by haversine distance, a 10% promo, a delivery fee by distance band, 20% VAT. Inputs come from a small fixed generator (`orders.py`), so every runtime and Rust see identical orders; every variant must return the same results (a checksum over all 100,000 totals). One cold run, then 5 warm runs; the median is reported.
+
+| Variant | What changes |
+| --- | --- |
+| `naive` | the job as usually first written (`pricing_naive.py`) |
+| `fast` | the hot loop fixed, still plain Python with type hints (`pricing_fast.py`): store maths done once, compare stores without the final sin/asin, locals |
+| `mypyc` | `pricing_fast.py` compiled by mypyc, unchanged (CPython only) |
+| `cython` | `pricing_fast.py` compiled by Cython, unchanged (pure Python mode) |
+| `rust` | the naive logic in Rust (`rust_pricing/`, PyO3), called from the same Python with the same list of dicts; the timing includes reading the Python objects |
+
+Runtimes: CPython 3.12, CPython 3.14 (JIT off, and on with `PYTHON_JIT=1`), PyPy 3.11, CPython 3.14 free-threaded (`3.14t`, no GIL). Threads: the same job split across 1, 2 (and 4 on the laptop) threads on 3.14 and 3.14t.
+
+**2. Web API** (`api_server.py`, `api_test.py`, `run_api.sh`): one `POST /price` endpoint on the standard library's threaded HTTP server (so it runs on every runtime), with a simulated 5 ms database call per request (`time.sleep`, `WAIT_MS`). Open-loop load at 100, 500 and 1,000 requests a second, a new connection per request, 5 s warm-up then 20 s measured; latency counts from each request's scheduled send time. The client runs on CPython 3.12 on the same machine. Also: stdlib `json` against `orjson` (a JSON library written in Rust).
+
+**3. Compatibility** (`compat.sh`): does each of 8 common packages install from a prebuilt wheel (`--only-binary`, as on a server without build tools) and import, on each runtime.
+
+## Run it
+
+```bash
+./build.sh                                   # needs uv and cargo; one venv per runtime, builds mypyc, Cython, Rust
+OUT=cpu.json ./run_cpu.sh                    # CPU matrix
+OUT=api.json ./run_api.sh                    # API matrix (about 9 min)
+./compat.sh                                  # wheel table
+python3 show.py cpu.json                     # print CPU results
+```
+
+On a VM: `./run-on-vm.sh` (installs uv, Rust and the runtimes, builds, runs everything twice).
+
+## Laptop preview (2026-12-01, not the reference)
+
+MacBook, Apple M4 Pro (arm64), macOS. Not published: the reference run is on EC2 (below). Raw: `cpu-mac-m4pro.json`, `api-mac-m4pro.json`, `compat-mac.json`.
+
+CPU job, median of 5 warm runs, all checksums equal:
+
+| Runtime | naive | fast | mypyc | Cython | Rust |
+| --- | --- | --- | --- | --- | --- |
+| CPython 3.12 | 1.27 s | 0.68 s | 0.40 s | 0.61 s | 0.075 s |
+| CPython 3.14 | 1.42 s | 0.77 s | 0.45 s | 0.70 s | 0.076 s |
+| CPython 3.14 + JIT | 1.30 s | 0.78 s | | | |
+| CPython 3.14t (no GIL) | 1.52 s | 0.81 s | | | 0.072 s |
+| PyPy 3.11 | 0.19 s | 0.065 s | | | 0.44 s (722 MB) |
+
+Threads (`fast`): 3.14 with the GIL 0.77 / 1.08 / 0.76 s on 1 / 2 / 4 threads; 3.14t 0.78 / 0.41 / 0.33 s. Rust on 3.14t: 0.072 / 0.042 / 0.024 s.
+
+On EC2 (x86) 3.14 and 3.12 are within a few percent, so the laptop's 3.14 gap is the arm64 build, not the version.
+
+API: every runtime gave p50 about 6.4 ms and p95 about 7.1 ms at 1,000 requests a second (5 ms of it is the simulated database call); orjson changed nothing at this payload size. Server CPU at 1,000 requests a second: CPython 3.12 and 3.14 26%, PyPy 15%, 3.14t 68%. The laptop has 14 cores, so nothing saturated; EC2 has 2.
+
+Compatibility (macOS arm64 wheels): all 8 install on 3.12 and 3.14; 3.14t lacks orjson and psycopg-binary; PyPy installs only pydantic (numpy, pandas, orjson, uvloop, cryptography, lxml have no PyPy wheel; psycopg installs without its binary part and fails to import).
+
+## Results (EC2, 2026-12-02)
+
+AWS EC2 t3.small (unlimited credits on), eu-central-1, Intel Xeon Platinum 8259CL @ 2.50GHz, 2 vCPU = 1 physical core with 2 hyperthreads (`lscpu`: 1 core, 2 threads per core), 2 GB, Ubuntu 26.04.1 LTS. CPython 3.12.13, 3.14.5 and 3.14.5t (uv's python-build-standalone builds), PyPy 3.11.17 (PyPy 8.0.1), rustc 1.100.1, PyO3 0.30.1, mypy 2.4.1, Cython 3.3.2, orjson 3.13.0, uv 0.13.12. Raw log: [results-ec2-t3small-2026-12-02.txt](results-ec2-t3small-2026-12-02.txt) (the first API attempt in it ran 0 s because of a script bug, `SECONDS` is a bash built-in; fixed and re-run from the second "== api, run 1" line on). Results: `cpu-run1.json`, `cpu-run2.json`, `api-run1.json`, `api-run2.json`, `compat.json`.
+
+### CPU job (median of 5 warm runs; range = run 1 and run 2; every result identical by checksum)
+
+| Runtime | naive | fast (loop fixed) | mypyc | Cython | Rust |
+| --- | --- | --- | --- | --- | --- |
+| CPython 3.12 | 3.90 to 4.04 s | 2.04 to 2.05 s | 1.15 to 1.17 s | 1.82 to 1.83 s | 0.25 to 0.27 s |
+| CPython 3.14 | 4.06 to 4.09 s | 2.06 to 2.09 s | 1.26 to 1.27 s | 1.88 to 1.96 s | 0.26 s |
+| CPython 3.14 + JIT | 3.61 to 3.66 s | 2.09 to 2.10 s | | | |
+| CPython 3.14t (no GIL) | 4.41 to 4.45 s | 2.34 to 2.42 s | | | 0.26 to 0.27 s |
+| PyPy 3.11 | 0.56 to 0.64 s | 0.20 to 0.21 s | | | 1.32 to 1.50 s |
+
+Against CPython 3.12 naive (about 4.0 s): the loop fix 1.9x, mypyc 3.4x, Cython on unchanged code 2.2x, the 3.14 JIT 1.1x on naive and nothing on the fixed loop, Rust 15x, PyPy 6.6x on naive and 19x on the fixed loop. PyPy's first (cold) run of the fixed loop: 0.25 s. Runs agree within 5% except PyPy naive (14%), PyPy + Rust (14%) and Rust on 3.12 (7%): quote those as ranges.
+
+Memory (peak RSS, includes the 100,000 orders): CPython 135 to 142 MB, 3.14t 157 MB, PyPy 314 to 325 MB, PyPy calling the Rust module 757 MB (PyPy emulates CPython's C API for extensions: slower and much bigger).
+
+Threads (`fast`): 3.14 2.09 to 2.15 s on 1 thread, 2.11 to 2.13 s on 2 (the GIL). 3.14t 2.35 to 2.38 s on 1, 2.39 to 2.41 s on 2: no gain, because the 2 vCPUs are one physical core. Rust on 3.14t: 0.26 s on 1 and on 2 threads. (On the laptop, 14 cores, the same code on 3.14t ran 1.9x faster on 2 threads.)
+
+### Web API (5 ms simulated database call; run 1 / run 2)
+
+| Runtime | p50 at 100 / 500 / 1,000 req/s | Server CPU at 100 / 500 / 1,000 | Errors at 1,000 |
+| --- | --- | --- | --- |
+| CPython 3.12 | 7.1 / 6.6-6.7 / 6.6 ms | 15 / 35 / 60% | 0 |
+| CPython 3.14 | 7.2 / 6.6-6.8 / 6.8-7.2 ms | 10-15 / 35-40 / 70-75% | 0 |
+| CPython 3.14 + JIT | 7.1 / 6.7-6.9 / 6.7-6.8 ms | 10 / 45 / 65-70% | 0 |
+| PyPy 3.11 | 7.9 / 6.6-6.8 / 6.5 ms | 15-20 / 25-30 / 35-40% | 0 |
+| CPython 3.14t | 7.4-7.5 / 7.2 / **1,025-1,121 ms** | 30 / 85 / **150%** | **1,616 / 1,949 of 20,000** |
+| CPython 3.12 + orjson | 6.9-7.0 / 6.6 / 6.7 ms | 10 / 30 / 60-65% | 0 |
+| CPython 3.14 + orjson | 7.0 / 6.7-6.8 / 6.7 ms | 10 / 40 / 60-65% | 0 |
+
+p95 and p99 are in the JSON files but not compared: on this burstable instance, single 20 s windows spiked to 20 to 780 ms at random, on every runtime (3.12 + orjson at 1,000 req/s: 8.7 ms in run 1, 81 ms in run 2), while the medians agreed. The 3.14t collapse repeated in both runs with errors and both hyperthreads full; the load client stayed on time (send lag p95 7 to 8 ms), so the server caused it.
+
+### Compatibility (Linux x86-64 wheels, `--only-binary`)
+
+All 8 packages install and import on CPython 3.12 and 3.14. 3.14t: no wheel for orjson 3.13.0 (its build says it does not support free-threaded Python) and psycopg-binary 3.3.9. PyPy 3.11: only pydantic 2.14.4; numpy 2.5.5, pandas 3.1.2, orjson 3.13.0, uvloop 0.23.0, cryptography 50.0.2 and lxml 6.2.1 have no PyPy wheel, and psycopg installs without its binary part and fails to import. Same on the laptop (macOS arm64).
