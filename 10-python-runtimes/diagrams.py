@@ -157,7 +157,9 @@ def load():
             # follow-up run of 2026-12-07: the Rust function with the loop fixed too, with its own baseline rows
             "cpu2": [rows("cpu-rustfast-run1.json"), rows("cpu-rustfast-run2.json")],
             # follow-up run 2: the whole job as a standalone Rust program (no Python), with its own baseline rows
-            "cpu3": [rows("cpu-rustpure-run1.json"), rows("cpu-rustpure-run2.json")]}
+            "cpu3": [rows("cpu-rustpure-run1.json"), rows("cpu-rustpure-run2.json")],
+            # follow-up run 3: the API as a Rust program, with CPython 3.12 and 3.14t in the same run
+            "api2": [rows("api-rust-run1.json"), rows("api-rust-run2.json")]}
 
 
 def cpu(data, runtime, variant, jit=False, src="cpu"):
@@ -167,9 +169,9 @@ def cpu(data, runtime, variant, jit=False, src="cpu"):
     return min(vals), max(vals)
 
 
-def api(data, runtime, rps, key, jit=False, lib="json"):
+def api(data, runtime, rps, key, jit=False, lib="json", src="api"):
     vals = [next(d[key] for d in run if d["runtime"] == runtime and d["rps"] == rps and bool(d["jit"]) == jit
-                 and d["json"] == lib) for run in data["api"]]
+                 and d["json"] == lib) for run in data[src]]
     return min(vals), max(vals)
 
 
@@ -246,65 +248,80 @@ def ladder(data):
                  "".join(b))
 
 
+def cpu_pct(lo, hi):
+    """Server CPU comes from ps in whole seconds over 20 s, so in 5% steps; under one step is shown as <5%."""
+    return "<5%" if hi == 0 else span(lo, hi) + "%"
+
+
 def api_time(data):
-    """Median response time at 1,000 requests a second: the wait is the same, only the Python part can change."""
-    x0, full = 560, 600
+    """Median response time at 1,000 requests a second: the wait is the same, only the code's part can change."""
+    x0, full, rh = 560, 600, 78
     scale = full / 8.0
-    cases = (("CPython 3.12", py_icon, "cpython3.12", False, "json"), ("CPython 3.14", py_icon, "cpython3.14", False, "json"),
-             ("CPython 3.14 + JIT", py_icon, "cpython3.14", True, "json"), ("PyPy 3.11", py_icon, "pypy3.11", True, "json"),
-             ("3.12 + orjson (Rust)", rust_icon, "cpython3.12", False, "orjson"))
-    b = [icon("clock", x0, 246, 28, MUTED), text(x0 + 40, 268, "median response time", 24, MUTED, MONO, 400),
-         text(1520, 268, "server CPU", 24, MUTED, MONO, 400, "end"), icon("cpu", 1520 - 190, 246, 28, MUTED)]
-    for i, (label, mark, rt, jit, lib) in enumerate(cases):
-        y = 292 + i * 92
-        lo, hi = api(data, rt, 1000, "p50_ms", jit, lib)
-        c_lo, c_hi = api(data, rt, 1000, "server_cpu_pct", jit, lib)
+    cases = (("CPython 3.12", py_icon, "cpython3.12", False, "json", "api"),
+             ("CPython 3.14", py_icon, "cpython3.14", False, "json", "api"),
+             ("CPython 3.14 + JIT", py_icon, "cpython3.14", True, "json", "api"),
+             ("PyPy 3.11", py_icon, "pypy3.11", True, "json", "api"),
+             ("3.12 + orjson (Rust)", py_icon, "cpython3.12", False, "orjson", "api"),
+             ("Rust, no Python", rust_icon, "rust", False, "json", "api2"))   # the Rust row is from follow-up run 3
+    b = [icon("clock", x0, 238, 28, MUTED), text(x0 + 40, 260, "median response time", 24, MUTED, MONO, 400),
+         text(1520, 260, "server CPU", 24, MUTED, MONO, 400, "end"), icon("cpu", 1520 - 190, 238, 28, MUTED)]
+    for i, (label, mark, rt, jit, lib, src) in enumerate(cases):
+        y = 280 + i * rh
+        lo, hi = api(data, rt, 1000, "p50_ms", jit, lib, src)
+        c_lo, c_hi = api(data, rt, 1000, "server_cpu_pct", jit, lib, src)
         mid = (lo + hi) / 2
-        best = rt == "pypy3.11"
-        b += [mark(80, y + 16, 40), text(136, y + 48, label, 32, FG, SANS, 800),
-              rect(x0, y + 12, 5 * scale, 50, GRAY, rx=8),
-              icon("database", x0 + 5 * scale / 2 - 112, y + 23, 28, FG),
-              text(x0 + 5 * scale / 2 + 20, y + 46, "5 ms waiting", 24, FG, MONO, 700, "middle"),
-              rect(x0 + 5 * scale + 6, y + 12, (mid - 5) * scale - 6, 50, LIGHT, rx=8),
-              text(x0 + mid * scale + 18, y + 48, one(lo, hi, "ms"), 32, FG, MONO, 800),
-              text(1520, y + 48, span(c_lo, c_hi) + "%", 34, GREEN if best else LIGHT, MONO, 800, "end")]
-    b += [rect(x0, 762, 28, 22, GRAY, rx=5), text(x0 + 40, 780, "the database call", 22, MUTED, MONO, 400),
-          rect(x0 + 300, 762, 28, 22, LIGHT, rx=5), text(x0 + 340, 780, "the Python code", 22, MUTED, MONO, 400)]
+        best = rt in ("pypy3.11", "rust")   # the lowest CPU that is still Python, and the lowest overall
+        b += [mark(80, y + 12, 40), text(136, y + 44, label, 32, FG, SANS, 800),
+              rect(x0, y + 10, 5 * scale, 46, GRAY, rx=8),
+              icon("database", x0 + 5 * scale / 2 - 112, y + 19, 28, FG),
+              text(x0 + 5 * scale / 2 + 20, y + 42, "5 ms waiting", 24, FG, MONO, 700, "middle"),
+              rect(x0 + 5 * scale + 6, y + 10, (mid - 5) * scale - 6, 46, LIGHT, rx=8),
+              text(x0 + mid * scale + 18, y + 44, one(lo, hi, "ms"), 32, FG, MONO, 800),
+              text(1520, y + 44, cpu_pct(c_lo, c_hi), 34, GREEN if best else LIGHT, MONO, 800, "end")]
+    b += [rect(x0, 766, 28, 22, GRAY, rx=5), text(x0 + 40, 784, "the database call", 22, MUTED, MONO, 400),
+          rect(x0 + 300, 766, 28, 22, LIGHT, rx=5), text(x0 + 340, 784, "the code", 22, MUTED, MONO, 400)]
     return frame("The API did not get faster", "one JSON endpoint · 1,000 requests/s · 5 ms database call · 2 runs",
                  "".join(b))
 
 
 def nogil(data):
-    """Server CPU per load level, the normal build against the free-threaded one, on one physical core."""
-    x0, y0, top, bw, gap = 250, 760, 300, 120, 20
+    """Server CPU per load level on one physical core: normal Python, the free-threaded build and the Rust API,
+    all three from the same run (follow-up run 3), and how far the median went when the build could not keep up."""
+    x0, y0, top, bw, gap = 250, 760, 300, 88, 14
     scale = (y0 - top) / 200
-    err = [next(d for d in run if d["runtime"] == "cpython3.14t" and d["rps"] == 1000) for run in data["api"]]
-    pct = sorted(100 * d["errors"] / d["requests"] for d in err)
+    # the median at 1,000 req/s over all four runs of the free-threaded build (two servers of the same type)
+    meds = sorted(next(d["p50_ms"] for d in run if d["runtime"] == "cpython3.14t" and d["rps"] == 1000)
+                  for run in data["api"] + data["api2"])
+    normal = api(data, "cpython3.12", 1000, "p50_ms", src="api2")
     b = []
     for v in (0, 100, 200):
         b += [line(x0 - 20, y0 - v * scale, 1150, y0 - v * scale, GRID, 2),
               text(x0 - 36, y0 - v * scale + 8, f"{v}%", 22, MUTED, MONO, 400, "end")]
     b += [icon("cpu", x0 - 20, top - 54, 30, MUTED),
           text(x0 + 22, top - 30, "server CPU · 200% = both vCPUs full", 24, MUTED, MONO, 400)]
+    series = (("cpython3.12", GRAY), ("cpython3.14t", LIGHT), ("rust", GREEN))
     for i, rps in enumerate((100, 500, 1000)):
-        gx = x0 + 40 + i * 300
-        for k, (rt, color) in enumerate((("cpython3.12", GRAY), ("cpython3.14t", LIGHT))):
-            lo, hi = api(data, rt, rps, "server_cpu_pct")
+        gx = x0 + 30 + i * 300
+        for k, (rt, color) in enumerate(series):
+            lo, hi = api(data, rt, rps, "server_cpu_pct", src="api2")
             mid = (lo + hi) / 2
             bad = rt == "cpython3.14t" and rps == 1000
             x = gx + k * (bw + gap)
-            b += [rect(x, y0 - mid * scale, bw, mid * scale, RED if bad else color, rx=8),
-                  text(x + bw / 2, y0 - mid * scale - 14, span(lo, hi) + "%", 30, RED if bad else FG, MONO, 800, "middle")]
-        b.append(text(gx + bw + gap / 2, y0 + 44, f"{rps:,} req/s", 28, FG, MONO, 700, "middle"))
+            h = max(mid * scale, 5)
+            b += [rect(x, y0 - h, bw, h, RED if bad else color, rx=8),
+                  text(x + bw / 2, y0 - h - 12, cpu_pct(lo, hi), 22, RED if bad else (GREEN if rt == "rust" else FG),
+                       MONO, 800, "middle")]
+        b.append(text(gx + (3 * bw + 2 * gap) / 2, y0 + 44, f"{rps:,} req/s", 28, FG, MONO, 700, "middle"))
     kx = 1200
-    b += [py_icon(kx + 270, 296, 50),
-          rect(kx, 300, 28, 28, GRAY, rx=6), text(kx + 44, 324, "CPython 3.12", 28, FG, SANS, 800),
-          rect(kx, 352, 28, 28, LIGHT, rx=6), text(kx + 44, 376, "CPython 3.14t", 28, FG, SANS, 800),
-          text(kx + 44, 406, "free-threaded, no GIL", 20, MUTED, MONO, 400),
-          card(kx, 470, 320, 250, RED), icon("circle-x", kx + 28, 496, 56, RED),
-          text(kx + 28, 610, f"{pct[0]:.0f}–{pct[1]:.0f}%", 56, RED, MONO, 800),
-          text(kx + 28, 650, "of requests failed", 22, FG, MONO, 700),
-          text(kx + 28, 684, "at 1,000 req/s", 22, MUTED, MONO, 400)]
+    b += [rect(kx, 296, 28, 28, GRAY, rx=6), text(kx + 44, 320, "CPython 3.12", 28, FG, SANS, 800),
+          rect(kx, 344, 28, 28, LIGHT, rx=6), text(kx + 44, 368, "CPython 3.14t", 28, FG, SANS, 800),
+          text(kx + 44, 396, "free-threaded, no GIL", 20, MUTED, MONO, 400),
+          rect(kx, 420, 28, 28, GREEN, rx=6), text(kx + 44, 444, "Rust, no Python", 28, FG, SANS, 800),
+          card(kx, 480, 320, 262, RED), icon("circle-x", kx + 28, 500, 48, RED),
+          text(kx + 28, 606, f"{meds[0] / 1000:.1f}–{meds[-1] / 1000:.1f} s", 44, RED, MONO, 800),
+          text(kx + 28, 646, "median response", 22, FG, MONO, 700),
+          text(kx + 28, 682, "at 1,000 req/s", 20, MUTED, MONO, 400),
+          text(kx + 28, 712, f"normal Python: {one(*normal, 'ms')}", 20, MUTED, MONO, 400)]
     return frame("No GIL on one physical core", "same API · thread per request · t3.small, 2 vCPU = 1 core · 2 runs",
                  "".join(b))
 

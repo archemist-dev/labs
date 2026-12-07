@@ -1,0 +1,9 @@
+{"runtime": "cpython3.12", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 6.73, "p95_ms": 7.23, "p99_ms": 7.33, "server_cpu_pct": 10, "client_lag_p95_ms": 1.12}
+{"runtime": "cpython3.12", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.43, "p95_ms": 7.11, "p99_ms": 7.85, "server_cpu_pct": 30, "client_lag_p95_ms": 1.08}
+{"runtime": "cpython3.12", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.47, "p95_ms": 7.67, "p99_ms": 8.3, "server_cpu_pct": 55, "client_lag_p95_ms": 1.05}
+{"runtime": "cpython3.14t", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 6.89, "p95_ms": 7.43, "p99_ms": 7.67, "server_cpu_pct": 20, "client_lag_p95_ms": 1.11}
+{"runtime": "cpython3.14t", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.92, "p95_ms": 7.54, "p99_ms": 7.92, "server_cpu_pct": 70, "client_lag_p95_ms": 1.05}
+{"runtime": "cpython3.14t", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 159.91, "p95_ms": 201.83, "p99_ms": 212.94, "server_cpu_pct": 150, "client_lag_p95_ms": 5.72}
+{"runtime": "rust", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 6.43, "p95_ms": 6.95, "p99_ms": 7.06, "server_cpu_pct": 0, "client_lag_p95_ms": 1.14}
+{"runtime": "rust", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.07, "p95_ms": 6.75, "p99_ms": 6.87, "server_cpu_pct": 10, "client_lag_p95_ms": 1.07}
+{"runtime": "rust", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.24, "p95_ms": 7.08, "p99_ms": 13.49, "server_cpu_pct": 20, "client_lag_p95_ms": 1.09}

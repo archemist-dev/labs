@@ -115,6 +115,19 @@ The standalone program with the loop fixed is 2.3x faster than the same Rust cal
 
 p95 and p99 are in the JSON files but not compared: on this burstable instance, single 20 s windows spiked to 20 to 780 ms at random, on every runtime (3.12 + orjson at 1,000 req/s: 8.7 ms in run 1, 81 ms in run 2), while the medians agreed. The 3.14t collapse repeated in both runs with errors and both hyperthreads full; the load client stayed on time (send lag p95 7 to 8 ms), so the server caused it.
 
+### Follow-up 3: the API as a Rust program (EC2, 2026-12-07)
+
+`rust_pure/src/bin/pricing_api.rs` is `api_server.py` in Rust, built the same way: standard library only, a thread per connection, a blocking 5 ms sleep as the database call, the connection closed after each response (Rust's standard library has no JSON, so the file holds a small parser). Its responses are byte-identical to the Python server's (checked on 300 orders). `api_test.py <program> --binary` drives it with the same load client. Run with `./run_rust_api.sh` on a fourth t3.small (eu-central-1, same CPU model, Ubuntu 26.04.1), next to CPython 3.12 and 3.14t in the same run; raw log [results-ec2-t3small-rustapi-2026-12-07.txt](results-ec2-t3small-rustapi-2026-12-07.txt), results `api-rust-run1.json`, `api-rust-run2.json`. Run 1 / run 2:
+
+| Server | p50 at 100 / 500 / 1,000 req/s | Server CPU at 100 / 500 / 1,000 | Errors at 1,000 |
+| --- | --- | --- | --- |
+| CPython 3.12 | 6.7-6.8 / 6.4 / 6.5 ms | 10 / 30 / 55% | 0 |
+| CPython 3.14t | 6.9-7.1 / 6.9-7.0 / **122-160 ms** | 15-20 / 70-75 / **145-150%** | 0 |
+| Rust | 6.4-6.6 / 6.1-6.2 / 6.2-6.3 ms | under 5 / 10 / 20% | 0 |
+
+- Rust answers in 6.2 to 6.3 ms at 1,000 requests a second against 6.5 ms for CPython 3.12: 5 ms of both is the wait. It needs about a third of the CPU (20% against 55%). Server CPU is read from `ps` in whole seconds over 20 s, so it moves in 5% steps.
+- **The free-threaded failures did not repeat.** On 2026-12-02 the 3.14t server failed 1,616 and 1,949 of 20,000 requests at 1,000 requests a second with a median above one second. On this server (same instance type, same versions) no request failed in either run; the median was 122 to 160 ms, about 20 times the normal 6.5 ms, with the same 145 to 150% CPU. Both servers show the build cannot keep up at this load on one physical core; how badly it fails differs between instances. Published text says "could not keep up" and gives both results.
+
 ### Compatibility (Linux x86-64 wheels, `--only-binary`)
 
 All 8 packages install and import on CPython 3.12 and 3.14. 3.14t: no wheel for orjson 3.13.0 (its build says it does not support free-threaded Python) and psycopg-binary 3.3.9. PyPy 3.11: only pydantic 2.14.4; numpy 2.5.5, pandas 3.1.2, orjson 3.13.0, uvloop 0.23.0, cryptography 50.0.2 and lxml 6.2.1 have no PyPy wheel, and psycopg installs without its binary part and fails to import. Same on the laptop (macOS arm64).
