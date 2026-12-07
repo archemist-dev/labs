@@ -7,6 +7,7 @@ Needs Google Chrome; fonts load from Google Fonts.
 """
 import json
 import math
+import re
 import subprocess
 import sys
 import tempfile
@@ -211,6 +212,33 @@ def cover(runs):
 DIAGRAMS = {"Response - 1 Timeline": timeline, "Response - 2 Load": knee,
             "Response - 3 Fan-out": waffle, "Response - Cover": cover}
 SIZES = {"Response - Cover": (1920, 1080)}
+# Light mode (same as 08-table-bloat): one color map over the finished SVG, so "<name> Light.png" is the
+# same drawing on a white page with a thin border. Used by the site's light theme, Medium and LinkedIn.
+LIGHT_MAP = {"#1b1d21": "#ffffff", "#f2efe9": "#1b1d21", "#9aa1ab": "#3f444d", "#8a8f98": "#6b717b",
+             "#5c6370": "#868e9c", "#e5484d": "#d1343a", "#34c77b": "#1f9d5c", "#24272c": "#f1efea",
+             "#2c3036": "#e3e1dc", "#20352a": "#dcf1e5"}
+LIGHT_BORDER = "#e3e1dc"
+
+
+def light(fn):
+    """Wrap a diagram: same drawing on white. The flask keeps its dark details; only its light outline turns dark."""
+    logo = LOGO.replace("#f2efe9", "#1b1d21")
+
+    def draw(*args):
+        svg = fn(*args).replace(LOGO, "@@LOGO@@").replace("url(#gRed)", RED).replace("url(#gGreen)", GREEN)
+        svg = re.sub("|".join(LIGHT_MAP), lambda m: LIGHT_MAP[m.group(0)], svg)
+        svg = svg.replace("@@LOGO@@", logo)
+        w, h = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg).groups()
+        border = (f'<rect x="1" y="1" width="{int(w) - 2}" height="{int(h) - 2}" fill="none" '
+                  f'stroke="{LIGHT_BORDER}" stroke-width="2"/>')
+        return svg[:-len("</svg>")] + border + "</svg>"
+    return draw
+
+
+SIZES.update({f"{name} Light": size for name, size in list(SIZES.items())})
+DIAGRAMS.update({f"{name} Light": light(fn) for name, fn in list(DIAGRAMS.items())})
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     data = load_runs()

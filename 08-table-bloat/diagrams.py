@@ -372,9 +372,10 @@ DIAGRAMS = {"Bloat - Cover": cover, "Bloat - 1 Versions": versions, "Bloat - 2 G
             "Bloat - 3 Fixes": fixes, "Bloat - 4 After": after, "Bloat - Cover Medium": cover_medium,
             "Bloat - Cover Medium Light": cover_medium_light,
             "Bloat - 1 Versions Light": light(versions), "Bloat - 2 Growth Light": light(growth),
-            "Bloat - 3 Fixes Light": light(fixes), "Bloat - 4 After Light": light(after)}
+            "Bloat - 3 Fixes Light": light(fixes), "Bloat - 4 After Light": light(after),
+            "Bloat - Cover Light": light(cover)}
 SIZES = {"Bloat - Cover": (1920, 1080), "Bloat - Cover Medium": (1920, 1080),
-         "Bloat - Cover Medium Light": (1920, 1080)}
+         "Bloat - Cover Medium Light": (1920, 1080), "Bloat - Cover Light": (1920, 1080)}
 
 if __name__ == "__main__":
     out = Path(sys.argv[1])
