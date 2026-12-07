@@ -1,6 +1,7 @@
 """Web API test: start api_server.py on one runtime, send an open-loop load, report latency and server CPU.
 
 Usage: python api_test.py <server python> [--json json|orjson] [--rps 100,500,1000] [--seconds 20] [--out api.json]
+       python api_test.py rust_pure/target/release/pricing_api --binary   (the same API as a Rust program)
 The load client runs on the interpreter that runs this script (CPython 3.12 in run_api.sh), the server on <server python>.
 Open loop: requests go out on schedule whether or not earlier ones came back; latency counts from the scheduled
 time, so queueing is not hidden. Each request is a new connection (the server closes it).
@@ -92,16 +93,18 @@ def main():
     ap.add_argument("--warm", type=float, default=5)
     ap.add_argument("--wait-ms", default="5")
     ap.add_argument("--out")
+    ap.add_argument("--binary", action="store_true", help="the first argument is a server program (the Rust API), not a Python")
     args = ap.parse_args()
 
     bodies = [json.dumps(o, separators=(",", ":")).encode() for o in make_orders(2000, seed=99)]
     env = {**os.environ, "PORT": str(PORT), "JSON": args.json, "WAIT_MS": args.wait_ms}
-    info = subprocess.run([args.server_python, "-c", "import sys,platform;g=getattr(sys,'_is_gil_enabled',lambda:True)();"
+    info = ["rust", "False"] if args.binary else subprocess.run([args.server_python, "-c", "import sys,platform;g=getattr(sys,'_is_gil_enabled',lambda:True)();"
                            "j=getattr(sys,'_jit',None);"
                            "print(platform.python_implementation().lower()+'%d.%d'%sys.version_info[:2]+('' if g else 't'),"
                            "platform.python_implementation()=='PyPy' or bool(j and j.is_enabled()))"],
                           capture_output=True, text=True, env=env).stdout.split()
-    server = subprocess.Popen([args.server_python, os.path.join(HERE, "api_server.py")], env=env, cwd=HERE)
+    command = [args.server_python] if args.binary else [args.server_python, os.path.join(HERE, "api_server.py")]
+    server = subprocess.Popen(command, env=env, cwd=HERE)
     try:
         wait_ready()
         for rps in [int(x) for x in args.rps.split(",")]:

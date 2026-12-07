@@ -70,11 +70,36 @@ AWS EC2 t3.small (unlimited credits on), eu-central-1, Intel Xeon Platinum 8259C
 | CPython 3.14t (no GIL) | 4.41 to 4.45 s | 2.34 to 2.42 s | | | 0.26 to 0.27 s |
 | PyPy 3.11 | 0.56 to 0.64 s | 0.20 to 0.21 s | | | 1.32 to 1.50 s |
 
-Against CPython 3.12 naive (about 4.0 s): the loop fix 1.9x, mypyc 3.4x, Cython on unchanged code 2.2x, the 3.14 JIT 1.1x on naive and nothing on the fixed loop, Rust 15x, PyPy 6.6x on naive and 19x on the fixed loop. PyPy's first (cold) run of the fixed loop: 0.25 s. Runs agree within 5% except PyPy naive (14%), PyPy + Rust (14%) and Rust on 3.12 (7%): quote those as ranges.
+Against CPython 3.12 naive (about 4.0 s): the loop fix 1.9x, the fixed file compiled with mypyc 3.4x and with Cython 2.2x (both include the loop fix; on top of it they add 1.8x and 1.1x), the 3.14 JIT 1.1x on naive and nothing on the fixed loop, Rust 15x, PyPy 6.6x on naive and 19x on the fixed loop. PyPy's first (cold) run of the fixed loop: 0.25 s. Runs agree within 5% except PyPy naive (14%), PyPy + Rust (14%) and Rust on 3.12 (7%): quote those as ranges.
 
 Memory (peak RSS, includes the 100,000 orders): CPython 135 to 142 MB, 3.14t 157 MB, PyPy 314 to 325 MB, PyPy calling the Rust module 757 MB (PyPy emulates CPython's C API for extensions: slower and much bigger).
 
 Threads (`fast`): 3.14 2.09 to 2.15 s on 1 thread, 2.11 to 2.13 s on 2 (the GIL). 3.14t 2.35 to 2.38 s on 1, 2.39 to 2.41 s on 2: no gain, because the 2 vCPUs are one physical core. Rust on 3.14t: 0.26 s on 1 and on 2 threads. (On the laptop, 14 cores, the same code on 3.14t ran 1.9x faster on 2 threads.)
+
+### Follow-up: the loop fixed in Rust too (EC2, 2026-12-07)
+
+The Rust function above is a direct port of `pricing_naive.py`, so comparing it with PyPy on the fixed loop is not like for like. `price_all_fast` in `rust_pricing/src/lib.rs` (variant `rustfast`) applies the same loop fix. Run with `./run_rust_fast.sh` on a second t3.small (eu-central-1, same CPU model, Ubuntu 26.04.1, same versions); raw log [results-ec2-t3small-rustfast-2026-12-07.txt](results-ec2-t3small-rustfast-2026-12-07.txt), results `cpu-rustfast-run1.json`, `cpu-rustfast-run2.json`. Run 1 / run 2, same checksum:
+
+| Runtime | naive | fast | Rust | Rust, loop fixed |
+| --- | --- | --- | --- | --- |
+| CPython 3.12 | 3.83 / 3.86 s | 2.02 / 2.04 s | 0.27 / 0.26 s | 0.168 / 0.169 s |
+| PyPy 3.11 | 0.54 / 0.55 s | 0.20 / 0.20 s | 1.31 / 1.48 s | 1.39 / 1.39 s |
+
+Rust with the loop fixed is 23x against this run's naive and about 1.2x faster than PyPy on the fixed loop. The fix gains less in Rust (1.6x) than in Python (1.9x) because reading the Python dicts is most of what is left.
+
+### Follow-up 2: the whole job in Rust, no Python (EC2, 2026-12-07)
+
+Both Rust rows above are one function called from CPython (PyO3): the timing includes reading 100,000 Python dicts and building the Python result list. `rust_pure/` is the same job as a standalone Rust program with no dependencies: the same order generator (same LCG, same numbers) fills Rust structs, and only the pricing is timed, as in `cpu_test.py`. `pure_test.py` runs it and hashes its results; the checksum is the same as every Python variant. Run with `./run_rust_pure.sh` on a third t3.small (eu-central-1, same CPU model, Ubuntu 26.04.1, rustc 1.100.1); raw log [results-ec2-t3small-rustpure-2026-12-07.txt](results-ec2-t3small-rustpure-2026-12-07.txt), results `cpu-rustpure-run1.json`, `cpu-rustpure-run2.json`. Run 1 / run 2:
+
+| Variant | Time | Against this run's start |
+| --- | --- | --- |
+| CPython 3.12, naive (the start) | 4.08 / 3.86 s | 1x |
+| PyPy 3.11, loop fixed | 0.200 / 0.207 s | 20x |
+| Rust function from CPython, loop fixed | 0.180 / 0.168 s | 23x |
+| Rust program, direct port | 0.165 / 0.163 s | 24x |
+| Rust program, loop fixed | 0.075 / 0.074 s | 53x |
+
+The standalone program with the loop fixed is 2.3x faster than the same Rust called from Python and 2.7x faster than PyPy on the fixed loop. About 0.10 s of the Rust function's 0.17 s is the Python boundary (reading the dicts, building the result list), not the pricing. PyPy on the fixed loop is 20x in this run and 19x in the two earlier ones.
 
 ### Web API (5 ms simulated database call; run 1 / run 2)
 
@@ -89,6 +114,19 @@ Threads (`fast`): 3.14 2.09 to 2.15 s on 1 thread, 2.11 to 2.13 s on 2 (the GIL)
 | CPython 3.14 + orjson | 7.0 / 6.7-6.8 / 6.7 ms | 10 / 40 / 60-65% | 0 |
 
 p95 and p99 are in the JSON files but not compared: on this burstable instance, single 20 s windows spiked to 20 to 780 ms at random, on every runtime (3.12 + orjson at 1,000 req/s: 8.7 ms in run 1, 81 ms in run 2), while the medians agreed. The 3.14t collapse repeated in both runs with errors and both hyperthreads full; the load client stayed on time (send lag p95 7 to 8 ms), so the server caused it.
+
+### Follow-up 3: the API as a Rust program (EC2, 2026-12-07)
+
+`rust_pure/src/bin/pricing_api.rs` is `api_server.py` in Rust, built the same way: standard library only, a thread per connection, a blocking 5 ms sleep as the database call, the connection closed after each response (Rust's standard library has no JSON, so the file holds a small parser). Its responses are byte-identical to the Python server's (checked on 300 orders). `api_test.py <program> --binary` drives it with the same load client. Run with `./run_rust_api.sh` on a fourth t3.small (eu-central-1, same CPU model, Ubuntu 26.04.1), next to CPython 3.12 and 3.14t in the same run; raw log [results-ec2-t3small-rustapi-2026-12-07.txt](results-ec2-t3small-rustapi-2026-12-07.txt), results `api-rust-run1.json`, `api-rust-run2.json`. Run 1 / run 2:
+
+| Server | p50 at 100 / 500 / 1,000 req/s | Server CPU at 100 / 500 / 1,000 | Errors at 1,000 |
+| --- | --- | --- | --- |
+| CPython 3.12 | 6.7-6.8 / 6.4 / 6.5 ms | 10 / 30 / 55% | 0 |
+| CPython 3.14t | 6.9-7.1 / 6.9-7.0 / **122-160 ms** | 15-20 / 70-75 / **145-150%** | 0 |
+| Rust | 6.4-6.6 / 6.1-6.2 / 6.2-6.3 ms | under 5 / 10 / 20% | 0 |
+
+- Rust answers in 6.2 to 6.3 ms at 1,000 requests a second against 6.5 ms for CPython 3.12: 5 ms of both is the wait. It needs about a third of the CPU (20% against 55%). Server CPU is read from `ps` in whole seconds over 20 s, so it moves in 5% steps.
+- **The free-threaded failures did not repeat.** On 2026-12-02 the 3.14t server failed 1,616 and 1,949 of 20,000 requests at 1,000 requests a second with a median above one second. On this server (same instance type, same versions) no request failed in either run; the median was 122 to 160 ms, about 20 times the normal 6.5 ms, with the same 145 to 150% CPU. Both servers show the build cannot keep up at this load on one physical core; how badly it fails differs between instances. Published text says "could not keep up" and gives both results.
 
 ### Compatibility (Linux x86-64 wheels, `--only-binary`)
 

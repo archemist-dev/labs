@@ -68,8 +68,52 @@ fn price_all(orders: &Bound<'_, PyList>, stores: Vec<(i64, f64, f64)>) -> PyResu
     Ok(out)
 }
 
+/// The same job with the loop fixed the way pricing_fast.py fixes it: store values prepared once, stores compared
+/// by the haversine term `a`, one full distance per order. Same results as price_all.
+#[pyfunction]
+fn price_all_fast(orders: &Bound<'_, PyList>, stores: Vec<(i64, f64, f64)>) -> PyResult<Vec<(i64, i64, i64)>> {
+    let prepared: Vec<(i64, f64, f64, f64, f64, f64)> = stores
+        .iter()
+        .map(|&(sid, lat, lon)| (sid, lat.to_radians(), lon.to_radians(), lat.to_radians().cos(), lat, lon))
+        .collect();
+    let mut out = Vec::with_capacity(orders.len());
+    for order in orders.iter() {
+        let order = order.cast::<PyDict>()?;
+        let olat: f64 = get(order, "lat")?;
+        let olon: f64 = get(order, "lon")?;
+        let (p2, l2) = (olat.to_radians(), olon.to_radians());
+        let cos_p2 = p2.cos();
+
+        let (mut best, mut best_a) = (prepared[0], 10.0f64);
+        for &st in &prepared {
+            let a = ((p2 - st.1) / 2.0).sin().powi(2) + st.3 * cos_p2 * ((l2 - st.2) / 2.0).sin().powi(2);
+            if a < best_a {
+                best_a = a;
+                best = st;
+            }
+        }
+        let km = haversine_km(best.4, best.5, olat, olon);
+
+        let mut subtotal: i64 = 0;
+        let items: Bound<'_, PyList> = get(order, "items")?;
+        for item in items.iter() {
+            let item = item.cast::<PyDict>()?;
+            let unit: i64 = get(item, "unit_pence")?;
+            let qty: i64 = get(item, "qty")?;
+            subtotal += unit * qty;
+        }
+        let promo: String = get(order, "promo")?;
+        let discount = if promo == "WELCOME10" { subtotal * 10 / 100 } else { 0 };
+        let fee = if promo == "FREEDEL" { 0 } else { delivery_fee(km) };
+        let total = subtotal - discount + fee;
+        out.push((total, total * VAT_PCT / (100 + VAT_PCT), best.0));
+    }
+    Ok(out)
+}
+
 #[pymodule(gil_used = false)]
 fn pricing_rust(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(price_all, m)?)?;
+    m.add_function(wrap_pyfunction!(price_all_fast, m)?)?;
     Ok(())
 }

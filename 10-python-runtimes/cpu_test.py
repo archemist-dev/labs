@@ -1,7 +1,7 @@
 """CPU job: price 100,000 orders (nearest of 50 stores, discount, delivery fee, VAT) on the current runtime.
 
 Usage: python cpu_test.py <variant> [--threads N] [--orders N] [--repeats N] [--json out.json]
-Variants: naive, fast, mypyc, cython, rust  (mypyc/cython/rust need build.sh first)
+Variants: naive, fast, mypyc, cython, rust, rustfast (the loop fixed in Rust too)  (mypyc/cython/rust need build.sh first)
 Prints one JSON line: runtime, variant, threads, first run, median of the warm runs, checksum, peak RSS.
 """
 import argparse
@@ -30,6 +30,8 @@ def load_variant(name):
         return mod.price_all
     if name == "rust":
         return importlib.import_module("pricing_rust").price_all
+    if name == "rustfast":
+        return importlib.import_module("pricing_rust").price_all_fast
     sys.exit(f"unknown variant {name}")
 
 
