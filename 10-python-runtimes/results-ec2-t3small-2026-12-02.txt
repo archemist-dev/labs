@@ -1,0 +1,229 @@
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+  stable-x86_64-unknown-linux-gnu installed - rustc 1.100.1 (20ddd0171 2026-11-25)
+
+
+Rust is installed now. Great!
+
+To get started you may need to restart your current shell.
+This would reload your PATH environment variable to include
+Cargo's bin directory ($HOME/.cargo/bin).
+
+To configure your current shell, you need to source the
+corresponding env file under $HOME/.cargo.
+
+Consider running the right command for your shell (note the leading DOT):
+. "$HOME/.cargo/env" # For sh/ash/dash/pdksh/bash
+cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+CC_x86_64-unknown-linux-gnu = None
+cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+CC_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=HOST_CC
+HOST_CC = None
+cargo:rerun-if-env-changed=CC
+CC = None
+cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+cargo:rerun-if-env-changed=CPATH
+cargo:rerun-if-env-changed=C_INCLUDE_PATH
+cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=COMPILER_PATH
+cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+CRATE_CC_NO_DEFAULTS = None
+cargo:rerun-if-env-changed=CFLAGS
+CFLAGS = None
+cargo:rerun-if-env-changed=HOST_CFLAGS
+HOST_CFLAGS = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+CFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+CFLAGS_x86_64-unknown-linux-gnu = None
+== 3.12.13 (cpython3.12)
+mypyc ok
+cython ok
+rust ok
+== 3.14.5 (cpython3.14)
+mypyc ok
+cython ok
+rust ok
+== 3.14.5t (cpython3.14t)
+mypyc ok
+cython ok
+rust ok
+== pypy3.11 (pypy3.11)
+rust ok
+== machine
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       489Mi       467Mi       2.8Mi       1.1Gi       1.4Gi
+3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]
+3.14.5 (main, Jun  2 2026, 22:25:17) [Clang 22.1.3 ]
+3.14.5 free-threading build (main, Jun  2 2026, 22:25:39) [Clang 22.1.3 ]
+3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+== cpu, run 1
+cpython3.12         naive   threads=1  first 6.174s  median 4.039s  rss 136.4 MB  02624b82cad5efb4
+cpython3.12         fast    threads=1  first 2.038s  median 2.044s  rss 135.7 MB  02624b82cad5efb4
+cpython3.14         naive   threads=1  first 4.122s  median 4.086s  rss 142.4 MB  02624b82cad5efb4
+cpython3.14         fast    threads=1  first 2.156s  median 2.063s  rss 141.3 MB  02624b82cad5efb4
+pypy3.11       jit  naive   threads=1  first 0.608s  median 0.559s  rss 323.7 MB  02624b82cad5efb4
+pypy3.11       jit  fast    threads=1  first 0.246s  median 0.211s  rss 323.5 MB  02624b82cad5efb4
+cpython3.14t        naive   threads=1  first 4.739s  median 4.453s  rss 158.2 MB  02624b82cad5efb4
+cpython3.14t        fast    threads=1  first 3.658s  median 2.416s  rss 157.4 MB  02624b82cad5efb4
+cpython3.14    jit  naive   threads=1  first 3.710s  median 3.606s  rss 142.8 MB  02624b82cad5efb4
+cpython3.14    jit  fast    threads=1  first 2.177s  median 2.099s  rss 142.5 MB  02624b82cad5efb4
+cpython3.12         mypyc   threads=1  first 1.143s  median 1.148s  rss 135.7 MB  02624b82cad5efb4
+cpython3.12         cython  threads=1  first 1.909s  median 1.824s  rss 135.9 MB  02624b82cad5efb4
+cpython3.14         mypyc   threads=1  first 1.254s  median 1.274s  rss 141.6 MB  02624b82cad5efb4
+cpython3.14         cython  threads=1  first 1.997s  median 1.880s  rss 141.9 MB  02624b82cad5efb4
+cpython3.12         rust    threads=1  first 0.260s  median 0.274s  rss 138.2 MB  02624b82cad5efb4
+cpython3.14         rust    threads=1  first 0.305s  median 0.262s  rss 143.8 MB  02624b82cad5efb4
+pypy3.11       jit  rust    threads=1  first 1.727s  median 1.324s  rss 756.9 MB  02624b82cad5efb4
+cpython3.14         fast    threads=1  first 2.143s  median 2.151s  rss 141.3 MB  02624b82cad5efb4
+cpython3.14         fast    threads=2  first 2.221s  median 2.130s  rss 142.8 MB  02624b82cad5efb4
+cpython3.14t        fast    threads=1  first 2.407s  median 2.353s  rss 157.6 MB  02624b82cad5efb4
+cpython3.14t        fast    threads=2  first 2.438s  median 2.395s  rss 164.6 MB  02624b82cad5efb4
+cpython3.14t        rust    threads=1  first 0.303s  median 0.268s  rss 158.6 MB  02624b82cad5efb4
+cpython3.14t        rust    threads=2  first 0.318s  median 0.263s  rss 164.5 MB  02624b82cad5efb4
+== api, run 1
+Traceback (most recent call last):
+  File "/home/ubuntu/10-python-runtimes/api_test.py", line 129, in <module>
+    main()
+  File "/home/ubuntu/10-python-runtimes/api_test.py", line 111, in main
+    cpu = (cpu_seconds(server.pid) - c0) / args.seconds * 100
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+== api, run 1
+{"runtime": "cpython3.12", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.09, "p95_ms": 13.24, "p99_ms": 27.54, "server_cpu_pct": 15, "client_lag_p95_ms": 1.48}
+{"runtime": "cpython3.12", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.61, "p95_ms": 7.29, "p99_ms": 7.67, "server_cpu_pct": 35, "client_lag_p95_ms": 1.07}
+{"runtime": "cpython3.12", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.63, "p95_ms": 8.02, "p99_ms": 9.33, "server_cpu_pct": 60, "client_lag_p95_ms": 1.01}
+{"runtime": "cpython3.14", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.18, "p95_ms": 7.99, "p99_ms": 9.59, "server_cpu_pct": 10, "client_lag_p95_ms": 1.22}
+{"runtime": "cpython3.14", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.77, "p95_ms": 7.55, "p99_ms": 8.6, "server_cpu_pct": 40, "client_lag_p95_ms": 1.08}
+{"runtime": "cpython3.14", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 7.19, "p95_ms": 777.79, "p99_ms": 870.36, "server_cpu_pct": 75, "client_lag_p95_ms": 69.56}
+{"runtime": "cpython3.14", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.08, "p95_ms": 7.59, "p99_ms": 7.89, "server_cpu_pct": 10, "client_lag_p95_ms": 1.17}
+{"runtime": "cpython3.14", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.87, "p95_ms": 47.31, "p99_ms": 174.63, "server_cpu_pct": 45, "client_lag_p95_ms": 1.45}
+{"runtime": "cpython3.14", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.74, "p95_ms": 8.35, "p99_ms": 10.07, "server_cpu_pct": 65, "client_lag_p95_ms": 0.98}
+{"runtime": "pypy3.11", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.85, "p95_ms": 8.5, "p99_ms": 9.41, "server_cpu_pct": 20, "client_lag_p95_ms": 1.17}
+{"runtime": "pypy3.11", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.75, "p95_ms": 8.38, "p99_ms": 14.96, "server_cpu_pct": 30, "client_lag_p95_ms": 1.13}
+{"runtime": "pypy3.11", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.51, "p95_ms": 7.81, "p99_ms": 8.97, "server_cpu_pct": 40, "client_lag_p95_ms": 1.08}
+{"runtime": "cpython3.14t", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.49, "p95_ms": 25.23, "p99_ms": 85.81, "server_cpu_pct": 30, "client_lag_p95_ms": 3.27}
+{"runtime": "cpython3.14t", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 7.2, "p95_ms": 7.97, "p99_ms": 9.05, "server_cpu_pct": 85, "client_lag_p95_ms": 1.09}
+{"runtime": "cpython3.14t", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 1616, "p50_ms": 1025.15, "p95_ms": 1531.16, "p99_ms": 1727.49, "server_cpu_pct": 150, "client_lag_p95_ms": 7.16}
+{"runtime": "cpython3.12", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 6.96, "p95_ms": 7.42, "p99_ms": 7.67, "server_cpu_pct": 10, "client_lag_p95_ms": 1.17}
+{"runtime": "cpython3.12", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.6, "p95_ms": 7.29, "p99_ms": 7.59, "server_cpu_pct": 30, "client_lag_p95_ms": 1.1}
+{"runtime": "cpython3.12", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.71, "p95_ms": 8.67, "p99_ms": 13.1, "server_cpu_pct": 60, "client_lag_p95_ms": 1.0}
+{"runtime": "cpython3.14", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.01, "p95_ms": 7.49, "p99_ms": 7.8, "server_cpu_pct": 10, "client_lag_p95_ms": 1.17}
+{"runtime": "cpython3.14", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.81, "p95_ms": 97.52, "p99_ms": 303.84, "server_cpu_pct": 40, "client_lag_p95_ms": 3.17}
+{"runtime": "cpython3.14", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.69, "p95_ms": 8.11, "p99_ms": 10.15, "server_cpu_pct": 65, "client_lag_p95_ms": 0.98}
+== cpu, run 2
+cpython3.12         naive   threads=1  first 3.838s  median 3.896s  rss 135.1 MB  02624b82cad5efb4
+cpython3.12         fast    threads=1  first 2.119s  median 2.048s  rss 135.3 MB  02624b82cad5efb4
+cpython3.14         naive   threads=1  first 4.213s  median 4.062s  rss 141.1 MB  02624b82cad5efb4
+cpython3.14         fast    threads=1  first 2.176s  median 2.091s  rss 141.0 MB  02624b82cad5efb4
+pypy3.11       jit  naive   threads=1  first 0.901s  median 0.636s  rss 313.8 MB  02624b82cad5efb4
+pypy3.11       jit  fast    threads=1  first 0.254s  median 0.204s  rss 325.1 MB  02624b82cad5efb4
+cpython3.14t        naive   threads=1  first 4.471s  median 4.413s  rss 157.5 MB  02624b82cad5efb4
+cpython3.14t        fast    threads=1  first 2.386s  median 2.341s  rss 157.5 MB  02624b82cad5efb4
+cpython3.14    jit  naive   threads=1  first 3.680s  median 3.657s  rss 142.7 MB  02624b82cad5efb4
+cpython3.14    jit  fast    threads=1  first 2.167s  median 2.088s  rss 142.5 MB  02624b82cad5efb4
+cpython3.12         mypyc   threads=1  first 1.177s  median 1.168s  rss 135.6 MB  02624b82cad5efb4
+cpython3.12         cython  threads=1  first 1.831s  median 1.829s  rss 135.8 MB  02624b82cad5efb4
+cpython3.14         mypyc   threads=1  first 1.258s  median 1.257s  rss 141.5 MB  02624b82cad5efb4
+cpython3.14         cython  threads=1  first 2.967s  median 1.961s  rss 141.8 MB  02624b82cad5efb4
+cpython3.12         rust    threads=1  first 0.263s  median 0.255s  rss 138.0 MB  02624b82cad5efb4
+cpython3.14         rust    threads=1  first 0.263s  median 0.261s  rss 143.8 MB  02624b82cad5efb4
+pypy3.11       jit  rust    threads=1  first 1.788s  median 1.504s  rss 757.4 MB  02624b82cad5efb4
+cpython3.14         fast    threads=1  first 2.160s  median 2.086s  rss 141.2 MB  02624b82cad5efb4
+cpython3.14         fast    threads=2  first 2.187s  median 2.111s  rss 142.7 MB  02624b82cad5efb4
+cpython3.14t        fast    threads=1  first 3.697s  median 2.378s  rss 157.3 MB  02624b82cad5efb4
+cpython3.14t        fast    threads=2  first 2.439s  median 2.410s  rss 164.3 MB  02624b82cad5efb4
+cpython3.14t        rust    threads=1  first 0.312s  median 0.263s  rss 158.4 MB  02624b82cad5efb4
+cpython3.14t        rust    threads=2  first 0.320s  median 0.264s  rss 164.8 MB  02624b82cad5efb4
+== api, run 2
+{"runtime": "cpython3.12", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.09, "p95_ms": 15.87, "p99_ms": 31.27, "server_cpu_pct": 15, "client_lag_p95_ms": 1.54}
+{"runtime": "cpython3.12", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.72, "p95_ms": 7.49, "p99_ms": 9.02, "server_cpu_pct": 35, "client_lag_p95_ms": 1.07}
+{"runtime": "cpython3.12", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.59, "p95_ms": 7.85, "p99_ms": 8.9, "server_cpu_pct": 60, "client_lag_p95_ms": 1.01}
+{"runtime": "cpython3.14", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.2, "p95_ms": 13.24, "p99_ms": 35.56, "server_cpu_pct": 15, "client_lag_p95_ms": 1.4}
+{"runtime": "cpython3.14", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.62, "p95_ms": 7.32, "p99_ms": 7.65, "server_cpu_pct": 35, "client_lag_p95_ms": 1.07}
+{"runtime": "cpython3.14", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.8, "p95_ms": 399.93, "p99_ms": 552.35, "server_cpu_pct": 70, "client_lag_p95_ms": 13.02}
+{"runtime": "cpython3.14", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.14, "p95_ms": 7.64, "p99_ms": 7.89, "server_cpu_pct": 10, "client_lag_p95_ms": 1.17}
+{"runtime": "cpython3.14", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.72, "p95_ms": 338.93, "p99_ms": 956.27, "server_cpu_pct": 45, "client_lag_p95_ms": 11.74}
+{"runtime": "cpython3.14", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.77, "p95_ms": 8.32, "p99_ms": 9.66, "server_cpu_pct": 70, "client_lag_p95_ms": 0.99}
+{"runtime": "pypy3.11", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.87, "p95_ms": 8.56, "p99_ms": 9.71, "server_cpu_pct": 15, "client_lag_p95_ms": 1.17}
+{"runtime": "pypy3.11", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.6, "p95_ms": 19.59, "p99_ms": 109.75, "server_cpu_pct": 25, "client_lag_p95_ms": 2.17}
+{"runtime": "pypy3.11", "jit": true, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.54, "p95_ms": 7.8, "p99_ms": 9.27, "server_cpu_pct": 35, "client_lag_p95_ms": 1.08}
+{"runtime": "cpython3.14t", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 7.41, "p95_ms": 19.07, "p99_ms": 42.34, "server_cpu_pct": 30, "client_lag_p95_ms": 2.16}
+{"runtime": "cpython3.14t", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 7.21, "p95_ms": 8.36, "p99_ms": 9.39, "server_cpu_pct": 85, "client_lag_p95_ms": 1.11}
+{"runtime": "cpython3.14t", "jit": false, "json": "json", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 1949, "p50_ms": 1120.83, "p95_ms": 1573.46, "p99_ms": 1873.54, "server_cpu_pct": 150, "client_lag_p95_ms": 8.32}
+{"runtime": "cpython3.12", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 6.91, "p95_ms": 7.42, "p99_ms": 7.58, "server_cpu_pct": 10, "client_lag_p95_ms": 1.19}
+{"runtime": "cpython3.12", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.64, "p95_ms": 7.26, "p99_ms": 7.67, "server_cpu_pct": 30, "client_lag_p95_ms": 1.09}
+{"runtime": "cpython3.12", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.74, "p95_ms": 81.38, "p99_ms": 195.77, "server_cpu_pct": 65, "client_lag_p95_ms": 1.29}
+{"runtime": "cpython3.14", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 100, "requests": 2000, "errors": 0, "p50_ms": 6.96, "p95_ms": 7.46, "p99_ms": 7.6, "server_cpu_pct": 10, "client_lag_p95_ms": 1.19}
+{"runtime": "cpython3.14", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 500, "requests": 10000, "errors": 0, "p50_ms": 6.73, "p95_ms": 24.31, "p99_ms": 216.75, "server_cpu_pct": 40, "client_lag_p95_ms": 1.24}
+{"runtime": "cpython3.14", "jit": false, "json": "orjson", "wait_ms": 5.0, "rps": 1000, "requests": 20000, "errors": 0, "p50_ms": 6.65, "p95_ms": 12.46, "p99_ms": 32.67, "server_cpu_pct": 60, "client_lag_p95_ms": 1.07}
+== compat
+3.12.13    numpy==2.5.5                 ok
+3.12.13    pandas==3.1.2                ok
+3.12.13    pydantic==2.14.4             ok
+3.12.13    orjson==3.13.0               ok
+3.12.13    psycopg[binary]==3.3.9       ok
+3.12.13    uvloop==0.23.0               ok
+3.12.13    cryptography==50.0.2         ok
+3.12.13    lxml==6.2.1                  ok
+3.14.5     numpy==2.5.5                 ok
+3.14.5     pandas==3.1.2                ok
+3.14.5     pydantic==2.14.4             ok
+3.14.5     orjson==3.13.0               ok
+3.14.5     psycopg[binary]==3.3.9       ok
+3.14.5     uvloop==0.23.0               ok
+3.14.5     cryptography==50.0.2         ok
+3.14.5     lxml==6.2.1                  ok
+3.14.5t    numpy==2.5.5                 ok
+3.14.5t    pandas==3.1.2                ok
+3.14.5t    pydantic==2.14.4             ok
+3.14.5t    orjson==3.13.0               no-wheel
+3.14.5t    psycopg[binary]==3.3.9       no-wheel
+3.14.5t    uvloop==0.23.0               ok
+3.14.5t    cryptography==50.0.2         ok
+3.14.5t    lxml==6.2.1                  ok
+pypy3.11   numpy==2.5.5                 no-wheel
+pypy3.11   pandas==3.1.2                no-wheel
+pypy3.11   pydantic==2.14.4             ok
+pypy3.11   orjson==3.13.0               no-wheel
+pypy3.11   psycopg[binary]==3.3.9       import-fails
+pypy3.11   uvloop==0.23.0               no-wheel
+pypy3.11   cryptography==50.0.2         no-wheel
+pypy3.11   lxml==6.2.1                  no-wheel
+== done

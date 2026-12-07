@@ -1,0 +1,5 @@
+.venv-*/
+build/
+rust_pricing/target/
+*.so
+__pycache__/
