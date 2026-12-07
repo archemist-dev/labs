@@ -3,6 +3,7 @@
 Usage: python3 diagrams.py OUT_DIR
 Needs Google Chrome; fonts load from Google Fonts.
 """
+import re
 import subprocess
 import sys
 import tempfile
@@ -116,6 +117,30 @@ def levels():
 
 DIAGRAMS = {"Payload - 1 Size": size, "Payload - 2 Scale": scale,
             "Payload - 3 Schema change": schema, "Payload - 4 Levels": levels}
+
+# Light mode (same as 08-table-bloat): one color map over the finished SVG, so "<name> Light.png" is the
+# same drawing on a white page with a thin border. Used by the site's light theme, Medium and LinkedIn.
+LIGHT_MAP = {"#1b1d21": "#ffffff", "#f2efe9": "#1b1d21", "#9aa1ab": "#3f444d", "#8a8f98": "#6b717b",
+             "#5c6370": "#868e9c", "#e5484d": "#d1343a", "#34c77b": "#1f9d5c", "#24272c": "#f1efea",
+             "#2c3036": "#e3e1dc", "#20352a": "#dcf1e5"}
+LIGHT_BORDER = "#e3e1dc"
+
+
+def light(fn):
+    """Wrap a diagram: same drawing on white."""
+
+    def draw(*args):
+        svg = fn(*args).replace("url(#gRed)", RED).replace("url(#gGreen)", GREEN)
+        svg = re.sub("|".join(LIGHT_MAP), lambda m: LIGHT_MAP[m.group(0)], svg)
+        w, h = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg).groups()
+        border = (f'<rect x="1" y="1" width="{int(w) - 2}" height="{int(h) - 2}" fill="none" '
+                  f'stroke="{LIGHT_BORDER}" stroke-width="2"/>')
+        return svg[:-len("</svg>")] + border + "</svg>"
+    return draw
+
+
+DIAGRAMS.update({f"{name} Light": light(fn) for name, fn in list(DIAGRAMS.items())})
+
 
 if __name__ == "__main__":
     out = Path(sys.argv[1])
