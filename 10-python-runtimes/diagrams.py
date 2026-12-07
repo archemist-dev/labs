@@ -1,6 +1,7 @@
 """Render the article diagrams and the cover as PNG (Archemist style: charcoal, big type, green = win,
 gray = neutral, red = bad). Usage: python3 diagrams.py OUT_DIR
-Numbers come from the EC2 reference runs (cpu-run*.json, api-run*.json, compat.json).
+Numbers come from the EC2 reference runs (cpu-run*.json, cpu-rustfast-run*.json, api-run*.json, compat.json);
+times are shown as one number, the average of the two runs.
 Needs Google Chrome; fonts from Google Fonts. Helpers and light() are copied from 09-cold-cache/diagrams.py.
 Icons: Lucide (icons/, ISC license); Python logo from Devicon (MIT), Rust logo from Simple Icons (CC0).
 """
@@ -154,13 +155,15 @@ def load():
     return {"cpu": [rows("cpu-run1.json"), rows("cpu-run2.json")],
             "api": [rows("api-run1.json"), rows("api-run2.json")], "compat": rows("compat.json"),
             # follow-up run of 2026-12-07: the Rust function with the loop fixed too, with its own baseline rows
-            "cpu2": [rows("cpu-rustfast-run1.json"), rows("cpu-rustfast-run2.json")]}
+            "cpu2": [rows("cpu-rustfast-run1.json"), rows("cpu-rustfast-run2.json")],
+            # follow-up run 2: the whole job as a standalone Rust program (no Python), with its own baseline rows
+            "cpu3": [rows("cpu-rustpure-run1.json"), rows("cpu-rustpure-run2.json")]}
 
 
 def cpu(data, runtime, variant, jit=False, src="cpu"):
     """(min, max) of the median seconds over the two runs; the first match is the single-thread table row."""
     vals = [next(d["median_s"] for d in run if d["runtime"] == runtime and d["variant"] == variant
-                 and bool(d["jit"]) == jit and d["threads"] == 1) for run in data[src]]
+                 and bool(d.get("jit")) == jit and d["threads"] == 1) for run in data[src]]
     return min(vals), max(vals)
 
 
@@ -170,78 +173,103 @@ def api(data, runtime, rps, key, jit=False, lib="json"):
     return min(vals), max(vals)
 
 
-def secs(lo, hi):
-    return span(round(lo, 2), round(hi, 2), "{:.2f}") + " s"
+def one(lo, hi, unit="s"):
+    """One number per bar: the average of the two EC2 runs, two digits (4.0 s, 0.20 s, 6.6 ms)."""
+    v = (lo + hi) / 2
+    return (f"{v:.1f}" if v >= 1 else f"{v:.2f}") + f" {unit}"
 
 
-# The steps, grouped by what has to change. PyPy reports jit=True in the result files.
-LADDER = (("same code, another runtime", (
-              ("CPython 3.12", "the start", "cpython3.12", "naive", False),
-              ("CPython 3.14", "upgrade", "cpython3.14", "naive", False),
-              ("CPython 3.14 + JIT", "PYTHON_JIT=1", "cpython3.14", "naive", True),
-              ("PyPy 3.11", "no code change", "pypy3.11", "naive", True))),
-          ("one loop fixed, still Python", (
-              ("CPython 3.12", "loop fixed", "cpython3.12", "fast", False),
-              ("+ Cython", "same file, compiled", "cpython3.12", "cython", False),
-              ("+ mypyc", "same file, compiled", "cpython3.12", "mypyc", False),
-              ("PyPy 3.11", "loop fixed", "pypy3.11", "fast", True))),
-          ("the function moved to Rust", (
-              ("Rust, direct port", "called from 3.12", "cpython3.12", "rust", False),
-              ("Rust, loop fixed", "called from 3.12", "cpython3.12", "rustfast", False))))
+def py_icon(x, y, size):
+    return tech_icon("python", x, y, size)
+
+
+def rust_icon(x, y, size):
+    svg = (HERE / "rust.svg").read_text(encoding="utf-8")
+    body = svg[svg.index(">", svg.index("<svg")) + 1:svg.rindex("</svg>")]
+    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24"><g fill="{FG}">{body}</g></svg>'
+
+
+# Green = the win. Two bars win: the fastest overall (the whole job in Rust) and the fastest that is still Python.
+RUST_C = GREEN
+# The steps as boxes, cheapest change first; each box holds the ways to run the job at that step.
+# PyPy reports jit=True in the result files. PyPy and the Rust function with the loop fixed come from the follow-up
+# run (cpu2), so they are compared inside one run; the Rust program comes from follow-up run 2 (cpu3).
+# The direct ports (0.26 s from CPython, 0.16 s standalone) are in the README, not on the diagram.
+LADDER = ((("same code,", "another runtime"), py_icon, (
+              ("CPython 3.12", "start", "cpython3.12", "naive", False, "cpu"),
+              ("CPython 3.14", "", "cpython3.14", "naive", False, "cpu"),
+              ("CPython 3.14 + JIT", "", "cpython3.14", "naive", True, "cpu"),
+              ("PyPy 3.11", "", "pypy3.11", "naive", True, "cpu"))),
+          (("one loop fixed,", "still Python"), py_icon, (
+              ("CPython 3.12", "", "cpython3.12", "fast", False, "cpu"),
+              ("+ Cython", "", "cpython3.12", "cython", False, "cpu"),
+              ("+ mypyc", "", "cpython3.12", "mypyc", False, "cpu"),
+              ("PyPy 3.11", "", "pypy3.11", "fast", True, "cpu2"))),
+          (("one function in Rust",), rust_icon, (
+              ("called from Python", "", "cpython3.12", "rustfast", False, "cpu2"),)),
+          (("everything in Rust",), rust_icon, (
+              ("no Python left", "", "rust-pure", "fast", False, "cpu3"),)))
+WINS = {("pypy3.11", "fast"): (GREEN, "fastest Python"), ("rust-pure", "fast"): (None, "fastest")}
 
 
 def ladder(data):
-    """Every step as a bar on one time scale, grouped by what it asks you to change."""
-    x0, full, y = 560, 760, 254
+    """Four boxes, one per step (cheapest change first); inside, every way to run the job as a bar on one time scale."""
+    x0, full, y, rh = 760, 470, 240, 38
     scale = full / 4.5
     b = []
-    for group, steps in LADDER:
-        b.append(text(80, y + 22, group, 22, MUTED, MONO, 700))
-        b.append(line(80 + len(group) * 13.4 + 16, y + 15, 1520, y + 15, GRID, 2))
-        y += 38
-        for label, sub, rt, variant, jit in steps:
-            src = "cpu2" if variant == "rustfast" else "cpu"   # each bar against the start of its own run
-            base = cpu(data, "cpython3.12", "naive", src=src)
+    for n, (title, mark, steps) in enumerate(LADDER, 1):
+        h = max(len(steps) * rh + 22, 82)
+        b += [card(80, y, 1440, h), mark(106, y + 14, 26), text(144, y + 35, f"STEP {n}", 20, MUTED, MONO, 700, extra=' letter-spacing="3"')]
+        for k, part in enumerate(title):
+            b.append(text(106, y + 68 + k * 32, part, 26, FG, SANS, 800))
+        ry = y + (h - len(steps) * rh) / 2
+        for label, note, rt, variant, jit, src in steps:
+            base = cpu(data, "cpython3.12", "naive", src=src)   # each bar against the start of its own run
             lo, hi = cpu(data, rt, variant, jit, src)
-            win = rt == "pypy3.11" and variant == "fast"
-            color = GREEN if win else (LIGHT if (rt, variant) == ("cpython3.12", "naive") else GRAY)
-            b += [text(80, y + 28, label, 28, FG, SANS, 800), text(548, y + 27, sub, 18, MUTED, MONO, 400, "end"),
-                  rect(x0, y + 4, max((lo + hi) / 2 * scale, 6), 30, color, rx=6)]
-            tx = x0 + (lo + hi) / 2 * scale + 16
+            win = WINS.get((rt, variant))
+            color = (win[0] or RUST_C) if win else (LIGHT if (rt, variant) == ("cpython3.12", "naive") else GRAY)
+            w = max((lo + hi) / 2 * scale, 6)
+            t = one(lo, hi)
+            b += [text(450, ry + 27, label, 26, FG, SANS, 800), rect(x0, ry + 5, w, 28, color, rx=6),
+                  text(x0 + w + 16, ry + 28, t, 26, color if win else FG, MONO, 800)]
+            if note:
+                b.append(text(450 + len(label) * 15 + 14, ry + 26, note, 20, MUTED, MONO, 400))
+            if win:
+                b.append(text(x0 + w + 16 + len(t) * 15.6 + 20, ry + 27, win[1], 22, color, MONO, 700))
             ratio = (base[0] + base[1]) / (lo + hi)
-            b.append(text(tx, y + 29, secs(lo, hi), 26, GREEN if win else FG, MONO, 800))
             if ratio >= 1.05:
-                b.append(text(1520, y + 28, f"{ratio:.1f}×" if ratio < 10 else f"{ratio:.0f}×", 26,
-                              GREEN if win else LIGHT, MONO, 800, "end"))
-            y += 42
-        y += 6
-    return frame("One job, ten ways to run it", "100,000 orders priced · median of 5 runs · 2 EC2 runs · × = faster "
-                 "than the start", "".join(b))
+                b.append(text(1496, ry + 28, f"{ratio:.1f}×" if ratio < 10 else f"{ratio:.0f}×", 26,
+                              color if win else LIGHT, MONO, 800, "end"))
+            ry += rh
+        y += h + 10
+    return frame("One job, ten ways to run it", "100,000 orders priced · average of 2 EC2 runs · × = faster than the start",
+                 "".join(b))
 
 
 def api_time(data):
     """Median response time at 1,000 requests a second: the wait is the same, only the Python part can change."""
-    x0, full = 520, 620
+    x0, full = 560, 600
     scale = full / 8.0
-    cases = (("CPython 3.12", "cpython3.12", False, "json"), ("CPython 3.14", "cpython3.14", False, "json"),
-             ("CPython 3.14 + JIT", "cpython3.14", True, "json"), ("PyPy 3.11", "pypy3.11", True, "json"),
-             ("3.12 + orjson (Rust)", "cpython3.12", False, "orjson"))
-    b = [text(x0, 268, "median response time", 22, MUTED, MONO, 400),
-         text(1520, 268, "server CPU", 22, MUTED, MONO, 400, "end")]
-    for i, (label, rt, jit, lib) in enumerate(cases):
+    cases = (("CPython 3.12", py_icon, "cpython3.12", False, "json"), ("CPython 3.14", py_icon, "cpython3.14", False, "json"),
+             ("CPython 3.14 + JIT", py_icon, "cpython3.14", True, "json"), ("PyPy 3.11", py_icon, "pypy3.11", True, "json"),
+             ("3.12 + orjson (Rust)", rust_icon, "cpython3.12", False, "orjson"))
+    b = [icon("clock", x0, 246, 28, MUTED), text(x0 + 40, 268, "median response time", 24, MUTED, MONO, 400),
+         text(1520, 268, "server CPU", 24, MUTED, MONO, 400, "end"), icon("cpu", 1520 - 190, 246, 28, MUTED)]
+    for i, (label, mark, rt, jit, lib) in enumerate(cases):
         y = 292 + i * 92
         lo, hi = api(data, rt, 1000, "p50_ms", jit, lib)
         c_lo, c_hi = api(data, rt, 1000, "server_cpu_pct", jit, lib)
         mid = (lo + hi) / 2
         best = rt == "pypy3.11"
-        b += [text(80, y + 46, label, 32, FG, SANS, 800),
+        b += [mark(80, y + 16, 40), text(136, y + 48, label, 32, FG, SANS, 800),
               rect(x0, y + 12, 5 * scale, 50, GRAY, rx=8),
-              text(x0 + 5 * scale / 2, y + 46, "5 ms waiting", 22, FG, MONO, 700, "middle"),
+              icon("database", x0 + 5 * scale / 2 - 112, y + 23, 28, FG),
+              text(x0 + 5 * scale / 2 + 20, y + 46, "5 ms waiting", 24, FG, MONO, 700, "middle"),
               rect(x0 + 5 * scale + 6, y + 12, (mid - 5) * scale - 6, 50, LIGHT, rx=8),
-              text(x0 + mid * scale + 18, y + 48, span(round(lo, 1), round(hi, 1), "{:.1f}") + " ms", 30, FG, MONO, 800),
+              text(x0 + mid * scale + 18, y + 48, one(lo, hi, "ms"), 32, FG, MONO, 800),
               text(1520, y + 48, span(c_lo, c_hi) + "%", 34, GREEN if best else LIGHT, MONO, 800, "end")]
     b += [rect(x0, 762, 28, 22, GRAY, rx=5), text(x0 + 40, 780, "the database call", 22, MUTED, MONO, 400),
-          rect(x0 + 300, 762, 28, 22, LIGHT, rx=5), text(x0 + 340, 780, "Python", 22, MUTED, MONO, 400)]
+          rect(x0 + 300, 762, 28, 22, LIGHT, rx=5), text(x0 + 340, 780, "the Python code", 22, MUTED, MONO, 400)]
     return frame("The API did not get faster", "one JSON endpoint · 1,000 requests/s · 5 ms database call · 2 runs",
                  "".join(b))
 
@@ -256,7 +284,8 @@ def nogil(data):
     for v in (0, 100, 200):
         b += [line(x0 - 20, y0 - v * scale, 1150, y0 - v * scale, GRID, 2),
               text(x0 - 36, y0 - v * scale + 8, f"{v}%", 22, MUTED, MONO, 400, "end")]
-    b.append(text(x0 - 20, top - 30, "server CPU · 200% = both vCPUs full", 22, MUTED, MONO, 400))
+    b += [icon("cpu", x0 - 20, top - 54, 30, MUTED),
+          text(x0 + 22, top - 30, "server CPU · 200% = both vCPUs full", 24, MUTED, MONO, 400)]
     for i, rps in enumerate((100, 500, 1000)):
         gx = x0 + 40 + i * 300
         for k, (rt, color) in enumerate((("cpython3.12", GRAY), ("cpython3.14t", LIGHT))):
@@ -265,10 +294,11 @@ def nogil(data):
             bad = rt == "cpython3.14t" and rps == 1000
             x = gx + k * (bw + gap)
             b += [rect(x, y0 - mid * scale, bw, mid * scale, RED if bad else color, rx=8),
-                  text(x + bw / 2, y0 - mid * scale - 14, span(lo, hi) + "%", 28, RED if bad else FG, MONO, 800, "middle")]
+                  text(x + bw / 2, y0 - mid * scale - 14, span(lo, hi) + "%", 30, RED if bad else FG, MONO, 800, "middle")]
         b.append(text(gx + bw + gap / 2, y0 + 44, f"{rps:,} req/s", 28, FG, MONO, 700, "middle"))
     kx = 1200
-    b += [rect(kx, 300, 28, 28, GRAY, rx=6), text(kx + 44, 324, "CPython 3.12", 28, FG, SANS, 800),
+    b += [py_icon(kx + 270, 296, 50),
+          rect(kx, 300, 28, 28, GRAY, rx=6), text(kx + 44, 324, "CPython 3.12", 28, FG, SANS, 800),
           rect(kx, 352, 28, 28, LIGHT, rx=6), text(kx + 44, 376, "CPython 3.14t", 28, FG, SANS, 800),
           text(kx + 44, 406, "free-threaded, no GIL", 20, MUTED, MONO, 400),
           card(kx, 470, 320, 250, RED), icon("circle-x", kx + 28, 496, 56, RED),
@@ -294,46 +324,40 @@ def compat(data):
     for i, (label, key) in enumerate(RUNTIMES):
         y = y0 + i * rh
         n = sum(ok[(key, p)] for p in PACKAGES)
-        b += [card(80, y, 1440, rh - 14), text(112, y + 56, label, 32, FG, SANS, 800)]
+        b += [card(80, y, 1440, rh - 14), py_icon(104, y + 12, 36), text(152, y + 42, label, 30, FG, SANS, 800)]
         for j, p in enumerate(PACKAGES):
             good = ok[(key, p)]
             b.append(icon("circle-check" if good else "circle-x", x0 + j * cw + cw / 2 - 22, y + 23, 44,
                           GREEN if good else RED, 2.4))
-        b.append(text(112, y + 78, f"{n} of {len(PACKAGES)}", 20, MUTED if n == len(PACKAGES) else RED, MONO, 700))
+        b.append(text(152, y + 74, f"{n} of {len(PACKAGES)} install", 22, GREEN if n == len(PACKAGES) else RED, MONO, 700))
     return frame("The price: what still installs", "prebuilt wheels only · Linux x86-64 · latest versions on 2026-12-02",
                  "".join(b))
 
 
-def py_icon(x, y, size):
-    return tech_icon("python", x, y, size)
-
-
-def rust_icon(x, y, size):
-    svg = (HERE / "rust.svg").read_text(encoding="utf-8")
-    body = svg[svg.index(">", svg.index("<svg")) + 1:svg.rindex("</svg>")]
-    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24"><g fill="{FG}">{body}</g></svg>'
-
-
 def cover(data):
-    """Three bars to scale: the start, the Rust function, PyPy with the fixed loop. Logos top right, off the data."""
+    """Four bars to scale: the start, then the three steps (still Python, one function in Rust, everything in Rust)."""
     cw, ch = 1920, 1080
-    start, pypy = cpu(data, "cpython3.12", "naive"), cpu(data, "pypy3.11", "fast", True)
-    rust = cpu(data, "cpython3.12", "rustfast", src="cpu2")
-    start2 = cpu(data, "cpython3.12", "naive", src="cpu2")   # the follow-up run's own start, for the Rust ratio
-    r_pypy, r_rust = sum(start) / sum(pypy), sum(start2) / sum(rust)
+    start = cpu(data, "cpython3.12", "naive")               # the start bar as in the ladder (first runs)
+    start2 = cpu(data, "cpython3.12", "naive", src="cpu2")  # each ratio against the start of its own run
+    start3 = cpu(data, "cpython3.12", "naive", src="cpu3")
+    pypy, func = cpu(data, "pypy3.11", "fast", True, "cpu2"), cpu(data, "cpython3.12", "rustfast", src="cpu2")
+    prog = cpu(data, "rust-pure", "fast", src="cpu3")
+    r_pypy, r_prog = sum(start2) / sum(pypy), sum(start3) / sum(prog)
     x0, full = 120, 1300
     scale = full / ((start[0] + start[1]) / 2)
     b = [text(120, 180, "Python is slow. Rewrite it in Rust?", 76, FG, SANS, 800),
-         text(120, 280, f'Rust: {r_rust:.0f}× faster. Still Python: <tspan fill="{GREEN}">{r_pypy:.0f}×</tspan>.',
-              76, FG, SANS, 800),
+         text(120, 280, f'Still Python: <tspan fill="{GREEN}">{r_pypy:.0f}×</tspan>. '
+              f'Full rewrite: <tspan fill="{RUST_C}">{r_prog:.0f}×</tspan>.', 76, FG, SANS, 800),
          rect(122, 320, 160, 10, AMBER, rx=5)]
-    bars = (("CPython 3.12, as first written", start, LIGHT, FG), ("the hot function rewritten in Rust (PyO3)", rust, GRAY, FG),
-            ("still Python: PyPy 3.11, one loop fixed", pypy, GREEN, GREEN))
+    bars = (("CPython 3.12, as first written", start, LIGHT, FG),
+            ("still Python: PyPy 3.11, one loop fixed", pypy, GREEN, GREEN),
+            ("one function rewritten in Rust", func, GRAY, FG),
+            ("everything rewritten in Rust", prog, RUST_C, RUST_C))
     for i, (label, (lo, hi), color, tcolor) in enumerate(bars):
-        y = 430 + i * 170
-        w = (lo + hi) / 2 * scale
-        b += [text(x0, y, label, 34, LIGHT, MONO, 700), rect(x0, y + 22, w, 70, color, rx=10),
-              text(x0 + w + 28, y + 76, secs(lo, hi), 52, tcolor, MONO, 800)]
+        y = 410 + i * 132
+        w = max((lo + hi) / 2 * scale, 10)
+        b += [text(x0, y, label, 30, LIGHT, MONO, 700), rect(x0, y + 18, w, 56, color, rx=10),
+              text(x0 + w + 26, y + 64, one(lo, hi), 50, tcolor, MONO, 800)]
     b.append(text(x0, 950, "100,000 orders priced · same results · AWS EC2 t3.small", 28, MUTED, MONO, 400))
     logos = (py_icon(1560, 70, 100) + text(1610, 206, "Python", 24, FG, MONO, 800, "middle") +
              rust_icon(1700, 70, 100) + text(1750, 206, "Rust", 24, FG, MONO, 800, "middle"))
@@ -348,21 +372,25 @@ BASE = {"Python - 1 Ladder": ladder, "Python - 2 API": api_time, "Python - 3 No 
         "Python - 4 Packages": compat, "Python - Cover": cover}
 DIAGRAMS = {f"{k}{m}": (light(fn) if m else fn) for k, fn in BASE.items() for m in ("", " Light")}
 SIZES = {"Python - Cover": (1920, 1080), "Python - Cover Light": (1920, 1080)}
+FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800'
+         '&family=JetBrains+Mono:wght@400;700;800&display=block" rel="stylesheet">')
+
+
+def render(name, svg, out):
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp) / "d.html"
+        page.write_text(f'<!doctype html><html><head><meta charset="utf-8">{FONTS}'
+                        f'<style>html,body{{margin:0;background:{BG}}}</style></head><body>{svg}</body></html>', encoding="utf-8")
+        w, h = SIZES.get(name, (W, H))
+        subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", f"--window-size={w},{h}",
+                        f"--force-device-scale-factor={1 if name in SIZES else 2}", "--virtual-time-budget=8000",
+                        f"--screenshot={out / (name + '.png')}", page.as_uri()], check=True, capture_output=True)
+    print(out / f"{name}.png")
+
 
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     data = load()
     out.mkdir(parents=True, exist_ok=True)
-    fonts = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800'
-             '&family=JetBrains+Mono:wght@400;700;800&display=block" rel="stylesheet">')
-    with tempfile.TemporaryDirectory() as tmp:
-        for name, fn in DIAGRAMS.items():
-            page = Path(tmp) / "d.html"
-            page.write_text(f'<!doctype html><html><head><meta charset="utf-8">{fonts}'
-                            f'<style>html,body{{margin:0;background:{BG}}}</style></head><body>{fn(data)}</body></html>', encoding="utf-8")
-            w, h = SIZES.get(name, (W, H))
-            subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", f"--window-size={w},{h}",
-                            f"--force-device-scale-factor={1 if name in SIZES else 2}", "--virtual-time-budget=8000",
-                            f"--screenshot={out / (name + '.png')}", page.as_uri()],
-                           check=True, capture_output=True)
-            print(out / f"{name}.png")
+    for name, fn in DIAGRAMS.items():
+        render(name, fn(data), out)

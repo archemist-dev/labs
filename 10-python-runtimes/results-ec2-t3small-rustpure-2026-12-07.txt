@@ -1,0 +1,73 @@
+
+  stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+
+
+Rust is installed now. Great!
+
+To get started you may need to restart your current shell.
+This would reload your PATH environment variable to include
+Cargo's bin directory ($HOME/.cargo/bin).
+
+To configure your current shell, you need to source the
+corresponding env file under $HOME/.cargo.
+
+Consider running the right command for your shell (note the leading DOT):
+. "$HOME/.cargo/env" # For sh/ash/dash/pdksh/bash
+cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+CC_x86_64-unknown-linux-gnu = None
+cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+CC_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=HOST_CC
+HOST_CC = None
+cargo:rerun-if-env-changed=CC
+CC = None
+cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+cargo:rerun-if-env-changed=CPATH
+cargo:rerun-if-env-changed=C_INCLUDE_PATH
+cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=COMPILER_PATH
+cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+CRATE_CC_NO_DEFAULTS = None
+cargo:rerun-if-env-changed=CFLAGS
+CFLAGS = None
+cargo:rerun-if-env-changed=HOST_CFLAGS
+HOST_CFLAGS = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+CFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+CFLAGS_x86_64-unknown-linux-gnu = None
+== 3.12.13 (cpython3.12)
+mypyc ok
+cython ok
+rust ok
+== pypy3.11 (pypy3.11)
+rust ok
+rust_pure ok
+== machine
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       476Mi       417Mi       2.8Mi       1.2Gi       1.4Gi
+3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]
+3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+== cpu rust pure, run 1
+cpython3.12         naive   threads=1  first 3.930s  median 4.082s  rss 135.3 MB  02624b82cad5efb4
+cpython3.12         rustfast threads=1  first 0.216s  median 0.180s  rss 138.1 MB  02624b82cad5efb4
+pypy3.11       jit  fast    threads=1  first 0.236s  median 0.200s  rss 324.9 MB  02624b82cad5efb4
+rust-pure           naive   threads=1  first 0.163s  median 0.165s  02624b82cad5efb4
+rust-pure           fast    threads=1  first 0.077s  median 0.075s  02624b82cad5efb4
+== cpu rust pure, run 2
+cpython3.12         naive   threads=1  first 3.886s  median 3.861s  rss 135.1 MB  02624b82cad5efb4
+cpython3.12         rustfast threads=1  first 0.173s  median 0.168s  rss 137.9 MB  02624b82cad5efb4
+pypy3.11       jit  fast    threads=1  first 0.247s  median 0.207s  rss 327.6 MB  02624b82cad5efb4
+rust-pure           naive   threads=1  first 0.166s  median 0.163s  02624b82cad5efb4
+rust-pure           fast    threads=1  first 0.074s  median 0.074s  02624b82cad5efb4
+== done

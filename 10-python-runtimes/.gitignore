@@ -3,3 +3,4 @@ build/
 rust_pricing/target/
 *.so
 __pycache__/
+rust_pure/target/

@@ -87,6 +87,20 @@ The Rust function above is a direct port of `pricing_naive.py`, so comparing it 
 
 Rust with the loop fixed is 23x against this run's naive and about 1.2x faster than PyPy on the fixed loop. The fix gains less in Rust (1.6x) than in Python (1.9x) because reading the Python dicts is most of what is left.
 
+### Follow-up 2: the whole job in Rust, no Python (EC2, 2026-12-07)
+
+Both Rust rows above are one function called from CPython (PyO3): the timing includes reading 100,000 Python dicts and building the Python result list. `rust_pure/` is the same job as a standalone Rust program with no dependencies: the same order generator (same LCG, same numbers) fills Rust structs, and only the pricing is timed, as in `cpu_test.py`. `pure_test.py` runs it and hashes its results; the checksum is the same as every Python variant. Run with `./run_rust_pure.sh` on a third t3.small (eu-central-1, same CPU model, Ubuntu 26.04.1, rustc 1.100.1); raw log [results-ec2-t3small-rustpure-2026-12-07.txt](results-ec2-t3small-rustpure-2026-12-07.txt), results `cpu-rustpure-run1.json`, `cpu-rustpure-run2.json`. Run 1 / run 2:
+
+| Variant | Time | Against this run's start |
+| --- | --- | --- |
+| CPython 3.12, naive (the start) | 4.08 / 3.86 s | 1x |
+| PyPy 3.11, loop fixed | 0.200 / 0.207 s | 20x |
+| Rust function from CPython, loop fixed | 0.180 / 0.168 s | 23x |
+| Rust program, direct port | 0.165 / 0.163 s | 24x |
+| Rust program, loop fixed | 0.075 / 0.074 s | 53x |
+
+The standalone program with the loop fixed is 2.3x faster than the same Rust called from Python and 2.7x faster than PyPy on the fixed loop. About 0.10 s of the Rust function's 0.17 s is the Python boundary (reading the dicts, building the result list), not the pricing. PyPy on the fixed loop is 20x in this run and 19x in the two earlier ones.
+
 ### Web API (5 ms simulated database call; run 1 / run 2)
 
 | Runtime | p50 at 100 / 500 / 1,000 req/s | Server CPU at 100 / 500 / 1,000 | Errors at 1,000 |
