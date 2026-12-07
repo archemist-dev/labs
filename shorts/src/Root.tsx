@@ -70,6 +70,8 @@ import { G3_COMPS } from "./long/03-uuid-keys/g3";
 import { L01_SCENES, L01_TOTAL, LongFull as L01Full } from "./long/01-payload";
 import { L08_SCENES, L08_TOTAL, LongFull as L08Full } from "./long/08-table-bloat";
 import { L07_SCENES, L07_TOTAL, LongFull as L07Full } from "./long/07-saga";
+import { L04_SCENES, L04_TOTAL, LongFull as L04Full } from "./long/04-response-time";
+import { Thumb3D as L04Thumb3D, ThumbCode as L04ThumbCode, ThumbRuns as L04ThumbRuns, TH as L04TH, TW as L04TW } from "./long/04-response-time/Thumb";
 import { Thumb as L07Thumb, ThumbQuestion as L07ThumbC, ThumbStakes as L07ThumbB, TW as L07TW, TH as L07TH } from "./long/07-saga/Thumb";
 import { Thumb3D as L07Thumb3D, ThumbQuestion3D as L07ThumbC3D, ThumbStakes3D as L07ThumbB3D } from "./long/07-saga/Thumb3D";
 import { Thumb as L08Thumb, ThumbStakes as L08ThumbB, ThumbWall as L08ThumbC, TH as L08TH, TW as L08TW } from "./long/08-table-bloat/Thumb";
@@ -138,6 +140,13 @@ export const Root: React.FC = () => (
     {L07_SCENES.map((c) => (
       <Composition key={c.id} id={c.id} component={c.component} width={LW} height={LH} fps={FPS} durationInFrames={c.frames} />
     ))}
+    {L04_SCENES.map((c) => (
+      <Composition key={c.id} id={c.id} component={c.component} width={LW} height={LH} fps={FPS} durationInFrames={c.frames} />
+    ))}
+    <Still id="long-04-thumb-code" component={L04ThumbCode} width={L04TW} height={L04TH} />
+    <Still id="long-04-thumb-runs" component={L04ThumbRuns} width={L04TW} height={L04TH} />
+    <Still id="long-04-thumb-3d" component={L04Thumb3D} width={L04TW} height={L04TH} />
+    <Composition id="long-04-full" component={L04Full} width={LW} height={LH} fps={FPS} durationInFrames={L04_TOTAL} />
     <Composition id="long-07-full" component={L07Full} width={LW} height={LH} fps={FPS} durationInFrames={L07_TOTAL} />
     <Still id="long-07-thumb" component={L07Thumb} width={L07TW} height={L07TH} />
     <Still id="long-07-thumb-b" component={L07ThumbB} width={L07TW} height={L07TH} />
