@@ -32,6 +32,22 @@ setup(name="pricing_fast", ext_modules=[Extension("pricing_fast", ["pricing_fast
 PY
     rm -rf build pricing_fast.py pricing_fast.c)
     echo "cython ok"
+
+    # Cython with its own types (pricing_cy.py, pure Python mode with cython.double and libc's sin/cos).
+    # -ffp-contract=off: no fused multiply-add, so the doubles match the Python arithmetic bit for bit.
+    out="build/cythontyped/$t"; rm -rf "$out" && mkdir -p "$out" && cp pricing_cy.py "$out/"
+    (cd "$out" && "$py" -m cython -3 pricing_cy.py -o pricing_cy.c >/dev/null       && "$py" - >/dev/null 2>&1 <<'PY'
+from setuptools import Extension, setup
+setup(name="pricing_cy", ext_modules=[Extension("pricing_cy", ["pricing_cy.c"], extra_compile_args=["-O3", "-ffp-contract=off"])],
+      script_args=["build_ext", "--inplace", "-q"])
+PY
+    rm -rf build pricing_cy.py pricing_cy.c)
+    ls "$out"/pricing_cy*.so >/dev/null && echo "cython typed ok"
+  fi
+
+  # numpy: prebuilt wheel only, CPython with the GIL (no PyPy wheel; the free-threaded build is not part of this row)
+  if [[ "$t" == cpython* && "$t" != *t ]]; then
+    uv pip install -q --python "$py" --only-binary :all: -r requirements-numpy.txt && echo "numpy ok"
   fi
 
   # Rust (PyO3): built for this interpreter and installed into its venv

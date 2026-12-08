@@ -14,6 +14,8 @@ One Python job, made faster step by step, cheapest first: upgrade CPython, fix t
 | `fast` | the hot loop fixed, still plain Python with type hints (`pricing_fast.py`): store maths done once, compare stores without the final sin/asin, locals |
 | `mypyc` | `pricing_fast.py` compiled by mypyc, unchanged (CPython only) |
 | `cython` | `pricing_fast.py` compiled by Cython, unchanged (pure Python mode) |
+| `cythontyped` | the fixed loop with Cython's own types (`pricing_cy.py`: C doubles, libc `sin`/`cos`, store data in C arrays); added 2026-12-08, run with `run_cython_typed.sh`, results pending |
+| `numpy` | the fixed loop's arithmetic as numpy array operations (`pricing_numpy.py`); the orders are still read from the list of dicts inside the timing; CPython only; added 2026-12-08, results pending |
 | `rust` | the naive logic in Rust (`rust_pricing/`, PyO3), called from the same Python with the same list of dicts; the timing includes reading the Python objects |
 
 Runtimes: CPython 3.12, CPython 3.14 (JIT off, and on with `PYTHON_JIT=1`), PyPy 3.11, CPython 3.14 free-threaded (`3.14t`, no GIL). Threads: the same job split across 1, 2 (and 4 on the laptop) threads on 3.14 and 3.14t.

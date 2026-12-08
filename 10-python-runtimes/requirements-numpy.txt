@@ -1,0 +1,2 @@
+# The numpy variant (pricing_numpy.py). CPython only: PyPy has no prebuilt numpy wheel (compat.sh).
+numpy==2.5.5
