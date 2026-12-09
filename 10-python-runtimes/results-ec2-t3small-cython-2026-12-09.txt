@@ -1,0 +1,124 @@
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ systemctl restart acpid.service chrony.service cron.service irqbalance.service multipathd.service packagekit.service polkit.service rsyslog.service snapd.service ssh.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-udevd.service udisks2.service
+
+Service restarts being deferred:
+ systemctl restart ModemManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart getty@tty1.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart serial-getty@ttyS0.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ubuntu @ session #4: bash[1349,1350], sshd-session[1300,1348]
+ ubuntu @ user manager: (sd-pam)[1102]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+  stable-x86_64-unknown-linux-gnu installed - rustc 1.100.1 (20ddd0171 2026-11-25)
+
+
+Rust is installed now. Great!
+
+To get started you may need to restart your current shell.
+This would reload your PATH environment variable to include
+Cargo's bin directory ($HOME/.cargo/bin).
+
+To configure your current shell, you need to source the
+corresponding env file under $HOME/.cargo.
+
+Consider running the right command for your shell (note the leading DOT):
+. "$HOME/.cargo/env" # For sh/ash/dash/pdksh/bash
+cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+CC_x86_64-unknown-linux-gnu = None
+cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+CC_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=HOST_CC
+HOST_CC = None
+cargo:rerun-if-env-changed=CC
+CC = None
+cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+cargo:rerun-if-env-changed=CPATH
+cargo:rerun-if-env-changed=C_INCLUDE_PATH
+cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=COMPILER_PATH
+cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+CRATE_CC_NO_DEFAULTS = None
+cargo:rerun-if-env-changed=CFLAGS
+CFLAGS = None
+cargo:rerun-if-env-changed=HOST_CFLAGS
+HOST_CFLAGS = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+CFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+CFLAGS_x86_64-unknown-linux-gnu = None
+== 3.12.13 (cpython3.12)
+mypyc ok
+cython ok
+cython typed ok
+numpy ok
+rust ok
+== pypy3.11 (pypy3.11)
+rust ok
+== machine
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       491Mi       458Mi       2.9Mi       1.1Gi       1.4Gi
+3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]
+3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+numpy 2.5.5 Cython 3.3.2
+== cpu cython typed and numpy, run 1
+cpython3.12         naive   threads=1  first 3.879s  median 3.894s  rss 136.4 MB  02624b82cad5efb4
+cpython3.12         fast    threads=1  first 2.051s  median 2.027s  rss 135.8 MB  02624b82cad5efb4
+cpython3.12         cython  threads=1  first 1.822s  median 1.840s  rss 135.9 MB  02624b82cad5efb4
+cpython3.12         cythontyped threads=1  first 0.143s  median 0.138s  rss 136.3 MB  02624b82cad5efb4
+cpython3.12         mypyc   threads=1  first 1.164s  median 1.173s  rss 135.5 MB  02624b82cad5efb4
+cpython3.12         numpy   threads=1  first 0.448s  median 0.359s  rss 182.0 MB  02624b82cad5efb4
+cpython3.12         rustfast threads=1  first 0.178s  median 0.172s  rss 138.3 MB  02624b82cad5efb4
+pypy3.11       jit  naive   threads=1  first 0.576s  median 0.543s  rss 325.3 MB  02624b82cad5efb4
+pypy3.11       jit  fast    threads=1  first 0.252s  median 0.207s  rss 327.0 MB  02624b82cad5efb4
+== cpu cython typed and numpy, run 2
+cpython3.12         naive   threads=1  first 3.899s  median 4.037s  rss 135.4 MB  02624b82cad5efb4
+cpython3.12         fast    threads=1  first 2.238s  median 2.654s  rss 135.2 MB  02624b82cad5efb4
+cpython3.12         cython  threads=1  first 1.852s  median 1.830s  rss 136.0 MB  02624b82cad5efb4
+cpython3.12         cythontyped threads=1  first 0.138s  median 0.141s  rss 136.3 MB  02624b82cad5efb4
+cpython3.12         mypyc   threads=1  first 1.184s  median 1.172s  rss 135.6 MB  02624b82cad5efb4
+cpython3.12         numpy   threads=1  first 0.442s  median 0.366s  rss 181.9 MB  02624b82cad5efb4
+cpython3.12         rustfast threads=1  first 0.179s  median 0.175s  rss 138.1 MB  02624b82cad5efb4
+pypy3.11       jit  naive   threads=1  first 0.624s  median 0.548s  rss 324.1 MB  02624b82cad5efb4
+pypy3.11       jit  fast    threads=1  first 0.246s  median 0.206s  rss 325.9 MB  02624b82cad5efb4
+== done
+exit 0

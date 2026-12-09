@@ -1,7 +1,8 @@
 """CPU job: price 100,000 orders (nearest of 50 stores, discount, delivery fee, VAT) on the current runtime.
 
 Usage: python cpu_test.py <variant> [--threads N] [--orders N] [--repeats N] [--json out.json]
-Variants: naive, fast, mypyc, cython, rust, rustfast (the loop fixed in Rust too)  (mypyc/cython/rust need build.sh first)
+Variants: naive, fast, mypyc, cython, cythontyped (Cython with its own types), numpy, rust, rustfast (the loop
+fixed in Rust too)  (mypyc/cython/cythontyped/numpy/rust need build.sh first)
 Prints one JSON line: runtime, variant, threads, first run, median of the warm runs, checksum, peak RSS.
 """
 import argparse
@@ -28,6 +29,14 @@ def load_variant(name):
         if not mod.__file__.endswith((".so", ".pyd")):
             sys.exit(f"{name}: compiled module not found, run build.sh (got {mod.__file__})")
         return mod.price_all
+    if name == "cythontyped":  # pricing_cy.py: the fixed loop with Cython's own types
+        sys.path.insert(0, os.path.join(HERE, "build", name, runtime_tag()))
+        mod = importlib.import_module("pricing_cy")
+        if not mod.__file__.endswith((".so", ".pyd")):
+            sys.exit(f"{name}: compiled module not found, run build.sh (got {mod.__file__})")
+        return mod.price_all
+    if name == "numpy":
+        return importlib.import_module("pricing_numpy").price_all
     if name == "rust":
         return importlib.import_module("pricing_rust").price_all
     if name == "rustfast":
