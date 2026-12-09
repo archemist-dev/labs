@@ -1,0 +1,158 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Archemist labs 11-edge-handshake, the server side. One t3.micro in its own small VPC, a CloudFront
+  distribution with caching off in front of it, and a load balancer for the 502 test.
+  Create in eu-central-1 (Frankfurt). Delete the stack right after the test: deleting removes everything.
+
+Parameters:
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Description: SSH key pair that exists in this region.
+  MyIp:
+    Type: String
+    Description: Your current public IP as CIDR, e.g. 203.0.113.7/32. Only this address may SSH in.
+    AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/32$'
+    ConstraintDescription: One IPv4 address followed by /32.
+  OriginName:
+    Type: String
+    Description: >
+      The DNS name that will point straight at the server (DNS only, not proxied), e.g. a subdomain you
+      control. CloudFront uses it as its origin. Create the DNS record after the stack shows the server's IP.
+    AllowedPattern: '^[a-z0-9.-]+$'
+  UbuntuAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Description: Ubuntu LTS image, looked up from Canonical's public parameter. Change the version for a newer LTS.
+    Default: /aws/service/canonical/ubuntu/server/26.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.11.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags: [{Key: Name, Value: lab11}]
+  Gateway:
+    Type: AWS::EC2::InternetGateway
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties: {VpcId: !Ref Vpc, InternetGatewayId: !Ref Gateway}
+  SubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.11.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      MapPublicIpOnLaunch: true
+  SubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.11.2.0/24
+      AvailabilityZone: !Select [1, !GetAZs ""]
+      MapPublicIpOnLaunch: true
+  RouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties: {VpcId: !Ref Vpc}
+  DefaultRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties: {RouteTableId: !Ref RouteTable, DestinationCidrBlock: 0.0.0.0/0, GatewayId: !Ref Gateway}
+  SubnetARoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref SubnetA, RouteTableId: !Ref RouteTable}
+  SubnetBRoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref SubnetB, RouteTableId: !Ref RouteTable}
+
+  BalancerGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: lab11 load balancer, HTTP from anywhere while the test runs
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0}
+  ServerGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: lab11 server, SSH from one address, HTTP and HTTPS from anywhere while the test runs
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: !Ref MyIp}
+        - {IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0}
+        - {IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0}
+        - {IpProtocol: tcp, FromPort: 8000, ToPort: 8000, SourceSecurityGroupId: !Ref BalancerGroup}
+
+  Server:
+    Type: AWS::EC2::Instance
+    DependsOn: DefaultRoute
+    Properties:
+      InstanceType: t3.micro
+      ImageId: !Ref UbuntuAmi
+      KeyName: !Ref KeyName
+      SubnetId: !Ref SubnetA
+      SecurityGroupIds: [!Ref ServerGroup]
+      CreditSpecification: {CPUCredits: unlimited}
+      Tags: [{Key: Name, Value: lab11-server}]
+
+  Balancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    DependsOn: GatewayAttachment
+    Properties:
+      Type: application
+      Scheme: internet-facing
+      Subnets: [!Ref SubnetA, !Ref SubnetB]
+      SecurityGroups: [!Ref BalancerGroup]
+      LoadBalancerAttributes:
+        - {Key: idle_timeout.timeout_seconds, Value: "60"}
+  Targets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: !Ref Vpc
+      Protocol: HTTP
+      Port: 8000
+      TargetType: instance
+      HealthCheckPath: /health
+      HealthCheckIntervalSeconds: 10
+      HealthyThresholdCount: 2
+      Targets: [{Id: !Ref Server, Port: 8000}]
+  Listener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref Balancer
+      Protocol: HTTP
+      Port: 80
+      DefaultActions: [{Type: forward, TargetGroupArn: !Ref Targets}]
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: lab11 edge test, caching off
+        HttpVersion: http2and3
+        PriceClass: PriceClass_All
+        Origins:
+          - Id: server
+            DomainName: !Ref OriginName
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              HTTPSPort: 443
+              OriginSSLProtocols: [TLSv1.2]
+        DefaultCacheBehavior:
+          TargetOriginId: server
+          ViewerProtocolPolicy: https-only
+          AllowedMethods: [GET, HEAD]
+          Compress: false
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad  # AWS managed policy "CachingDisabled"
+
+Outputs:
+  ServerIp:
+    Description: Point both DNS records at this address (one DNS only, one proxied). Also the SSH address.
+    Value: !GetAtt Server.PublicIp
+  CloudFrontName:
+    Description: The cloudfront= path for the client.
+    Value: !GetAtt Distribution.DomainName
+  BalancerName:
+    Description: The load balancer's name for ./run-502.sh alb.
+    Value: !GetAtt Balancer.DNSName

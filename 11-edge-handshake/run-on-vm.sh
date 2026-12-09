@@ -7,7 +7,7 @@
 #   client VM: ./run-on-vm.sh client LABEL=HOST [LABEL=HOST ...]
 #       e.g. direct=NAME cloudflare=PROXIED_NAME cloudfront=dxxxx.cloudfront.net
 #       Runs twice: busy traffic (100 requests, 100 ms apart), then quiet traffic
-#       (30 requests, 10 s apart), where an edge may have let its connection to the server go.
+#       (20 requests, 10 s apart), where an edge may have let its connection to the server go.
 set -euo pipefail
 ROLE="${1:?server or client}"
 shift
@@ -42,7 +42,7 @@ else
   for run in 1 2; do
     echo "== run $run, busy (100 requests, 100 ms apart)"
     N=100 GAP=0.1 JSON="summary-$ZONE-busy-run$run.json" python3 client.py "$@"
-    echo "== run $run, quiet (30 requests, 10 s apart)"
-    N=30 GAP=10 TLS=1.3 JSON="summary-$ZONE-quiet-run$run.json" python3 client.py "$@"
+    echo "== run $run, quiet (20 requests, 10 s apart)"
+    N=20 GAP=10 TLS=1.3 JSON="summary-$ZONE-quiet-run$run.json" python3 client.py "$@"
   done
 fi
