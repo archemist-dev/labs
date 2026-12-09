@@ -14,8 +14,8 @@ One Python job, made faster step by step, cheapest first: upgrade CPython, fix t
 | `fast` | the hot loop fixed, still plain Python with type hints (`pricing_fast.py`): store maths done once, compare stores without the final sin/asin, locals |
 | `mypyc` | `pricing_fast.py` compiled by mypyc, unchanged (CPython only) |
 | `cython` | `pricing_fast.py` compiled by Cython, unchanged (pure Python mode) |
-| `cythontyped` | the fixed loop with Cython's own types (`pricing_cy.py`: C doubles, libc `sin`/`cos`, store data in C arrays); added 2026-12-08, run with `run_cython_typed.sh`, results pending |
-| `numpy` | the fixed loop's arithmetic as numpy array operations (`pricing_numpy.py`); the orders are still read from the list of dicts inside the timing; CPython only; added 2026-12-08, results pending |
+| `cythontyped` | the fixed loop with Cython's own types (`pricing_cy.py`: C doubles, libc `sin`/`cos`, store data in C arrays); added 2026-12-08, run with `run_cython_typed.sh` (Follow-up 4) |
+| `numpy` | the fixed loop's arithmetic as numpy array operations (`pricing_numpy.py`); the orders are still read from the list of dicts inside the timing; CPython only; added 2026-12-08 (Follow-up 4) |
 | `rust` | the naive logic in Rust (`rust_pricing/`, PyO3), called from the same Python with the same list of dicts; the timing includes reading the Python objects |
 
 Runtimes: CPython 3.12, CPython 3.14 (JIT off, and on with `PYTHON_JIT=1`), PyPy 3.11, CPython 3.14 free-threaded (`3.14t`, no GIL). Threads: the same job split across 1, 2 (and 4 on the laptop) threads on 3.14 and 3.14t.
@@ -129,6 +129,25 @@ p95 and p99 are in the JSON files but not compared: on this burstable instance, 
 
 - Rust answers in 6.2 to 6.3 ms at 1,000 requests a second against 6.5 ms for CPython 3.12: 5 ms of both is the wait. It needs about a third of the CPU (20% against 55%). Server CPU is read from `ps` in whole seconds over 20 s, so it moves in 5% steps.
 - **The free-threaded failures did not repeat.** On 2026-12-02 the 3.14t server failed 1,616 and 1,949 of 20,000 requests at 1,000 requests a second with a median above one second. On this server (same instance type, same versions) no request failed in either run; the median was 122 to 160 ms, about 20 times the normal 6.5 ms, with the same 145 to 150% CPU. Both servers show the build cannot keep up at this load on one physical core; how badly it fails differs between instances. Published text says "could not keep up" and gives both results.
+
+### Follow-up 4: Cython with its own types, and numpy (EC2, 2026-12-09)
+
+The Cython row above compiles `pricing_fast.py` unchanged, which is not how Cython's docs say to use it. `pricing_cy.py` (variant `cythontyped`) is the same fixed loop with Cython's own types: C doubles, libc `sin`/`cos`, the store data in C arrays, the orders still Python dicts (as for the Rust function). `pricing_numpy.py` (variant `numpy`) is the fixed loop's arithmetic as numpy array operations, the orders read from the same list of dicts inside the timing. Run with `./run_cython_typed.sh` on a fifth t3.small (eu-central-1, same CPU model, Ubuntu 26.04.1, CPython 3.12.13, PyPy 3.11.17, Cython 3.3.2, numpy 2.5.5, rustc 1.100.1), next to the rows they are compared with; raw log [results-ec2-t3small-cython-2026-12-09.txt](results-ec2-t3small-cython-2026-12-09.txt), results `cpu-cython-run1.json`, `cpu-cython-run2.json`. Same checksum on every row. Median of 5 warm runs, run 1 / run 2:
+
+| Variant | Time | Against run 1's naive | Peak memory |
+| --- | --- | --- | --- |
+| CPython 3.12, naive (the start) | 3.89 / 4.04 s | 1x | 136 MB |
+| CPython 3.12, fast (loop fixed) | 2.03 / 2.65 s | 1.9x | 136 MB |
+| Cython, `pricing_fast.py` unchanged | 1.84 / 1.83 s | 2.1x | 136 MB |
+| mypyc | 1.17 / 1.17 s | 3.3x | 136 MB |
+| numpy | 0.359 / 0.366 s | 11x | 182 MB |
+| PyPy 3.11, loop fixed | 0.207 / 0.206 s | 19x | 327 MB |
+| Rust function from CPython, loop fixed | 0.172 / 0.175 s | 23x | 138 MB |
+| **Cython with its own types** | **0.138 / 0.141 s** | **28x** | 136 MB |
+
+- Typed Cython is the fastest variant called from Python in this lab: 1.25x faster than the Rust function (same loop fix, same dicts read inside the timing) and 1.5x faster than PyPy on the fixed loop. The standalone Rust program (Follow-up 2, 0.075 s) is still 1.8x faster, as it reads no Python objects.
+- numpy is 5.6x faster than the fixed loop but slower than typed Cython, Rust and PyPy here: with 50 stores per order the arrays are small, and turning the dicts into arrays stays inside the timing. It uses about 46 MB more memory. No PyPy wheel (Compatibility).
+- Run 2's CPython fast median (2.65 s) has one slow sample (max 4.38 s); its run 1 (2.03 s) matches the three earlier servers (2.02 to 2.05 s), so quote 2.0 s. All other rows agree within 4% between runs.
 
 ### Compatibility (Linux x86-64 wheels, `--only-binary`)
 
