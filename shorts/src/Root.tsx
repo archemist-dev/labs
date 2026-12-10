@@ -58,6 +58,7 @@ import { Thumbnail2 as bloatThumb2 } from "./shorts/08-table-bloat/Thumbnail2";
 import { short3 as bloatShort3 } from "./shorts/08-table-bloat/script3";
 import { SCENES3 as bloatScenes3 } from "./shorts/08-table-bloat/Short3";
 import { Thumbnail3 as bloatThumb3 } from "./shorts/08-table-bloat/Thumbnail3";
+import { Thumbnail3_3D as bloatThumb3_3d } from "./shorts/08-table-bloat/Thumbnail3D";
 
 import { Follow } from "./components/Follow";
 import { HOOK_FRAMES, LH, LongHook, LW } from "./long/03-uuid-keys/Hook";
@@ -186,5 +187,6 @@ export const Root: React.FC = () => (
     <Still id="07-short1-thumb" component={bloatThumb1} width={W} height={H} />
     <Still id="07-short2-thumb" component={bloatThumb2} width={W} height={H} />
     <Still id="07-short3-thumb" component={bloatThumb3} width={W} height={H} />
+    <Still id="07-short3-thumb3d" component={bloatThumb3_3d} width={W} height={H} />
   </>
 );

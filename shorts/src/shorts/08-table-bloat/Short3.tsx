@@ -45,7 +45,7 @@ type StageProps = {
   searchIn?: number; // 0..1 the magnifier settling over the database
 };
 
-const Stage: React.FC<StageProps> = ({ stack, thin = 0, dead, copy = -1, full, locked = 0, search = "running", searchIn = 1 }) => {
+export const Stage: React.FC<StageProps> = ({ stack, thin = 0, dead, copy = -1, full, locked = 0, search = "running", searchIn = 1 }) => {
   const frame = useCurrentFrame();
   const project = useProject();
   const fullDiscs = Math.floor(stack);
