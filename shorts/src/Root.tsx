@@ -57,6 +57,9 @@ import { SCENES2 as bloatScenes2 } from "./shorts/08-table-bloat/Short2";
 import { Thumbnail2 as bloatThumb2 } from "./shorts/08-table-bloat/Thumbnail2";
 import { short3 as bloatShort3 } from "./shorts/08-table-bloat/script3";
 import { SCENES3 as bloatScenes3 } from "./shorts/08-table-bloat/Short3";
+import { short1 as cacheShort1 } from "./shorts/09-cold-cache/script";
+import { SCENES as cacheScenes1 } from "./shorts/09-cold-cache/Short1";
+import { Thumbnail as cacheThumb1, Thumbnail3D as cacheThumb1_3d } from "./shorts/09-cold-cache/Thumbnail";
 import { Thumbnail3 as bloatThumb3 } from "./shorts/08-table-bloat/Thumbnail3";
 import { Thumbnail3_3D as bloatThumb3_3d } from "./shorts/08-table-bloat/Thumbnail3D";
 
@@ -98,6 +101,7 @@ const LIST: { id: string; scripts: Record<string, Beat[]>; scenes: Record<string
   { id: "07-short1", scripts: bloatShort1, scenes: bloatScenes1 },
   { id: "07-short2", scripts: bloatShort2, scenes: bloatScenes2 },
   { id: "07-short3", scripts: bloatShort3, scenes: bloatScenes3 },
+  { id: "08-short1", scripts: cacheShort1, scenes: cacheScenes1 },
   // Visual prototypes for week 3 "The 14x cliff" opening: A = 2D upgraded, B = 3D.
   { id: "03-protoA", scripts: uuidOpening, scenes: uuidProtoA },
   { id: "03-protoB", scripts: uuidOpening, scenes: uuidProtoB },
@@ -189,5 +193,7 @@ export const Root: React.FC = () => (
     <Still id="07-short2-thumb" component={bloatThumb2} width={W} height={H} />
     <Still id="07-short3-thumb" component={bloatThumb3} width={W} height={H} />
     <Still id="07-short3-thumb3d" component={bloatThumb3_3d} width={W} height={H} />
+    <Still id="08-short1-thumb" component={cacheThumb1} width={W} height={H} />
+    <Still id="08-short1-thumb3d" component={cacheThumb1_3d} width={W} height={H} />
   </>
 );

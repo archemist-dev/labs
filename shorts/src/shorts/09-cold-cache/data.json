@@ -1,0 +1,26 @@
+{
+  "rps": 200,
+  "pool": 20,
+  "items": 220,
+  "build_ms": 296,
+  "cache_ms": 2.2,
+  "rebuilds": [
+    42,
+    41
+  ],
+  "failed": [
+    685,
+    748
+  ],
+  "cold_s": [
+    10.42,
+    10.63
+  ],
+  "sf_waited": [
+    81,
+    84
+  ],
+  "pub_waited": 0,
+  "pub_stale_s": 0.43,
+  "pub_edit_ms": 437.7
+}
