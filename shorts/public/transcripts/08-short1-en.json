@@ -1,0 +1,642 @@
+{
+ "segments": [
+  {
+   "text": " One price edit made 41 requests rebuild the same menu. About 700 menu loads failed.",
+   "start": 0.0,
+   "end": 6.58,
+   "words": [
+    {
+     "word": " One",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "word": " price",
+     "start": 0.32,
+     "end": 0.62
+    },
+    {
+     "word": " edit",
+     "start": 0.62,
+     "end": 0.96
+    },
+    {
+     "word": " made",
+     "start": 0.96,
+     "end": 1.32
+    },
+    {
+     "word": " 41",
+     "start": 1.32,
+     "end": 1.92
+    },
+    {
+     "word": " requests",
+     "start": 1.92,
+     "end": 2.58
+    },
+    {
+     "word": " rebuild",
+     "start": 2.58,
+     "end": 3.04
+    },
+    {
+     "word": " the",
+     "start": 3.04,
+     "end": 3.32
+    },
+    {
+     "word": " same",
+     "start": 3.32,
+     "end": 3.66
+    },
+    {
+     "word": " menu.",
+     "start": 3.66,
+     "end": 4.04
+    },
+    {
+     "word": " About",
+     "start": 4.64,
+     "end": 4.76
+    },
+    {
+     "word": " 700",
+     "start": 4.76,
+     "end": 5.36
+    },
+    {
+     "word": " menu",
+     "start": 5.36,
+     "end": 5.78
+    },
+    {
+     "word": " loads",
+     "start": 5.78,
+     "end": 6.06
+    },
+    {
+     "word": " failed.",
+     "start": 6.06,
+     "end": 6.58
+    }
+   ]
+  },
+  {
+   "text": " The menu is cached, because building it takes many queries.",
+   "start": 7.52,
+   "end": 10.78,
+   "words": [
+    {
+     "word": " The",
+     "start": 7.52,
+     "end": 7.64
+    },
+    {
+     "word": " menu",
+     "start": 7.64,
+     "end": 7.86
+    },
+    {
+     "word": " is",
+     "start": 7.86,
+     "end": 8.2
+    },
+    {
+     "word": " cached,",
+     "start": 8.2,
+     "end": 8.54
+    },
+    {
+     "word": " because",
+     "start": 8.88,
+     "end": 9.06
+    },
+    {
+     "word": " building",
+     "start": 9.06,
+     "end": 9.44
+    },
+    {
+     "word": " it",
+     "start": 9.44,
+     "end": 9.68
+    },
+    {
+     "word": " takes",
+     "start": 9.68,
+     "end": 9.88
+    },
+    {
+     "word": " many",
+     "start": 9.88,
+     "end": 10.26
+    },
+    {
+     "word": " queries.",
+     "start": 10.26,
+     "end": 10.78
+    }
+   ]
+  },
+  {
+   "text": " An edit deletes the cached menu, and the next request builds a new one.",
+   "start": 12.46,
+   "end": 16.48,
+   "words": [
+    {
+     "word": " An",
+     "start": 12.46,
+     "end": 12.68
+    },
+    {
+     "word": " edit",
+     "start": 12.68,
+     "end": 12.92
+    },
+    {
+     "word": " deletes",
+     "start": 12.92,
+     "end": 13.52
+    },
+    {
+     "word": " the",
+     "start": 13.52,
+     "end": 13.7
+    },
+    {
+     "word": " cached",
+     "start": 13.7,
+     "end": 13.92
+    },
+    {
+     "word": " menu,",
+     "start": 13.92,
+     "end": 14.32
+    },
+    {
+     "word": " and",
+     "start": 14.56,
+     "end": 14.76
+    },
+    {
+     "word": " the",
+     "start": 14.76,
+     "end": 14.92
+    },
+    {
+     "word": " next",
+     "start": 14.92,
+     "end": 15.12
+    },
+    {
+     "word": " request",
+     "start": 15.12,
+     "end": 15.58
+    },
+    {
+     "word": " builds",
+     "start": 15.58,
+     "end": 15.88
+    },
+    {
+     "word": " a",
+     "start": 15.88,
+     "end": 16.02
+    },
+    {
+     "word": " new",
+     "start": 16.02,
+     "end": 16.2
+    },
+    {
+     "word": " one.",
+     "start": 16.2,
+     "end": 16.48
+    }
+   ]
+  },
+  {
+   "text": " But 200 requests arrive every second, and one build takes a third of a second.",
+   "start": 17.6,
+   "end": 22.84,
+   "words": [
+    {
+     "word": " But",
+     "start": 17.6,
+     "end": 17.74
+    },
+    {
+     "word": " 200",
+     "start": 17.74,
+     "end": 18.4
+    },
+    {
+     "word": " requests",
+     "start": 18.4,
+     "end": 19.04
+    },
+    {
+     "word": " arrive",
+     "start": 19.04,
+     "end": 19.38
+    },
+    {
+     "word": " every",
+     "start": 19.38,
+     "end": 19.82
+    },
+    {
+     "word": " second,",
+     "start": 19.82,
+     "end": 20.36
+    },
+    {
+     "word": " and",
+     "start": 20.64,
+     "end": 20.84
+    },
+    {
+     "word": " one",
+     "start": 20.84,
+     "end": 21.14
+    },
+    {
+     "word": " build",
+     "start": 21.14,
+     "end": 21.48
+    },
+    {
+     "word": " takes",
+     "start": 21.48,
+     "end": 21.76
+    },
+    {
+     "word": " a",
+     "start": 21.76,
+     "end": 22.04
+    },
+    {
+     "word": " third",
+     "start": 22.04,
+     "end": 22.2
+    },
+    {
+     "word": " of",
+     "start": 22.2,
+     "end": 22.34
+    },
+    {
+     "word": " a",
+     "start": 22.34,
+     "end": 22.54
+    },
+    {
+     "word": " second.",
+     "start": 22.54,
+     "end": 22.84
+    }
+   ]
+  },
+  {
+   "text": " So dozens find no menu in the cache, and each one builds it again.",
+   "start": 23.2,
+   "end": 27.16,
+   "words": [
+    {
+     "word": " So",
+     "start": 23.2,
+     "end": 23.4
+    },
+    {
+     "word": " dozens",
+     "start": 23.4,
+     "end": 23.88
+    },
+    {
+     "word": " find",
+     "start": 23.88,
+     "end": 24.26
+    },
+    {
+     "word": " no",
+     "start": 24.26,
+     "end": 24.62
+    },
+    {
+     "word": " menu",
+     "start": 24.62,
+     "end": 24.88
+    },
+    {
+     "word": " in",
+     "start": 24.88,
+     "end": 25.06
+    },
+    {
+     "word": " the",
+     "start": 25.06,
+     "end": 25.26
+    },
+    {
+     "word": " cache,",
+     "start": 25.26,
+     "end": 25.5
+    },
+    {
+     "word": " and",
+     "start": 25.68,
+     "end": 25.84
+    },
+    {
+     "word": " each",
+     "start": 25.84,
+     "end": 26.12
+    },
+    {
+     "word": " one",
+     "start": 26.12,
+     "end": 26.4
+    },
+    {
+     "word": " builds",
+     "start": 26.4,
+     "end": 26.7
+    },
+    {
+     "word": " it",
+     "start": 26.7,
+     "end": 26.84
+    },
+    {
+     "word": " again.",
+     "start": 26.84,
+     "end": 27.16
+    }
+   ]
+  },
+  {
+   "text": " In my test, all 20 database connections were busy.",
+   "start": 28.28,
+   "end": 31.82,
+   "words": [
+    {
+     "word": " In",
+     "start": 28.28,
+     "end": 28.84
+    },
+    {
+     "word": " my",
+     "start": 28.84,
+     "end": 29.04
+    },
+    {
+     "word": " test,",
+     "start": 29.04,
+     "end": 29.4
+    },
+    {
+     "word": " all",
+     "start": 29.68,
+     "end": 29.86
+    },
+    {
+     "word": " 20",
+     "start": 29.86,
+     "end": 30.24
+    },
+    {
+     "word": " database",
+     "start": 30.24,
+     "end": 30.66
+    },
+    {
+     "word": " connections",
+     "start": 30.66,
+     "end": 31.16
+    },
+    {
+     "word": " were",
+     "start": 31.16,
+     "end": 31.38
+    },
+    {
+     "word": " busy.",
+     "start": 31.38,
+     "end": 31.82
+    }
+   ]
+  },
+  {
+   "text": " The fix? Let the edit itself build the new menu, and write it over the old one.",
+   "start": 34.08,
+   "end": 38.82,
+   "words": [
+    {
+     "word": " The",
+     "start": 34.08,
+     "end": 34.2
+    },
+    {
+     "word": " fix?",
+     "start": 34.2,
+     "end": 34.54
+    },
+    {
+     "word": " Let",
+     "start": 35.12,
+     "end": 35.26
+    },
+    {
+     "word": " the",
+     "start": 35.26,
+     "end": 35.48
+    },
+    {
+     "word": " edit",
+     "start": 35.48,
+     "end": 35.7
+    },
+    {
+     "word": " itself",
+     "start": 35.7,
+     "end": 36.2
+    },
+    {
+     "word": " build",
+     "start": 36.2,
+     "end": 36.54
+    },
+    {
+     "word": " the",
+     "start": 36.54,
+     "end": 36.72
+    },
+    {
+     "word": " new",
+     "start": 36.72,
+     "end": 36.88
+    },
+    {
+     "word": " menu,",
+     "start": 36.88,
+     "end": 37.16
+    },
+    {
+     "word": " and",
+     "start": 37.42,
+     "end": 37.56
+    },
+    {
+     "word": " write",
+     "start": 37.56,
+     "end": 37.72
+    },
+    {
+     "word": " it",
+     "start": 37.72,
+     "end": 37.92
+    },
+    {
+     "word": " over",
+     "start": 37.92,
+     "end": 38.14
+    },
+    {
+     "word": " the",
+     "start": 38.14,
+     "end": 38.34
+    },
+    {
+     "word": " old",
+     "start": 38.34,
+     "end": 38.52
+    },
+    {
+     "word": " one.",
+     "start": 38.52,
+     "end": 38.82
+    }
+   ]
+  },
+  {
+   "text": " Nobody waits, and customers see the old menu for under half a second.",
+   "start": 39.42,
+   "end": 43.12,
+   "words": [
+    {
+     "word": " Nobody",
+     "start": 39.42,
+     "end": 39.64
+    },
+    {
+     "word": " waits,",
+     "start": 39.64,
+     "end": 40.02
+    },
+    {
+     "word": " and",
+     "start": 40.34,
+     "end": 40.44
+    },
+    {
+     "word": " customers",
+     "start": 40.44,
+     "end": 40.8
+    },
+    {
+     "word": " see",
+     "start": 40.8,
+     "end": 41.08
+    },
+    {
+     "word": " the",
+     "start": 41.08,
+     "end": 41.24
+    },
+    {
+     "word": " old",
+     "start": 41.24,
+     "end": 41.46
+    },
+    {
+     "word": " menu",
+     "start": 41.46,
+     "end": 41.74
+    },
+    {
+     "word": " for",
+     "start": 41.74,
+     "end": 42.0
+    },
+    {
+     "word": " under",
+     "start": 42.0,
+     "end": 42.32
+    },
+    {
+     "word": " half",
+     "start": 42.32,
+     "end": 42.58
+    },
+    {
+     "word": " a",
+     "start": 42.58,
+     "end": 42.78
+    },
+    {
+     "word": " second.",
+     "start": 42.78,
+     "end": 43.12
+    }
+   ]
+  },
+  {
+   "text": " Follow for one tested architecture decision a week.",
+   "start": 45.1,
+   "end": 47.88,
+   "words": [
+    {
+     "word": " Follow",
+     "start": 45.1,
+     "end": 45.44
+    },
+    {
+     "word": " for",
+     "start": 45.44,
+     "end": 45.72
+    },
+    {
+     "word": " one",
+     "start": 45.72,
+     "end": 46.0
+    },
+    {
+     "word": " tested",
+     "start": 46.0,
+     "end": 46.38
+    },
+    {
+     "word": " architecture",
+     "start": 46.38,
+     "end": 46.96
+    },
+    {
+     "word": " decision",
+     "start": 46.96,
+     "end": 47.4
+    },
+    {
+     "word": " a",
+     "start": 47.4,
+     "end": 47.66
+    },
+    {
+     "word": " week.",
+     "start": 47.66,
+     "end": 47.88
+    }
+   ]
+  }
+ ]
+}
