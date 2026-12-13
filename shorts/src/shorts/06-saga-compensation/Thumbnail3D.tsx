@@ -32,3 +32,11 @@ export const Thumbnail4_3D: React.FC = () => (
     <Stage paid svc="bad" ghost line="bad" label="" />
   </Frame3D>
 );
+
+/** "The saga that forgot": the hook's last state held still: the charge is a green row, the request line is broken,
+ *  the order's place is empty and red. Same words as Thumbnail5 in Thumbnail45.tsx. */
+export const Thumbnail5_3D: React.FC = () => (
+  <Frame3D n={String(logs.left.died)} l1="paid, then" l2="the app restarted" note="no order · no refund">
+    <Stage paid ghost svc="bad" line="bad" broken label="" />
+  </Frame3D>
+);
