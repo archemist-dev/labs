@@ -7,6 +7,7 @@
 #                                             uvicorn closes idle ones after 5 s (its default)
 #                                  fixed      the same, uvicorn's keep-alive timeout raised to 75 s
 #                                  peak       the app on a Unix socket, far more clients than it can take
+#   ./run-502.sh peak [TIMES]    the peak setup alone, TIMES in a row (default 5): how often does it overflow?
 #   ./run-502.sh kill            the peak load again, and the app process is killed twice during it (after 5 s
 #                                and 12 s) and restarted 1 s later, as when the kernel ends a process that
 #                                ran out of memory and a supervisor starts it again. A simulated cause.
@@ -14,7 +15,7 @@
 #                                  uvicorn's default 5 s, then 75 s, twice
 # After each setup: the client's counts, the app's own count, and the causes found in the proxy's error log.
 set -euo pipefail
-MODE="${1:?nginx, kill or alb}"
+MODE="${1:?nginx, peak, kill or alb}"
 DIR=/tmp/lab11
 CONF="$DIR/nginx.conf"
 LOG="$DIR/nginx-error.log"
@@ -111,6 +112,14 @@ if [ "$MODE" = nginx ]; then
     JSON="summary-502-peak-run$run.json" python3 traffic.py peak 127.0.0.1 8080; causes
   done
   stop_nginx; stop_app
+elif [ "$MODE" = peak ]; then
+  for run in $(seq 1 "${2:-5}"); do
+    echo "== peak $run (the app on a Unix socket, more clients than it can take)"
+    start_app --uds "$DIR/app.sock"
+    start_nginx "unix:$DIR/app.sock" "" ""
+    JSON="summary-502-peak-repeat$run.json" python3 traffic.py peak 127.0.0.1 8080; causes
+  done
+  stop_nginx; stop_app
 elif [ "$MODE" = kill ]; then
   supervise() {  # start the app again 1 s after it dies
     while true; do
@@ -147,5 +156,5 @@ elif [ "$MODE" = alb ]; then
   done
   stop_app
 else
-  echo "nginx, kill or alb" >&2; exit 1
+  echo "nginx, peak, kill or alb" >&2; exit 1
 fi
