@@ -1,0 +1,22 @@
+{
+ "sweep": {
+  "POST": {
+   "second_requests": {
+    "201": 123
+   },
+   "failed_at_pause_ms": [],
+   "first_requests_failed": 0,
+   "sent": 246,
+   "app_counted": 246
+  },
+  "GET": {
+   "second_requests": {
+    "200": 123
+   },
+   "failed_at_pause_ms": [],
+   "first_requests_failed": 0,
+   "sent": 246,
+   "app_counted": 246
+  }
+ }
+}

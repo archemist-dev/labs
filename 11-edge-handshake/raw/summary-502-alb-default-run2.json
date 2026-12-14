@@ -1,0 +1,39 @@
+{
+ "sweep": {
+  "POST": {
+   "second_requests": {
+    "201": 114,
+    "502": 9
+   },
+   "failed_at_pause_ms": [
+    4999.0,
+    4999.0,
+    4999.0,
+    4999.5,
+    4999.5,
+    4999.5,
+    5000.0,
+    5000.0,
+    5001.0
+   ],
+   "first_requests_failed": 0,
+   "sent": 246,
+   "app_counted": 237
+  },
+  "GET": {
+   "second_requests": {
+    "200": 119,
+    "502": 4
+   },
+   "failed_at_pause_ms": [
+    4999.5,
+    5000.0,
+    5000.5,
+    5001.0
+   ],
+   "first_requests_failed": 0,
+   "sent": 246,
+   "app_counted": 242
+  }
+ }
+}

@@ -1,0 +1,43 @@
+== machine
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+               total        used        free      shared  buff/cache   available
+Mem:           908Mi       368Mi       247Mi       8.5Mi       415Mi       539Mi
+Python 3.14.4
+instance-type: t3.micro
+placement/availability-zone: eu-central-1a
+Running uvicorn 0.56.0 with CPython 3.14.4 on Linux
+nginx version: nginx/1.28.3 (Ubuntu)
+== run 1: killed (peak load; the app is killed after 5 s and 12 s, restarted 1 s later)
+./run-502.sh: line 124: 15283 Killed                     .venv/bin/uvicorn app:app --log-level warning --host 127.0.0.1 --port 8000 >> "$DIR/app.log" 2>&1
+./run-502.sh: line 124: 15306 Killed                     .venv/bin/uvicorn app:app --log-level warning --host 127.0.0.1 --port 8000 >> "$DIR/app.log" 2>&1
+peak: 3000 clients for 20 s; sent 17710, by status {'201': 5664, '502': 12046}; app counted not read
+proxy error log:
+  1319 x prematurely closed connection
+      2026/12/14 15:14:03 [error] 15295#15295: *720 upstream prematurely closed connection while reading response header from upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1"
+  4682 x Connection reset by peer
+      2026/12/14 15:14:03 [error] 15295#15295: *2571 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1"
+  0 x Resource temporarily unavailable
+  6045 x Connection refused
+      2026/12/14 15:14:03 [error] 15296#15296: *7275 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1"
+  0 x No such file or directory
+  0 x timed out
+  0 x worker_connections are not enough
+== run 2: killed (peak load; the app is killed after 5 s and 12 s, restarted 1 s later)
+2026/12/14 15:14:39 [notice] 15479#15479: signal process started
+./run-502.sh: line 124: 15413 Killed                     .venv/bin/uvicorn app:app --log-level warning --host 127.0.0.1 --port 8000 >> "$DIR/app.log" 2>&1
+./run-502.sh: line 124: 15501 Killed                     .venv/bin/uvicorn app:app --log-level warning --host 127.0.0.1 --port 8000 >> "$DIR/app.log" 2>&1
+peak: 3000 clients for 20 s; sent 17920, by status {'201': 5793, '502': 12127}; app counted not read
+proxy error log:
+  3218 x prematurely closed connection
+      2026/12/14 15:14:46 [error] 15493#15493: *2460 upstream prematurely closed connection while reading response header from upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1"
+  2792 x Connection reset by peer
+      2026/12/14 15:14:46 [error] 15492#15492: *7365 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1"
+  0 x Resource temporarily unavailable
+  6117 x Connection refused
+      2026/12/14 15:14:46 [error] 15493#15493: *7521 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1"
+  0 x No such file or directory
+  0 x timed out
+  0 x worker_connections are not enough
+2026/12/14 15:15:18 [notice] 15605#15605: signal process started

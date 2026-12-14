@@ -1,0 +1,36 @@
+== machine (client)
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+               total        used        free      shared  buff/cache   available
+Mem:           908Mi       308Mi       324Mi       2.7Mi       385Mi       599Mi
+Python 3.14.4
+curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13
+instance-type: t3.micro
+placement/availability-zone: eu-west-2a
+ping cloudflare:
+rtt min/avg/max/mdev = 1.626/1.670/1.701/0.027 ms
+== run 1, busy (100 requests, 100 ms apart)
+100 requests per row, 100 ms apart (ms; p50 / p99)
+path        tls      mode                   dns               tcp               tls              wait             total               app  first total  edge
+cloudflare  TLSv1.3  new          0.54 /   1.45     1.92 /   2.94    10.40 /  20.92    46.76 /  89.05    60.73 / 109.40     4.80 /   5.16        83.23  cloudflare LHR x100
+cloudflare  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00    26.85 /  50.56    26.85 /  50.56     4.80 /  17.69        36.27  cloudflare LHR x100
+cloudflare  TLSv1.2  new          0.53 /   0.91     1.94 /   2.88    11.48 /  21.47    44.65 /  85.89    60.64 / 100.68     4.80 /   4.90        72.50  cloudflare LHR x100
+cloudflare  TLSv1.2  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00    29.94 /  89.09    29.94 /  89.09     4.79 /   4.93        55.81  cloudflare LHR x100
+== run 1, quiet (20 requests, 10 s apart)
+20 requests per row, 10000 ms apart (ms; p50 / p99)
+path        tls      mode                   dns               tcp               tls              wait             total               app  first total  edge
+cloudflare  TLSv1.3  new          0.59 /   2.37     1.97 /   2.71    10.35 /  17.08    46.71 / 209.87    59.34 / 220.68     4.82 /   4.99        73.29  cloudflare LHR x20
+cloudflare  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00    40.08 /  90.45    40.08 /  90.45     4.81 /   4.98        35.39  cloudflare LHR x20
+== run 2, busy (100 requests, 100 ms apart)
+100 requests per row, 100 ms apart (ms; p50 / p99)
+path        tls      mode                   dns               tcp               tls              wait             total               app  first total  edge
+cloudflare  TLSv1.3  new          0.53 /   2.58     1.90 /   3.80     9.98 /  24.24    47.05 / 107.20    59.77 / 127.07     4.80 /   4.91       152.95  cloudflare LHR x100
+cloudflare  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00    43.65 / 129.89    43.65 / 129.89     4.82 /   4.91        72.77  cloudflare LHR x100
+cloudflare  TLSv1.2  new          0.54 /   5.66     1.96 /   4.24    11.95 /  30.82    43.56 / 150.34    60.17 / 164.29     4.82 /  20.85        81.44  cloudflare LHR x100
+cloudflare  TLSv1.2  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00    24.29 /  52.89    24.29 /  52.89     4.82 /   4.89        26.44  cloudflare LHR x100
+== run 2, quiet (20 requests, 10 s apart)
+20 requests per row, 10000 ms apart (ms; p50 / p99)
+path        tls      mode                   dns               tcp               tls              wait             total               app  first total  edge
+cloudflare  TLSv1.3  new          0.59 /   2.56     1.93 /   2.87     9.58 /  33.91    43.99 / 131.38    60.38 / 143.57     4.80 /   4.89        60.38  cloudflare LHR x20
+cloudflare  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00    46.42 / 125.99    46.42 / 125.99     4.81 /  17.68        46.42  cloudflare LHR x20
