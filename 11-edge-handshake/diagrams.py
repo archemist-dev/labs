@@ -449,6 +449,22 @@ def flight(project, a, b, lift, color, sw=7, steps=90):
             f'stroke-linejoin="round"/>'), ax, ay
 
 
+def icon(name, x, y, size, color=LIGHT, sw=2):
+    """A Lucide icon (icons/<name>.svg, ISC license) drawn as strokes in the given color."""
+    svg = (HERE / "icons" / f"{name}.svg").read_text(encoding="utf-8")
+    body = svg[svg.index(">", svg.index("<svg")) + 1:svg.rindex("</svg>")]
+    return (f'<svg x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
+
+
+def logo(name, x, y, size, color=LIGHT):
+    """A one-color tech logo (Simple Icons path: cloudflare.svg, amazonwebservices.svg) in the given color."""
+    svg = (HERE / f"{name}.svg").read_text(encoding="utf-8")
+    body = svg[svg.index(">", svg.index("<svg")) + 1:svg.rindex("</svg>")]
+    return (f'<svg x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" viewBox="0 0 24 24">'
+            f'<g fill="{color}">{body}</g></svg>')
+
+
 def cover_d(data):
     """The planet: three trips from Sydney to Frankfurt and back before the first byte.
     No Archemist mark (LinkedIn and the site show it next to the cover), and colour only as two small cues."""
@@ -466,19 +482,25 @@ def cover_d(data):
     for x, y in ((sx, sy), (fx, fy)):
         body += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="22" fill="none" stroke="{FG}" stroke-width="3" opacity="0.5"/>',
                  f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="{FG}"/>']
-    body += [text(fx - 10, fy + 62, "server", 38, FG, SANS, 800, "middle", extra=halo),
-             text(fx - 10, fy + 98, "Frankfurt", 28, LIGHT, MONO, 700, "middle", extra=halo),
-             text(sx + 6, sy + 62, "user", 38, FG, SANS, 800, "middle", extra=halo),
-             text(sx + 6, sy + 98, "Sydney", 28, LIGHT, MONO, 700, "middle", extra=halo),
-             text(120, 210, f"the server answers in {n['work']} ms", 40, LIGHT, MONO, 700),
-             text(120, 325, "The user waits", 88, FG, SANS, 800),
-             text(120, 540, f"{n['direct']} ms", 200, FG, MONO, 800),
-             rect(122, 592, 160, 10, AMBER, rx=5),
-             text(120, 700, "3 round trips across the planet", 36, LIGHT, MONO, 700)]
+    def place(x, y, name, word, city):  # icon and word on one line, the city under it, on a patch of background
+        w = 60 + len(word) * 23
+        return [rect(x - w / 2 - 14, y + 30, w + 28, 100, BG, rx=18).replace("<rect", '<rect opacity="0.82"', 1),
+                icon(name, x - w / 2, y + 40, 44, FG, 2.2),
+                text(x - w / 2 + 58, y + 76, word, 38, FG, SANS, 800),
+                text(x, y + 114, city, 28, LIGHT, MONO, 700, "middle")]
+    body += place(fx - 6, fy, "server", "server", "Frankfurt") + place(sx - 20, sy, "smartphone", "user", "Sydney")
+    cf = "#f38020"  # Cloudflare's own orange; the AWS mark is drawn in off-white
+    body += [logo("amazonwebservices", 120, 96, 76, FG), text(214, 148, "CloudFront", 40, FG, SANS, 800),
+             logo("cloudflare", 470, 96, 76, cf), text(562, 148, "Cloudflare", 40, FG, SANS, 800),
+             text(120, 286, f"the server answers in {n['work']} ms", 40, LIGHT, MONO, 700),
+             text(120, 400, "The user waits", 88, FG, SANS, 800),
+             text(120, 540, f"{n['direct']} ms", 124, FG, MONO, 800),
+             rect(122, 584, 160, 10, AMBER, rx=5),
+             text(120, 684, "3 round trips across the planet", 36, LIGHT, MONO, 700)]
     for x, label, value, color in ((120, "through CloudFront", n["cloudfront"], GREEN),
                                    (540, "at its 5 s default", n["quiet"], RED)):
-        body += [f'<circle cx="{x + 11}" cy="{810}" r="11" fill="{color}"/>',
-                 text(x + 36, 821, label, 30, LIGHT, MONO, 700), text(x, 915, ms(value), 84, FG, MONO, 800)]
+        body += [f'<circle cx="{x + 11}" cy="{800}" r="11" fill="{color}"/>',
+                 text(x + 36, 811, label, 30, LIGHT, MONO, 700), text(x, 900, ms(value), 76, FG, MONO, 800)]
     return (f'<svg viewBox="0 0 {CW} {CH}" width="{CW}" height="{CH}" xmlns="http://www.w3.org/2000/svg">{DEFS}'
             f'{rect(0, 0, CW, CH, BG, rx=0)}{"".join(body)}</svg>')
 
