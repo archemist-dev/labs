@@ -8,8 +8,11 @@
 #       e.g. direct=NAME cloudflare=PROXIED_NAME cloudfront=dxxxx.cloudfront.net
 #       Runs twice: busy traffic (100 requests, 100 ms apart), then quiet traffic
 #       (20 requests, 10 s apart), where an edge may have let its connection to the server go.
+#       TAG=name adds the name to the summary files, for a re-run of some paths.
+#   client VM: ./run-on-vm.sh h3 LABEL=HOST [LABEL=HOST ...]
+#       The same two kinds of traffic over HTTP/3 (h3_client.py), edges only. Installs aioquic in a venv.
 set -euo pipefail
-ROLE="${1:?server or client}"
+ROLE="${1:?server, client or h3}"
 shift
 
 echo "== machine ($ROLE)"
@@ -35,14 +38,24 @@ if [ "$ROLE" = server ]; then
 else
   [ "$#" -ge 1 ] || { echo "give at least one LABEL=HOST" >&2; exit 1; }
   ZONE=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone || echo local)
+  CLIENT="python3 client.py"
+  if [ "$ROLE" = h3 ]; then
+    export DEBIAN_FRONTEND=noninteractive
+    sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv >/dev/null
+    [ -d .venv ] || python3 -m venv .venv
+    .venv/bin/pip install -q -r requirements.txt
+    .venv/bin/pip freeze | grep -i aioquic
+    CLIENT=".venv/bin/python h3_client.py"
+    TAG="h3${TAG:+-$TAG}"
+  fi
   for target in "$@"; do
     host="${target#*=}"
     echo "ping ${target%%=*}:" && ping -c 5 -q "${host%%:*}" | tail -1 || true
   done
   for run in 1 2; do
     echo "== run $run, busy (100 requests, 100 ms apart)"
-    N=100 GAP=0.1 JSON="summary-$ZONE-busy-run$run.json" python3 client.py "$@"
+    N=100 GAP=0.1 JSON="summary-$ZONE${TAG:+-$TAG}-busy-run$run.json" $CLIENT "$@"
     echo "== run $run, quiet (20 requests, 10 s apart)"
-    N=20 GAP=10 TLS=1.3 JSON="summary-$ZONE-quiet-run$run.json" python3 client.py "$@"
+    N=20 GAP=10 TLS=1.3 JSON="summary-$ZONE${TAG:+-$TAG}-quiet-run$run.json" $CLIENT "$@"
   done
 fi

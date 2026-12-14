@@ -19,6 +19,12 @@ Parameters:
       The DNS name that will point straight at the server (DNS only, not proxied), e.g. a subdomain you
       control. CloudFront uses it as its origin. Create the DNS record after the stack shows the server's IP.
     AllowedPattern: '^[a-z0-9.-]+$'
+  OriginKeepAliveSeconds:
+    Type: Number
+    Description: How long CloudFront keeps an idle connection to the server. 5 is CloudFront's default; 60 is the highest value without a quota request.
+    Default: 5
+    MinValue: 1
+    MaxValue: 60
   UbuntuAmi:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Description: Ubuntu LTS image, looked up from Canonical's public parameter. Change the version for a newer LTS.
@@ -139,6 +145,7 @@ Resources:
               OriginProtocolPolicy: https-only
               HTTPSPort: 443
               OriginSSLProtocols: [TLSv1.2]
+              OriginKeepaliveTimeout: !Ref OriginKeepAliveSeconds
         DefaultCacheBehavior:
           TargetOriginId: server
           ViewerProtocolPolicy: https-only

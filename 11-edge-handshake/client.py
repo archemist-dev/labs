@@ -51,7 +51,9 @@ def parse_head(head):
     headers = {}
     for line in lines[1:]:
         name, _, value = line.partition(b":")
-        headers[name.strip().lower().decode()] = value.strip().decode()
+        name, value = name.strip().lower().decode(), value.strip().decode()
+        # a name may come more than once (Cloudflare adds its own server-timing): keep every value
+        headers[name] = f"{headers[name]}, {value}" if name in headers else value
     return status, headers
 
 
@@ -101,9 +103,9 @@ def one_request(sock, host):
     if status != 200:
         raise RuntimeError(f"HTTP {status}")
     timing = headers.get("server-timing", "")
-    if "dur=" not in timing:
+    if "app;dur=" not in timing:
         raise RuntimeError("no Server-Timing header, so the response did not come from the lab server")
-    app = float(timing.split("dur=")[1].split(",")[0].split(";")[0])
+    app = float(timing.split("app;dur=")[1].split(",")[0].split(";")[0])
     return {"wait": first - t0, "app": app / 1000}, edge_location(headers)
 
 
