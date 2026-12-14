@@ -465,6 +465,14 @@ def logo(name, x, y, size, color=LIGHT):
             f'<g fill="{color}">{body}</g></svg>')
 
 
+def art(name, x, y, size):
+    """A logo drawn as its own file says, colours included (amazon-cloudfront.svg: AWS Architecture Icons)."""
+    svg = (HERE / f"{name}.svg").read_text(encoding="utf-8")
+    box = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    body = svg[svg.index(">", svg.index("<svg")) + 1:svg.rindex("</svg>")]
+    return f'<svg x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" viewBox="{box}">{body}</svg>'
+
+
 def cover_d(data):
     """The planet: three trips from Sydney to Frankfurt and back before the first byte.
     No Archemist mark (LinkedIn and the site show it next to the cover), and colour only as two small cues."""
@@ -489,18 +497,18 @@ def cover_d(data):
                 text(x - w / 2 + 58, y + 76, word, 38, FG, SANS, 800),
                 text(x, y + 114, city, 28, LIGHT, MONO, 700, "middle")]
     body += place(fx - 6, fy, "server", "server", "Frankfurt") + place(sx - 20, sy, "smartphone", "user", "Sydney")
-    cf = "#f38020"  # Cloudflare's own orange; the AWS mark is drawn in off-white
-    body += [logo("amazonwebservices", 120, 96, 76, FG), text(214, 148, "CloudFront", 40, FG, SANS, 800),
-             logo("cloudflare", 470, 96, 76, cf), text(562, 148, "Cloudflare", 40, FG, SANS, 800),
-             text(120, 286, f"the server answers in {n['work']} ms", 40, LIGHT, MONO, 700),
-             text(120, 400, "The user waits", 88, FG, SANS, 800),
-             text(120, 540, f"{n['direct']} ms", 124, FG, MONO, 800),
-             rect(122, 584, 160, 10, AMBER, rx=5),
-             text(120, 684, "3 round trips across the planet", 36, LIGHT, MONO, 700)]
+    cf = "#f38020"  # Cloudflare's own orange; CloudFront is AWS's own service icon, as published
+    body += [art("amazon-cloudfront", 120, 104, 64), text(202, 150, "CloudFront", 40, FG, SANS, 800),
+             logo("cloudflare", 470, 96, 76, cf), text(562, 150, "Cloudflare", 40, FG, SANS, 800),
+             text(120, 300, f"the server answers in {n['work']} ms", 40, LIGHT, MONO, 700),
+             text(120, 420, "The user waits", 88, FG, SANS, 800),
+             text(120, 525, f"{n['direct']} ms", 88, FG, MONO, 800),
+             rect(122, 566, 160, 10, AMBER, rx=5),
+             text(120, 664, "3 round trips across the planet", 36, LIGHT, MONO, 700)]
     for x, label, value, color in ((120, "through CloudFront", n["cloudfront"], GREEN),
                                    (540, "at its 5 s default", n["quiet"], RED)):
         body += [f'<circle cx="{x + 11}" cy="{800}" r="11" fill="{color}"/>',
-                 text(x + 36, 811, label, 30, LIGHT, MONO, 700), text(x, 900, ms(value), 76, FG, MONO, 800)]
+                 text(x + 36, 811, label, 30, LIGHT, MONO, 700), text(x, 884, ms(value), 60, FG, MONO, 800)]
     return (f'<svg viewBox="0 0 {CW} {CH}" width="{CW}" height="{CH}" xmlns="http://www.w3.org/2000/svg">{DEFS}'
             f'{rect(0, 0, CW, CH, BG, rx=0)}{"".join(body)}</svg>')
 
