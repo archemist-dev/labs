@@ -1,0 +1,12 @@
+{
+ "peak": {
+  "conns": 3000,
+  "seconds": 20.0,
+  "statuses": {
+   "201": 5793,
+   "502": 12127
+  },
+  "sent": 17920,
+  "app_counted": null
+ }
+}

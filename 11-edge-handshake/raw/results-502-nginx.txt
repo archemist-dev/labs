@@ -1,0 +1,110 @@
+== machine
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+               total        used        free      shared  buff/cache   available
+Mem:           908Mi       332Mi       166Mi       2.7Mi       527Mi       576Mi
+Python 3.14.4
+instance-type: t3.micro
+placement/availability-zone: eu-central-1a
+Running uvicorn 0.56.0 with CPython 3.14.4 on Linux
+nginx version: nginx/1.28.3 (Ubuntu)
+== run 1: default (a new connection to the app per request)
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 123}; first requests failed 0; sent 246, app counted 246
+GET: second requests by status {'200': 123}; first requests failed 0; sent 246, app counted 246
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  0 x Resource temporarily unavailable
+  0 x Connection refused
+  0 x timed out
+  0 x worker_connections are not enough
+== run 1: keepalive (nginx keeps idle connections 60 s, the app closes them after 5 s)
+2026/12/14 11:56:13 [notice] 3220#3220: signal process started
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 121, '502': 2}; first requests failed 0; sent 246, app counted 244
+  failed at pauses (ms): [5000.0, 5000.0]
+GET: second requests by status {'200': 123}; first requests failed 0; sent 246, app counted 246
+proxy error log:
+  1 x prematurely closed connection
+      2026/12/14 12:01:26 [error] 3234#3234: *3 upstream prematurely closed connection while reading response header from upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1:8080"
+  1 x Connection reset by peer
+      2026/12/14 12:01:31 [error] 3234#3234: *3 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1:8080"
+  0 x Resource temporarily unavailable
+  0 x Connection refused
+  0 x timed out
+  0 x worker_connections are not enough
+== run 1: fixed (the app's keep-alive timeout 75 s, above nginx's 60 s)
+2026/12/14 12:16:52 [notice] 3463#3463: signal process started
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 123}; first requests failed 0; sent 246, app counted 246
+GET: second requests by status {'200': 123}; first requests failed 0; sent 246, app counted 246
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  0 x Resource temporarily unavailable
+  0 x Connection refused
+  0 x timed out
+  0 x worker_connections are not enough
+== run 1: peak (the app on a Unix socket, more clients than it can take)
+2026/12/14 12:37:30 [notice] 3600#3600: signal process started
+peak: 3000 clients for 20 s; sent 6547, by status {'201': 6547}; app counted 6547
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  0 x Resource temporarily unavailable
+  0 x Connection refused
+  0 x timed out
+  0 x worker_connections are not enough
+== run 2: default (a new connection to the app per request)
+2026/12/14 12:38:11 [notice] 3649#3649: signal process started
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 123}; first requests failed 0; sent 246, app counted 246
+GET: second requests by status {'200': 123}; first requests failed 0; sent 246, app counted 246
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  0 x Resource temporarily unavailable
+  0 x Connection refused
+  0 x timed out
+  0 x worker_connections are not enough
+== run 2: keepalive (nginx keeps idle connections 60 s, the app closes them after 5 s)
+2026/12/14 12:58:49 [notice] 4504#4504: signal process started
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 121, '502': 2}; first requests failed 0; sent 246, app counted 244
+  failed at pauses (ms): [5000.0, 5001.0]
+GET: second requests by status {'200': 123}; first requests failed 0; sent 246, app counted 246
+proxy error log:
+  1 x prematurely closed connection
+      2026/12/14 13:04:32 [error] 4518#4518: *3 upstream prematurely closed connection while reading response header from upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1:8080"
+  2 x Connection reset by peer
+      2026/12/14 13:04:02 [error] 4518#4518: *3 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://127.0.0.1:8000/orders", host: "127.0.0.1:8080"
+  0 x Resource temporarily unavailable
+  0 x Connection refused
+  0 x timed out
+  0 x worker_connections are not enough
+== run 2: fixed (the app's keep-alive timeout 75 s, above nginx's 60 s)
+2026/12/14 13:19:28 [notice] 5890#5890: signal process started
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 123}; first requests failed 0; sent 246, app counted 246
+GET: second requests by status {'200': 123}; first requests failed 0; sent 246, app counted 246
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  0 x Resource temporarily unavailable
+  0 x Connection refused
+  0 x timed out
+  0 x worker_connections are not enough
+== run 2: peak (the app on a Unix socket, more clients than it can take)
+2026/12/14 13:40:06 [notice] 7342#7342: signal process started
+peak: 3000 clients for 20 s; sent 26822, by status {'201': 5066, '502': 21756}; app counted 5066
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  21756 x Resource temporarily unavailable
+      2026/12/14 13:40:20 [error] 7355#7355: *10135 connect() to unix:/tmp/lab11/app.sock failed (11: Resource temporarily unavailable) while connecting to upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://unix:/tmp/lab11/app
+  0 x Connection refused
+  0 x timed out
+  0 x worker_connections are not enough
+2026/12/14 13:40:39 [notice] 7391#7391: signal process started

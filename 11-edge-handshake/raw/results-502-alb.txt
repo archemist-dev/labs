@@ -1,0 +1,35 @@
+== machine
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+               total        used        free      shared  buff/cache   available
+Mem:           908Mi       372Mi       231Mi       8.8Mi       436Mi       536Mi
+Python 3.14.4
+instance-type: t3.micro
+placement/availability-zone: eu-central-1a
+Running uvicorn 0.56.0 with CPython 3.14.4 on Linux
+nginx version: nginx/1.28.3 (Ubuntu)
+== run 1: load balancer idle timeout 60 s, the app closes idle connections after 5 s
+waiting 90 s for the load balancer's health check
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 114, '502': 9}; first requests failed 0; sent 246, app counted 237
+  failed at pauses (ms): [4996.0, 4998.0, 4998.0, 4998.5, 4998.5, 4998.5, 4999.0, 4999.0, 4999.0]
+GET: second requests by status {'200': 116, '502': 7}; first requests failed 0; sent 246, app counted 239
+  failed at pauses (ms): [4995.0, 4995.5, 4998.5, 4999.0, 4999.0, 4999.0, 4999.5]
+== run 1: fixed (the app's keep-alive timeout 75 s)
+waiting 90 s for the load balancer's health check
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 123}; first requests failed 0; sent 246, app counted 246
+GET: second requests by status {'200': 123}; first requests failed 0; sent 246, app counted 246
+== run 2: load balancer idle timeout 60 s, the app closes idle connections after 5 s
+waiting 90 s for the load balancer's health check
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 114, '502': 9}; first requests failed 0; sent 246, app counted 237
+  failed at pauses (ms): [4999.0, 4999.0, 4999.0, 4999.5, 4999.5, 4999.5, 5000.0, 5000.0, 5001.0]
+GET: second requests by status {'200': 119, '502': 4}; first requests failed 0; sent 246, app counted 242
+  failed at pauses (ms): [4999.5, 5000.0, 5000.5, 5001.0]
+== run 2: fixed (the app's keep-alive timeout 75 s)
+waiting 90 s for the load balancer's health check
+sweep: pauses 4.9900 to 5.0100 s, step 0.5 ms, 3 pairs per pause, about 20 min
+POST: second requests by status {'201': 123}; first requests failed 0; sent 246, app counted 246
+GET: second requests by status {'200': 123}; first requests failed 0; sent 246, app counted 246

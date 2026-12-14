@@ -1,0 +1,79 @@
+== machine (h3)
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8175M CPU @ 2.50GHz
+               total        used        free      shared  buff/cache   available
+Mem:           908Mi       298Mi       371Mi       2.7Mi       348Mi       609Mi
+Python 3.14.4
+curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13
+instance-type: t3.micro
+placement/availability-zone: ap-southeast-2b
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+aioquic==1.9.3
+ping cloudflare:
+rtt min/avg/max/mdev = 0.870/0.898/0.940/0.028 ms
+ping cloudfront:
+rtt min/avg/max/mdev = 0.513/0.522/0.532/0.006 ms
+== run 1, busy (100 requests, 100 ms apart)
+HTTP/3, 100 requests per row, 100 ms apart (ms; p50 / p99)
+path        mode                    dns         handshake              wait             total               app  first total  edge
+cloudflare  new           0.50 /   0.75    16.34 /  30.50   355.35 /1512.57   372.13 /1531.68     4.81 /   7.79      1331.58  cloudflare SYD x100
+cloudflare  resumed       0.52 /   0.86     0.00 /   0.00   350.87 / 975.42   351.45 / 975.96     4.84 /  14.44       383.62  cloudflare SYD x100; early data accepted 100 of 100, total p50 with it 351.45, without -
+cloudflare  reused        0.00 /   0.00     0.00 /   0.00   327.44 / 878.82   327.44 / 878.82     4.84 /  12.23       331.45  cloudflare SYD x100
+cloudfront  new           0.57 /   9.80    14.92 /  59.58   256.95 / 313.10   272.51 / 361.43     4.81 /   5.43       924.95  cloudfront SYD3-P3 x100
+cloudfront  resumed       0.56 /   2.00     0.00 /   0.00   271.04 / 287.75   271.69 / 288.32     4.81 /   4.93       272.52  cloudfront SYD3-P3 x100; early data accepted 0 of 100, total p50 with it -, without 271.69
+cloudfront  reused        0.00 /   0.00     0.00 /   0.00   257.16 / 793.38   257.16 / 793.38     4.82 /   7.79       256.47  cloudfront SYD3-P3 x100
+== run 1, quiet (20 requests, 10 s apart)
+HTTP/3, 20 requests per row, 10000 ms apart (ms; p50 / p99)
+path        mode                    dns         handshake              wait             total               app  first total  edge
+cloudflare  new           0.52 /  12.96    15.80 /  33.62   338.91 / 918.79   356.76 / 936.64     4.80 /   8.91       401.25  cloudflare SYD x20
+cloudflare  resumed       0.53 /   9.40     0.00 /   0.00   350.49 / 428.08   351.70 / 428.60     4.81 /   5.00       361.71  cloudflare SYD x20; early data accepted 20 of 20, total p50 with it 351.70, without -
+cloudflare  reused        0.00 /   0.00     0.00 /   0.00   364.39 /4893.46   364.39 /4893.46     4.79 /   8.38      4893.46  cloudflare SYD x20
+cloudfront  new           0.58 /   5.63    13.92 /  16.24   755.64 / 793.08   772.12 / 808.46     4.82 /   4.87       777.60  cloudfront SYD3-P3 x20
+cloudfront  resumed       0.57 /  10.58     0.00 /   0.00   768.63 / 799.68   770.23 / 800.25     4.83 /   5.10       800.25  cloudfront SYD3-P3 x20; early data accepted 0 of 20, total p50 with it -, without 770.23
+cloudfront  reused        0.00 /   0.00     0.00 /   0.00   755.63 / 795.68   755.63 / 795.68     4.88 /   4.96       754.14  cloudfront SYD3-P3 x20
+== run 2, busy (100 requests, 100 ms apart)
+HTTP/3, 100 requests per row, 100 ms apart (ms; p50 / p99)
+path        mode                    dns         handshake              wait             total               app  first total  edge
+cloudflare  new           0.51 /   1.80    15.45 /  44.69   342.53 /2531.26   359.21 /2559.20     4.82 /   4.99       655.16  cloudflare SYD x100
+cloudflare  resumed       0.51 /   0.64     0.00 /   0.00   343.22 /2116.73   343.71 /2117.37     4.83 /   5.38       337.14  cloudflare SYD x100; early data accepted 100 of 100, total p50 with it 343.71, without -
+cloudflare  reused        0.00 /   0.00     0.00 /   0.00   345.12 /2629.46   345.12 /2629.46     4.91 /   5.03       346.64  cloudflare SYD x100
+cloudfront  new           0.56 /   3.11    13.84 /  39.95   257.30 / 264.68   271.85 / 347.49     4.81 /   5.68       773.81  cloudfront SYD3-P3 x100
+cloudfront  resumed       0.55 /   2.63     0.00 /   0.00   270.47 / 284.06   271.06 / 286.18     4.82 /   8.81       271.22  cloudfront SYD3-P3 x100; early data accepted 0 of 100, total p50 with it -, without 271.06
+cloudfront  reused        0.00 /   0.00     0.00 /   0.00   260.32 / 794.24   260.32 / 794.24     4.82 /   8.41       260.69  cloudfront SYD3-P3 x100
+== run 2, quiet (20 requests, 10 s apart)
+HTTP/3, 20 requests per row, 10000 ms apart (ms; p50 / p99)
+path        mode                    dns         handshake              wait             total               app  first total  edge
+cloudflare  new           0.54 /  11.70    14.52 /  78.32   357.96 / 925.44   372.97 / 942.38     4.83 /   8.45       403.57  cloudflare SYD x20
+cloudflare  resumed       0.53 /  12.25     0.00 /   0.00   354.79 / 902.39   355.33 / 902.89     4.82 /   5.09       336.89  cloudflare SYD x20; early data accepted 20 of 20, total p50 with it 355.33, without -
+cloudflare  reused        0.00 /   0.00     0.00 /   0.00   331.29 / 899.19   331.29 / 899.19     4.89 /   6.94       332.45  cloudflare SYD x20
+cloudfront  new           0.56 /   5.50    13.82 /  14.40   756.04 / 812.10   771.18 / 826.35     4.81 /  16.84       777.46  cloudfront SYD3-P3 x20
+cloudfront  resumed       0.61 /   6.10     0.00 /   0.00   770.38 / 939.21   771.26 / 945.31     4.82 /   8.76       769.51  cloudfront SYD3-P3 x20; early data accepted 0 of 20, total p50 with it -, without 771.26
+cloudfront  reused        0.00 /   0.00     0.00 /   0.00   755.41 / 795.24   755.41 / 795.24     4.80 /   4.87       755.45  cloudfront SYD3-P3 x20

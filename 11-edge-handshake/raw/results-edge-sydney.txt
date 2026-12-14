@@ -1,0 +1,64 @@
+== machine (client)
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8175M CPU @ 2.50GHz
+               total        used        free      shared  buff/cache   available
+Mem:           908Mi       309Mi       367Mi       2.7Mi       341Mi       599Mi
+Python 3.14.4
+curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13
+instance-type: t3.micro
+placement/availability-zone: ap-southeast-2b
+ping direct:
+
+ping cloudflare:
+rtt min/avg/max/mdev = 0.874/0.908/0.955/0.033 ms
+ping cloudfront:
+rtt min/avg/max/mdev = 0.516/0.528/0.556/0.014 ms
+== run 1, busy (100 requests, 100 ms apart)
+100 requests per row, 100 ms apart (ms; p50 / p99)
+path        tls      mode                   dns               tcp               tls              wait             total               app  first total  edge
+direct      TLSv1.3  new          0.47 /   2.35   260.97 / 274.46   264.92 / 278.92   266.06 / 279.63   792.61 / 833.33     4.80 /   7.58       794.93  none x100
+direct      TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   266.81 / 267.71   266.81 / 267.71     4.81 /   5.44       266.73  none x100
+direct      TLSv1.2  new          0.48 /   0.87   260.79 / 274.47   525.50 / 552.80   265.87 / 280.27  1052.65 /1107.24     4.81 /  18.73      1082.47  none x100
+direct      TLSv1.2  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   263.23 / 295.44   263.23 / 295.44     4.81 /  18.68       263.21  none x100
+cloudflare  TLSv1.3  new          0.54 /   0.79     1.09 /   2.80     8.36 /  18.75   344.67 /1321.72   355.08 /1333.46    15.00 /  72.00      1337.97  cloudflare SYD x100
+cloudflare  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   334.80 / 920.03   334.80 / 920.03     2.00 /  45.00       344.09  cloudflare SYD x100
+cloudflare  TLSv1.2  new          0.54 /   1.81     1.11 /   2.02     8.24 /  16.89   335.59 / 372.06   344.78 / 388.61     6.00 /  42.00       340.02  cloudflare SYD x100
+cloudflare  TLSv1.2  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   325.85 / 897.08   325.85 / 897.08     2.00 /  32.00       325.85  cloudflare SYD x100
+cloudfront  TLSv1.3  new          0.57 /   0.70     0.65 /   0.84     2.98 /   6.36   256.35 / 357.04   260.70 / 363.43     4.79 /   4.97       785.31  cloudfront SYD3-P3 x100
+cloudfront  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   256.08 / 845.86   256.08 / 845.86     4.81 /   9.24       256.08  cloudfront SYD3-P3 x100
+cloudfront  TLSv1.2  new          0.57 /  19.64     0.65 /   2.47     3.33 /  25.69   255.44 / 279.56   260.08 / 317.31     4.82 /   8.57       764.64  cloudfront SYD3-P3 x100
+cloudfront  TLSv1.2  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   255.73 / 757.10   255.73 / 757.10     4.81 /   8.68       255.41  cloudfront SYD3-P3 x100
+== run 1, quiet (20 requests, 10 s apart)
+20 requests per row, 10000 ms apart (ms; p50 / p99)
+path        tls      mode                   dns               tcp               tls              wait             total               app  first total  edge
+direct      TLSv1.3  new          0.48 /  10.29   260.85 / 261.51   264.73 / 265.45   266.12 / 266.69   792.14 / 802.80     4.79 /   4.90       802.80  none x20
+direct      TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   253.57 / 253.66   253.57 / 253.66     4.81 /   4.87       253.51  none x20
+cloudflare  TLSv1.3  new          0.58 /   9.15     1.14 /   1.50     7.06 /  12.28   341.28 / 374.39   352.60 / 383.09     9.00 /  31.00       349.73  cloudflare SYD x20
+cloudflare  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   330.43 / 361.54   330.43 / 361.54     5.00 /  36.00       340.22  cloudflare SYD x20
+cloudfront  TLSv1.3  new          0.60 /   4.53     0.65 /   0.71     2.79 /   3.98   755.18 / 802.36   760.71 / 806.58     4.87 /  15.46       765.81  cloudfront SYD3-P3 x20
+cloudfront  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   753.06 / 782.72   753.06 / 782.72     4.85 /   4.94       782.72  cloudfront SYD3-P3 x20
+== run 2, busy (100 requests, 100 ms apart)
+100 requests per row, 100 ms apart (ms; p50 / p99)
+path        tls      mode                   dns               tcp               tls              wait             total               app  first total  edge
+direct      TLSv1.3  new          0.46 /   1.52   258.46 / 271.42   262.41 / 275.59   265.92 / 279.06   790.14 / 831.31     4.83 /  10.49       841.13  none x100
+direct      TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   253.69 / 261.00   253.69 / 261.00     4.86 /  12.08       253.69  none x100
+direct      TLSv1.2  new          0.46 /   0.77   260.85 / 303.49   525.80 / 573.74   266.03 / 321.37  1053.23 /1177.61     4.81 /  16.18      1003.32  none x100
+direct      TLSv1.2  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   266.50 / 266.77   266.50 / 266.77     4.85 /   5.00       266.60  none x100
+cloudflare  TLSv1.3  new          0.53 /  15.22     1.10 /   1.81     7.31 /  23.66   339.69 /1666.45   348.20 /1684.79    11.00 /  39.00      1342.92  cloudflare SYD x100
+cloudflare  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   320.71 / 340.46   320.71 / 340.46     2.00 /  21.00       320.96  cloudflare SYD x100
+cloudflare  TLSv1.2  new          0.52 /   1.61     1.07 /   2.52     6.72 /  13.57   337.89 / 934.25   346.05 / 942.50     5.00 /  35.00       365.00  cloudflare SYD x100
+cloudflare  TLSv1.2  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   334.40 / 346.08   334.40 / 346.08     2.00 /  14.00       334.61  cloudflare SYD x100
+cloudfront  TLSv1.3  new          0.57 /   3.71     0.63 /   1.14     2.81 /   3.73   255.95 / 289.86   260.04 / 293.98     4.82 /   5.38       765.85  cloudfront SYD3-P3 x100
+cloudfront  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   256.02 / 755.44   256.02 / 755.44     4.79 /   4.90       255.90  cloudfront SYD3-P3 x100
+cloudfront  TLSv1.2  new          0.57 /   1.96     0.64 /   1.15     3.25 /   4.88   255.51 / 263.42   260.02 / 268.49     4.80 /   8.85       767.19  cloudfront SYD3-P3 x100
+cloudfront  TLSv1.2  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   256.15 / 793.33   256.15 / 793.33     4.81 /   4.94       255.31  cloudfront SYD3-P3 x100
+== run 2, quiet (20 requests, 10 s apart)
+20 requests per row, 10000 ms apart (ms; p50 / p99)
+path        tls      mode                   dns               tcp               tls              wait             total               app  first total  edge
+direct      TLSv1.3  new          0.46 /  12.81   260.87 / 283.84   264.75 / 277.69   265.99 / 279.23   792.25 / 831.20     4.79 /   4.86       806.23  none x20
+direct      TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   266.52 / 266.78   266.52 / 266.78     4.79 /   4.97       266.55  none x20
+cloudflare  TLSv1.3  new          0.56 /  13.26     1.06 /   1.52     5.95 /   8.44   339.07 /2305.05   347.24 /2327.43    11.00 /  25.00      2327.43  cloudflare SYD x20
+cloudflare  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   338.98 / 380.46   338.98 / 380.46     3.00 /  13.00       337.03  cloudflare SYD x20
+cloudfront  TLSv1.3  new          0.61 /  15.32     0.64 /   0.74     2.76 /   3.67   754.74 / 790.86   759.22 / 794.91     4.78 /   8.44       778.55  cloudfront SYD3-P3 x20
+cloudfront  TLSv1.3  reused       0.00 /   0.00     0.00 /   0.00     0.00 /   0.00   753.71 / 811.28   753.71 / 811.28     4.82 /  13.88       751.99  cloudfront SYD3-P3 x20

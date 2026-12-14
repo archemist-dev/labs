@@ -1,0 +1,41 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Archemist labs 11-edge-handshake, one client. A t3.micro in the region's default VPC.
+  Create once in ap-southeast-2 (Sydney) and once in eu-west-2 (London).
+  Delete the stack right after the test.
+
+Parameters:
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Description: SSH key pair that exists in this region (key pairs are per region).
+  MyIp:
+    Type: String
+    Description: Your current public IP as CIDR, e.g. 203.0.113.7/32. Only this address may SSH in.
+    AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/32$'
+    ConstraintDescription: One IPv4 address followed by /32.
+  UbuntuAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Description: Ubuntu LTS image, looked up from Canonical's public parameter. Change the version for a newer LTS.
+    Default: /aws/service/canonical/ubuntu/server/26.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+
+Resources:
+  ClientGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: lab11 client, SSH from one address
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: !Ref MyIp}
+  Client:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: !Ref UbuntuAmi
+      KeyName: !Ref KeyName
+      SecurityGroupIds: [!GetAtt ClientGroup.GroupId]
+      CreditSpecification: {CPUCredits: unlimited}
+      Tags: [{Key: Name, Value: lab11-client}]
+
+Outputs:
+  ClientIp:
+    Description: The SSH address.
+    Value: !GetAtt Client.PublicIp

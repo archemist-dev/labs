@@ -1,0 +1,69 @@
+== machine
+Ubuntu 26.04.1 LTS
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+               total        used        free      shared  buff/cache   available
+Mem:           908Mi       363Mi       104Mi       8.8Mi       564Mi       544Mi
+Python 3.14.4
+instance-type: t3.micro
+placement/availability-zone: eu-central-1a
+Running uvicorn 0.56.0 with CPython 3.14.4 on Linux
+nginx version: nginx/1.28.3 (Ubuntu)
+== peak 1 (the app on a Unix socket, more clients than it can take)
+peak: 3000 clients for 20 s; sent 26205, by status {'201': 5606, '502': 20599}; app counted 5606
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  20599 x Resource temporarily unavailable
+      2026/12/14 15:10:40 [error] 14355#14355: *10157 connect() to unix:/tmp/lab11/app.sock failed (11: Resource temporarily unavailable) while connecting to upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://unix:/tmp/lab11/a
+  0 x Connection refused
+  0 x No such file or directory
+  0 x timed out
+  0 x worker_connections are not enough
+== peak 2 (the app on a Unix socket, more clients than it can take)
+2026/12/14 15:11:06 [notice] 14454#14454: signal process started
+peak: 3000 clients for 20 s; sent 7354, by status {'201': 6527, '502': 827}; app counted 6527
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  827 x Resource temporarily unavailable
+      2026/12/14 15:11:08 [error] 14468#14468: *2205 connect() to unix:/tmp/lab11/app.sock failed (11: Resource temporarily unavailable) while connecting to upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://unix:/tmp/lab11/ap
+  0 x Connection refused
+  0 x No such file or directory
+  0 x timed out
+  0 x worker_connections are not enough
+== peak 3 (the app on a Unix socket, more clients than it can take)
+2026/12/14 15:11:47 [notice] 14575#14575: signal process started
+peak: 3000 clients for 20 s; sent 6330, by status {'201': 6330}; app counted 6330
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  0 x Resource temporarily unavailable
+  0 x Connection refused
+  0 x No such file or directory
+  0 x timed out
+  0 x worker_connections are not enough
+== peak 4 (the app on a Unix socket, more clients than it can take)
+2026/12/14 15:12:27 [notice] 14682#14682: signal process started
+peak: 3000 clients for 20 s; sent 6481, by status {'201': 6481}; app counted 6481
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  0 x Resource temporarily unavailable
+  0 x Connection refused
+  0 x No such file or directory
+  0 x timed out
+  0 x worker_connections are not enough
+== peak 5 (the app on a Unix socket, more clients than it can take)
+2026/12/14 15:13:09 [notice] 14851#14851: signal process started
+peak: 3000 clients for 20 s; sent 26287, by status {'201': 5872, '502': 20415}; app counted 5872
+proxy error log:
+  0 x prematurely closed connection
+  0 x Connection reset by peer
+  20415 x Resource temporarily unavailable
+      2026/12/14 15:13:23 [error] 14864#14864: *10135 connect() to unix:/tmp/lab11/app.sock failed (11: Resource temporarily unavailable) while connecting to upstream, client: 127.0.0.1, server: , request: "POST /orders HTTP/1.1", upstream: "http://unix:/tmp/lab11/a
+  0 x Connection refused
+  0 x No such file or directory
+  0 x timed out
+  0 x worker_connections are not enough
+2026/12/14 15:13:46 [notice] 14965#14965: signal process started
