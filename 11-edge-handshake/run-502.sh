@@ -62,7 +62,7 @@ http {
     $2
   }
   server {
-    listen 8080 backlog 4096;
+    listen 8080 backlog=4096;
     location / {
       proxy_pass http://app;
       $3
