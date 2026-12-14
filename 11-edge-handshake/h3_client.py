@@ -131,8 +131,10 @@ async def measure(host, mode):
                 t1 = time.perf_counter()
                 sent, first, app, edge = await c.get(host)
                 if mode == "resumed":
-                    early += bool(c._quic.tls.early_data_accepted)
-                    row = {"dns": dns, "handshake": 0.0, "wait": first - t0, "total": dns + first - t0, "app": app}
+                    accepted = bool(c._quic.tls.early_data_accepted)
+                    early += accepted
+                    row = {"dns": dns, "handshake": 0.0, "wait": first - t0, "total": dns + first - t0, "app": app,
+                           "early": accepted}
                 else:
                     row = {"dns": dns, "handshake": t1 - t0, "wait": first - sent, "total": dns + first - t0, "app": app}
                 record(row, edge)
@@ -141,8 +143,11 @@ async def measure(host, mode):
     stats = {k: {"p50": pct([r[k] * 1000 for r in rows], 50), "p99": pct([r[k] * 1000 for r in rows], 99),
                  "max": max(r[k] for r in rows) * 1000, "first": rows[0][k] * 1000} for k in STAGES}
     out = {"edges": edges, "stages": stats}
-    if mode == "resumed":
+    if mode == "resumed":  # the two kinds of resumed request apart: sent as early data, or after the handshake
         out["early_data_accepted"] = early
+        for name, kind in (("total_p50_early", True), ("total_p50_not_early", False)):
+            totals = [r["total"] * 1000 for r in rows if r["early"] is kind]
+            out[name] = pct(totals, 50) if totals else None
     return out
 
 
@@ -165,7 +170,11 @@ async def main(targets):
             s = m["stages"]
             cells = "".join(f"{s[k]['p50']:9.2f} /{s[k]['p99']:7.2f}" for k in STAGES)
             edges = ", ".join(f"{e} x{c}" for e, c in sorted(m["edges"].items()))
-            note = f"; early data accepted {m['early_data_accepted']} of {N}" if mode == "resumed" else ""
+            note = ""
+            if mode == "resumed":
+                p50 = [f"{v:.2f}" if v is not None else "-" for v in (m["total_p50_early"], m["total_p50_not_early"])]
+                note = (f"; early data accepted {m['early_data_accepted']} of {N}, "
+                        f"total p50 with it {p50[0]}, without {p50[1]}")
             print(f"{label:<12}{mode:<9}{cells}{s['total']['first']:13.2f}  {edges}{note}")
     if os.environ.get("JSON"):
         with open(os.environ["JSON"], "w") as f:
