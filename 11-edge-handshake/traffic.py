@@ -11,7 +11,8 @@ Usage: python3 traffic.py sweep HOST PORT
 Both print how many requests the app itself counted (GET /count) next to what the client saw.
 Environment, sweep: TIMEOUT_S (the app's keep-alive timeout, 5), SPAN_MS (sweep this far each side, 10),
 STEP_MS (0.5), TRIALS (pairs per pause, 3), METHODS ("POST,GET").
-Environment, peak: CONNS (3000), SECONDS (20). Both: JSON (path to write the summary).
+Environment, peak: CONNS (3000), SECONDS (20), COUNT=0 (skip the app's count: it restarts from zero when the
+app is killed during the run). Both: JSON (path to write the summary).
 Plain HTTP. Standard library only (Python 3.12+).
 """
 import asyncio
@@ -108,12 +109,13 @@ async def peak(host, port):
                 status = type(e).__name__
             statuses[status] = statuses.get(status, 0) + 1
 
-    before = app_count(host, port)
+    count = os.environ.get("COUNT", "1") != "0"
+    before = app_count(host, port) if count else 0
     await asyncio.gather(*(client() for _ in range(conns)))
-    seen = app_count(host, port) - before
+    seen = app_count(host, port) - before if count else None
     sent = sum(statuses.values())
     print(f"peak: {conns} clients for {seconds:.0f} s; sent {sent}, by status {dict(sorted(statuses.items()))}; "
-          f"app counted {seen}")
+          f"app counted {seen if count else 'not read'}")
     return {"conns": conns, "seconds": seconds, "statuses": statuses, "sent": sent, "app_counted": seen}
 
 

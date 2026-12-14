@@ -7,11 +7,14 @@
 #                                             uvicorn closes idle ones after 5 s (its default)
 #                                  fixed      the same, uvicorn's keep-alive timeout raised to 75 s
 #                                  peak       the app on a Unix socket, far more clients than it can take
+#   ./run-502.sh kill            the peak load again, and the app process is killed twice during it (after 5 s
+#                                and 12 s) and restarted 1 s later, as when the kernel ends a process that
+#                                ran out of memory and a supervisor starts it again. A simulated cause.
 #   ./run-502.sh alb ALB_NAME    an AWS load balancer (idle timeout 60 s) in front of uvicorn on :8000:
 #                                  uvicorn's default 5 s, then 75 s, twice
 # After each setup: the client's counts, the app's own count, and the causes found in the proxy's error log.
 set -euo pipefail
-MODE="${1:?nginx or alb}"
+MODE="${1:?nginx, kill or alb}"
 DIR=/tmp/lab11
 CONF="$DIR/nginx.conf"
 LOG="$DIR/nginx-error.log"
@@ -77,7 +80,7 @@ CONF
 causes() {  # what the proxy's error log says, one count and one example per cause
   echo "proxy error log:"
   for cause in "prematurely closed connection" "Connection reset by peer" "Resource temporarily unavailable" \
-               "Connection refused" "timed out" "worker_connections are not enough"; do
+               "Connection refused" "No such file or directory" "timed out" "worker_connections are not enough"; do
     n=$(sudo grep -c "$cause" "$LOG" || true)
     echo "  $n x $cause"
     if [ "$n" -gt 0 ]; then sudo grep -m1 "$cause" "$LOG" | cut -c1-260 | sed 's/^/      /'; fi
@@ -108,6 +111,27 @@ if [ "$MODE" = nginx ]; then
     JSON="summary-502-peak-run$run.json" python3 traffic.py peak 127.0.0.1 8080; causes
   done
   stop_nginx; stop_app
+elif [ "$MODE" = kill ]; then
+  supervise() {  # start the app again 1 s after it dies
+    while true; do
+      .venv/bin/uvicorn app:app --log-level warning --host 127.0.0.1 --port 8000 >> "$DIR/app.log" 2>&1 || true
+      sleep 1
+    done
+  }
+  for run in 1 2; do
+    echo "== run $run: killed (peak load; the app is killed after 5 s and 12 s, restarted 1 s later)"
+    stop_app
+    supervise &
+    SUPERVISOR=$!
+    sleep 3
+    start_nginx 127.0.0.1:8000 "" ""
+    (sleep 5; pkill -9 -f "uvicorn app:app" || true; sleep 7; pkill -9 -f "uvicorn app:app" || true) &
+    COUNT=0 JSON="summary-502-killed-run$run.json" python3 traffic.py peak 127.0.0.1 8080; causes
+    wait $! || true
+    kill "$SUPERVISOR" || true
+    stop_app
+  done
+  stop_nginx
 elif [ "$MODE" = alb ]; then
   ALB="${2:?DNS name of the load balancer}"
   for run in 1 2; do
@@ -123,5 +147,5 @@ elif [ "$MODE" = alb ]; then
   done
   stop_app
 else
-  echo "nginx or alb" >&2; exit 1
+  echo "nginx, kill or alb" >&2; exit 1
 fi
