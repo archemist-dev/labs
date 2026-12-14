@@ -7,6 +7,7 @@ Needs Google Chrome; fonts from Google Fonts. Helpers and light() are copied fro
 No provider logos: none are saved in the studio's Brand/Logo/tech/, so the names are written out.
 """
 import json
+import math
 import os
 import re
 import subprocess
@@ -349,11 +350,142 @@ def cover_c(data):
           text(120, 940, NOTE, 28, MUTED, MONO, 400)]
     return cover_frame("".join(b))
 
+# ---------- cover D: the planet, crossed three times ----------
+# Land outlines: Natural Earth 1:110m land (public domain, naturalearthdata.com), drawn as dots on a globe.
+LAND = HERE / "ne_110m_land.geojson"
+SYDNEY, FRANKFURT = (-33.87, 151.21), (50.11, 8.68)
+
+
+def _vec(lat, lon):
+    la, lo = math.radians(lat), math.radians(lon)
+    return (math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la))
+
+
+def _dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def _unit(a):
+    n = math.sqrt(_dot(a, a))
+    return tuple(x / n for x in a)
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _land_test():
+    rings = []
+    for feat in json.loads(LAND.read_text())["features"]:
+        ring = feat["geometry"]["coordinates"][0]
+        xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+        rings.append((min(xs), max(xs), min(ys), max(ys), ring))
+
+    def inside(lat, lon):
+        for x0, x1, y0, y1, ring in rings:
+            if not (x0 <= lon <= x1 and y0 <= lat <= y1):
+                continue
+            hit, j = False, len(ring) - 1
+            for i in range(len(ring)):
+                (xi, yi), (xj, yj) = ring[i][:2], ring[j][:2]
+                if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
+                    hit = not hit
+                j = i
+            if hit:
+                return True
+        return False
+    return inside
+
+
+def globe(cx, cy, radius, tilt_deg=-6, side=1.0, dots=15000):
+    """Orthographic globe seen from south of the Sydney to Frankfurt path, so the path arches across it and a
+    path lifted above the surface shows as a higher arch. Returns (svg, project, a, b)."""
+    a, b = _vec(*SYDNEY), _vec(*FRANKFURT)
+    normal = _unit(_cross(a, b))
+    if normal[2] > 0:
+        normal = tuple(-x for x in normal)
+    fwd = _unit(tuple(x + y + 2 * math.cos(math.acos(_dot(a, b)) / 2) * side * n for x, y, n in zip(a, b, normal)))
+    right = _unit(tuple(x - _dot(a, fwd) * f for x, f in zip(a, fwd)))
+    up = _cross(fwd, right)
+    tl = math.radians(tilt_deg)
+    right, up = (tuple(math.cos(tl) * r + math.sin(tl) * u for r, u in zip(right, up)),
+                 tuple(-math.sin(tl) * r + math.cos(tl) * u for r, u in zip(right, up)))
+
+    def project(p):
+        return cx + radius * _dot(p, right), cy - radius * _dot(p, up), _dot(p, fwd)
+
+    inside = _land_test()
+    out = [f'<defs><radialGradient id="sphere" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="{GRID}"/>'
+           f'<stop offset="1" stop-color="{BG}"/></radialGradient></defs>',
+           f'<circle cx="{cx}" cy="{cy}" r="{radius + 14}" fill="none" stroke="{GRID}" stroke-width="2"/>',
+           f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="url(#sphere)" stroke="{GRAY}" stroke-width="2"/>']
+    golden = math.pi * (3 - math.sqrt(5))
+    for i in range(dots):  # evenly spread points on the sphere; keep the ones on land that face the viewer
+        z = 1 - 2 * (i + 0.5) / dots
+        r = math.sqrt(1 - z * z)
+        p = (r * math.cos(golden * i), r * math.sin(golden * i), z)
+        x, y, depth = project(p)
+        if depth < 0.12:
+            continue
+        lat, lon = math.degrees(math.asin(p[2])), math.degrees(math.atan2(p[1], p[0]))
+        if inside(lat, lon):
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{1.6 + 1.9 * depth:.2f}" fill="{LIGHT}" '
+                       f'opacity="{0.25 + 0.55 * depth:.2f}"/>')
+    return "".join(out), project, a, b
+
+
+def flight(project, a, b, lift, color, sw=7, steps=90):
+    """A path from a to b that rises above the surface, as a polyline; returns (svg, apex x, apex y)."""
+    omega = math.acos(_dot(a, b))
+    pts = []
+    for k in range(steps + 1):
+        s = k / steps
+        p = tuple((math.sin((1 - s) * omega) * x + math.sin(s * omega) * y) / math.sin(omega) for x, y in zip(a, b))
+        h = 1 + lift * math.sin(math.pi * s)
+        pts.append(project(tuple(c * h for c in p))[:2])
+    path = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    ax, ay = pts[steps // 2]
+    return (f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round" '
+            f'stroke-linejoin="round"/>'), ax, ay
+
+
+def cover_d(data):
+    """The planet: three trips from Sydney to Frankfurt and back before the first byte."""
+    n = numbers(data)
+    cx, cy, radius = 1390, 590, 370
+    g, project, a, b = globe(cx, cy, radius)
+    halo = f' paint-order="stroke" stroke="{BG}" stroke-width="12" stroke-linejoin="round"'
+    body, labels = [g], []
+    for lift, label in ((0.12, "TCP"), (0.34, "TLS"), (0.56, "request")):
+        svg, ax, ay = flight(project, a, b, lift, RED)
+        body.append(svg)
+        labels.append(text(ax, ay + 11, label, 30, RED, MONO, 800, "middle", extra=halo))
+    body += labels  # on top of every path, each label sitting in a gap cut into its own line
+    (sx, sy, _), (fx, fy, _) = project(a), project(b)
+    for x, y in ((sx, sy), (fx, fy)):
+        body += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="22" fill="none" stroke="{FG}" stroke-width="3" opacity="0.5"/>',
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="{FG}"/>']
+    body += [text(fx - 10, fy + 62, "server", 38, FG, SANS, 800, "middle", extra=halo),
+             text(fx - 10, fy + 98, "Frankfurt", 28, LIGHT, MONO, 700, "middle", extra=halo),
+             text(sx + 6, sy + 62, "user", 38, FG, SANS, 800, "middle", extra=halo),
+             text(sx + 6, sy + 98, "Sydney", 28, LIGHT, MONO, 700, "middle", extra=halo),
+             text(120, 150, f"the server answers in {n['work']} ms", 40, LIGHT, MONO, 700),
+             text(120, 260, "The user waits", 84, FG, SANS, 800),
+             text(120, 470, f"{n['direct']} ms", 200, RED, MONO, 800),
+             rect(122, 520, 160, 10, AMBER, rx=5),
+             text(120, 630, "3 round trips across the planet", 36, LIGHT, MONO, 700),
+             text(120, 760, "through CloudFront", 30, LIGHT, MONO, 700),
+             text(120, 850, ms(n["cloudfront"]), 84, GREEN, MONO, 800),
+             text(520, 760, "at its 5 s default", 30, LIGHT, MONO, 700),
+             text(520, 850, ms(n["quiet"]), 84, RED, MONO, 800)]
+    return cover_frame("".join(body))
+
 
 BASE = {"Edge - 1 Ladder": ladder, "Edge - 2 Round trips": round_trips, "Edge - 3 Who closes first": who_closes,
-        "Edge - Cover A": cover_a, "Edge - Cover B": cover_b, "Edge - Cover C": cover_c}
+        "Edge - Cover A": cover_a, "Edge - Cover B": cover_b, "Edge - Cover C": cover_c,
+        "Edge - Cover D": cover_d}
 DIAGRAMS = {f"{k}{m}": (light(fn) if m else fn) for k, fn in BASE.items() for m in ("", " Light")}
-SIZES = {f"Edge - Cover {c}{m}": (CW, CH) for c in "ABC" for m in ("", " Light")}
+SIZES = {f"Edge - Cover {c}{m}": (CW, CH) for c in "ABCD" for m in ("", " Light")}
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800'
          '&family=JetBrains+Mono:wght@400;700;800&display=block" rel="stylesheet">')
 
@@ -374,5 +506,7 @@ if __name__ == "__main__":
     out = Path(sys.argv[1])
     data = load()
     out.mkdir(parents=True, exist_ok=True)
+    only = sys.argv[2] if len(sys.argv) > 2 else ""
     for name, fn in DIAGRAMS.items():
-        render(name, fn(data), out)
+        if only in name:
+            render(name, fn(data), out)
