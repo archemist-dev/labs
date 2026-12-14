@@ -450,16 +450,17 @@ def flight(project, a, b, lift, color, sw=7, steps=90):
 
 
 def cover_d(data):
-    """The planet: three trips from Sydney to Frankfurt and back before the first byte."""
+    """The planet: three trips from Sydney to Frankfurt and back before the first byte.
+    No Archemist mark (LinkedIn and the site show it next to the cover), and colour only as two small cues."""
     n = numbers(data)
-    cx, cy, radius = 1390, 590, 370
+    cx, cy, radius = 1390, 600, 390
     g, project, a, b = globe(cx, cy, radius)
     halo = f' paint-order="stroke" stroke="{BG}" stroke-width="12" stroke-linejoin="round"'
     body, labels = [g], []
     for lift, label in ((0.12, "TCP"), (0.34, "TLS"), (0.56, "request")):
-        svg, ax, ay = flight(project, a, b, lift, RED)
+        svg, ax, ay = flight(project, a, b, lift, FG, sw=6)
         body.append(svg)
-        labels.append(text(ax, ay + 11, label, 30, RED, MONO, 800, "middle", extra=halo))
+        labels.append(text(ax, ay + 11, label, 30, FG, MONO, 800, "middle", extra=halo))
     body += labels  # on top of every path, each label sitting in a gap cut into its own line
     (sx, sy, _), (fx, fy, _) = project(a), project(b)
     for x, y in ((sx, sy), (fx, fy)):
@@ -469,17 +470,17 @@ def cover_d(data):
              text(fx - 10, fy + 98, "Frankfurt", 28, LIGHT, MONO, 700, "middle", extra=halo),
              text(sx + 6, sy + 62, "user", 38, FG, SANS, 800, "middle", extra=halo),
              text(sx + 6, sy + 98, "Sydney", 28, LIGHT, MONO, 700, "middle", extra=halo),
-             text(120, 150, f"the server answers in {n['work']} ms", 40, LIGHT, MONO, 700),
-             text(120, 260, "The user waits", 84, FG, SANS, 800),
-             text(120, 470, f"{n['direct']} ms", 200, RED, MONO, 800),
-             rect(122, 520, 160, 10, AMBER, rx=5),
-             text(120, 630, "3 round trips across the planet", 36, LIGHT, MONO, 700),
-             text(120, 760, "through CloudFront", 30, LIGHT, MONO, 700),
-             text(120, 850, ms(n["cloudfront"]), 84, GREEN, MONO, 800),
-             text(520, 760, "at its 5 s default", 30, LIGHT, MONO, 700),
-             text(520, 850, ms(n["quiet"]), 84, RED, MONO, 800)]
-    return cover_frame("".join(body))
-
+             text(120, 210, f"the server answers in {n['work']} ms", 40, LIGHT, MONO, 700),
+             text(120, 325, "The user waits", 88, FG, SANS, 800),
+             text(120, 540, f"{n['direct']} ms", 200, FG, MONO, 800),
+             rect(122, 592, 160, 10, AMBER, rx=5),
+             text(120, 700, "3 round trips across the planet", 36, LIGHT, MONO, 700)]
+    for x, label, value, color in ((120, "through CloudFront", n["cloudfront"], GREEN),
+                                   (540, "at its 5 s default", n["quiet"], RED)):
+        body += [f'<circle cx="{x + 11}" cy="{810}" r="11" fill="{color}"/>',
+                 text(x + 36, 821, label, 30, LIGHT, MONO, 700), text(x, 915, ms(value), 84, FG, MONO, 800)]
+    return (f'<svg viewBox="0 0 {CW} {CH}" width="{CW}" height="{CH}" xmlns="http://www.w3.org/2000/svg">{DEFS}'
+            f'{rect(0, 0, CW, CH, BG, rx=0)}{"".join(body)}</svg>')
 
 BASE = {"Edge - 1 Ladder": ladder, "Edge - 2 Round trips": round_trips, "Edge - 3 Who closes first": who_closes,
         "Edge - Cover A": cover_a, "Edge - Cover B": cover_b, "Edge - Cover C": cover_c,
