@@ -210,19 +210,19 @@ const Cached: React.FC = () => {
   const frame = useCurrentFrame();
   const cached = useCue("cached", 10);
   const queries = useCue("queries", 50);
-  const ticks = Math.round(44 * interpolate(frame, [queries - 10, queries + 30], [0, 1], clamp));
+  const ticks = Math.round(24 * interpolate(frame, [queries - 10, queries + 30], [0, 1], clamp));
   return (
     <>
       <Stage phone="menu" cache="full" busy={0} reqs={stream(0, 6, 20, "cache")} />
       <Title text="A menu worth caching" />
       <Big top={BAND - 10} at={cached} n={`${data.cache_ms} ms`} label="cached" color={GREEN} size={110} />
-      <div style={{ position: "absolute", left: L, top: BAND + 128, opacity: fade(frame, queries - 12, 8) }}>
+      <div style={{ position: "absolute", left: L, top: BAND + 112, opacity: fade(frame, queries - 12, 8) }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 22 }}>
           <span style={{ ...T.number, fontSize: 72, color: FG }}>{data.build_ms} ms</span>
           <span style={T.label}>to build</span>
         </div>
-        <div style={{ marginTop: 10, display: "grid", gridTemplateColumns: "repeat(44, 14px)", gap: 6 }}>
-          {Array.from({ length: 44 }, (_, i) => (
+        <div style={{ marginTop: 10, display: "grid", gridTemplateColumns: "repeat(24, 14px)", gap: 6 }}>
+          {Array.from({ length: 24 }, (_, i) => (
             <div key={i} style={{ width: 14, height: 26, borderRadius: 4, background: i < ticks ? LIGHT : "#2b3038" }} />
           ))}
         </div>
@@ -279,7 +279,7 @@ const Stampede: React.FC = () => {
           <circle cx={36} cy={36} r={30} fill="none" stroke={FG} strokeWidth={9} strokeDasharray={`${ring * tp} ${ring}`} transform="rotate(-90 36 36)" strokeLinecap="round" />
         </svg>
         <span style={{ ...T.number, fontSize: 64, color: FG }}>{data.build_ms} ms</span>
-        <div style={{ marginLeft: 40, display: "flex", alignItems: "baseline", gap: 16, opacity: fade(frame, again - 8, 8) }}>
+        <div style={{ marginLeft: 24, display: "flex", alignItems: "baseline", gap: 14, opacity: fade(frame, again - 8, 8) }}>
           <span style={{ ...T.number, fontSize: 64, color: RED }}>{count}</span>
           <span style={{ ...T.label, color: RED }}>rebuilds</span>
         </div>
