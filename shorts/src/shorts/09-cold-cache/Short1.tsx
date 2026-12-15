@@ -1,4 +1,5 @@
-// Week 8 Short "Who pays the refill", visuals v3 (2026-12-15). Same narration and cues as v1.
+// Week 8 Short "Who pays the refill", visuals v4 (2026-12-15): the v3 stage in 3D (Stage3D.tsx); the band above it is
+// unchanged. Same narration and cues as v1.
 // v1 (a glass box, a cylinder and pawns): Javlon, "looks a bit irrelevant". v2 (phone, cache and database drawn from
 // the real things, but every state written out): "too texty now". v3 keeps v2's objects and shows states as drawings:
 // dishes and prices on the phone, a menu page in the cache (or a dashed empty slot), 20 connection squares in the
@@ -13,6 +14,8 @@ import { Sfx, useCue } from "../../components/Shell";
 import { FG, GREEN, GREEN_BG, LIGHT, MONO, RED, SANS } from "../../theme";
 import { BAND, Check, Cross, EDGE, L, T, cardStyle, clamp, ease, fade, sine } from "../08-table-bloat/Short2";
 import data from "./data.json";
+import { LEG, Stage3 } from "./Stage3D";
+import type { CacheState, PhoneState, Req } from "./Stage3D";
 
 const REBUILDS = 41; // spoken; the two runs' medians are 42 and 41 (data.rebuilds)
 const FAILED = data.failed; // [685, 748]
@@ -37,7 +40,6 @@ const PRICES = ["£11.99", "£8.49", "£5.99", "£3.29", "£2.49"];
 const BARS = [0, 96, 120, 64, 104];
 const NEW_PRICE = "£12.49";
 
-type PhoneState = "menu" | "loading" | "failed";
 
 export const Phone: React.FC<{ state: PhoneState; newPrice?: number; spin?: number }> = ({ state, newPrice = 0, spin = 0 }) => {
   const ring = 2 * Math.PI * 40;
@@ -87,7 +89,6 @@ const MenuPage: React.FC<{ color: string; bg: string }> = ({ color, bg }) => (
   </div>
 );
 
-type CacheState = "full" | "empty" | "fresh";
 
 export const CacheBox: React.FC<{ state: CacheState; swap?: number }> = ({ state, swap = 1 }) => {
   const empty = state === "empty";
@@ -127,47 +128,16 @@ export const DbBox: React.FC<{ busy: number; bad?: boolean }> = ({ busy, bad }) 
   </div>
 );
 
-type Req = { at: number; to: "cache" | "db"; fail?: boolean };
-const LEG = 22; // frames per leg (calm)
-
-const lerp = (a: [number, number], b: [number, number], t: number): [number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-
-const Requests: React.FC<{ reqs: Req[] }> = ({ reqs }) => {
-  const frame = useCurrentFrame();
-  return (
-    <>
-      {reqs.map((r, i) => {
-        const t = frame - r.at;
-        const legs = r.to === "db" ? 2 : 1;
-        if (t < 0 || t > legs * LEG + 10) return null;
-        const [x, y] = t <= LEG ? lerp(P_OUT, C_IN, sine(t / LEG)) : r.to === "db" ? lerp(C_OUT, D_IN, sine(Math.min(1, (t - LEG) / LEG))) : C_IN;
-        const out = interpolate(t, [legs * LEG, legs * LEG + 10], [1, 0], clamp);
-        const color = r.fail ? RED : r.to === "db" && t > LEG ? FG : LIGHT;
-        return <div key={i} style={{ position: "absolute", left: x - 12, top: y - 12, width: 24, height: 24, borderRadius: 12, background: color, boxShadow: `0 0 14px ${color}`, opacity: Math.min(1, t / 4) * out }} />;
-      })}
-    </>
-  );
-};
 
 /** Requests every `gap` frames from `from`, `n` of them. */
 const stream = (from: number, n: number, gap: number, to: "cache" | "db", fail = false): Req[] => Array.from({ length: n }, (_, i) => ({ at: from + i * gap, to, fail }));
 
-type StageProps = { phone: PhoneState; newPrice?: number; cache: CacheState; swap?: number; busy: number; dbBad?: boolean; reqs?: Req[] };
+type StageProps = { phone: PhoneState; newPrice?: number; cache: CacheState; swap?: number; busy: number; dbBad?: boolean; reqs?: Req[]; incoming?: { p: number; from: "db" | "edit" } };
 
-const Stage: React.FC<StageProps> = ({ phone, newPrice, cache, swap, busy, dbBad, reqs = [] }) => {
-  const frame = useCurrentFrame();
-  return (
-    <>
-      {/* wires: phone -> cache, cache -> database */}
-      <div style={{ position: "absolute", left: PH.left + PH.w, top: P_OUT[1] - 3, width: CA.left - PH.left - PH.w, height: 6, background: EDGE }} />
-      <div style={{ position: "absolute", left: C_OUT[0] - 3, top: CA.top + CA.h, width: 6, height: DB.top - CA.top - CA.h, background: cache === "empty" ? RED : EDGE }} />
-      <Phone state={phone} newPrice={newPrice} spin={(frame * 6) % 360} />
-      <CacheBox state={cache} swap={swap} />
-      <DbBox busy={busy} bad={dbBad} />
-      <Requests reqs={reqs} />
-    </>
-  );
-};
+/** The stage is 3D since v4; the flat Phone, CacheBox and DbBox above stay for the 2D cover. */
+const Stage: React.FC<StageProps> = ({ phone, newPrice = 0, cache, swap, busy, dbBad, reqs = [], incoming }) => (
+  <Stage3 phone={phone} newPrice={newPrice > 0.5} cache={cache} swap={swap} busy={busy} dbBad={dbBad} reqs={reqs} incoming={incoming} />
+);
 
 // ---- band pieces: one number or one short label per idea ----------------------------------------------------------------
 
@@ -269,12 +239,13 @@ const Delete: React.FC = () => {
   const frame = useCurrentFrame();
   const del = useCue("deletes", 15);
   const builds = useCue("builds", 60);
-  const back = builds + 2 * LEG + 24; // the one request has built the new menu
+  const back = builds + 2 * LEG + 14; // the one request has built the new menu (inside the scene: v3 ran past its end)
+  const rise = interpolate(frame, [builds + 2 * LEG, back], [0, 1], clamp);
   const cache: CacheState = frame >= back ? "fresh" : frame >= del ? "empty" : "full";
   const phone: PhoneState = frame >= back ? "menu" : frame >= builds ? "loading" : "menu";
   return (
     <>
-      <Stage phone={phone} newPrice={frame >= back ? 1 : 0} cache={cache} busy={frame >= builds + 2 * LEG && frame < back ? 1 : 0} reqs={[{ at: builds, to: "db" }]} />
+      <Stage phone={phone} newPrice={frame >= back ? 1 : 0} cache={cache} busy={frame >= builds + 2 * LEG && frame < back ? 1 : 0} reqs={[{ at: builds, to: "db" }]} incoming={{ p: rise, from: "db" }} />
       <Title text="Delete on edit" />
       <PriceEdit at={del - 10} top={BAND + 10} />
       <div style={{ opacity: fade(frame, builds - 4, 8) }}>
@@ -353,15 +324,12 @@ const Fix: React.FC = () => {
   const fly = interpolate(frame, [build, old + 4], [0, 1], clamp);
   return (
     <>
-      <Stage phone="menu" newPrice={written ? 1 : 0} cache={written ? "fresh" : "full"} swap={swap} busy={frame >= build && !written ? 1 : 0} reqs={stream(0, 14, 18, "cache")} />
+      <Stage phone="menu" newPrice={written ? 1 : 0} cache={written ? "fresh" : "full"} swap={swap} busy={frame >= build && !written ? 1 : 0} reqs={stream(0, 14, 18, "cache")} incoming={{ p: fly, from: "edit" }} />
       <Title text="The fix" />
       <div style={{ opacity: 1 - fade(frame, nobody - 10, 8) }}>
         <PriceEdit at={build - 12} top={BAND + 10} color={GREEN} />
         <div style={{ ...T.label, position: "absolute", left: L, top: BAND + 110, color: GREEN, opacity: fade(frame, old - 6, 8) }}>the edit writes the new menu</div>
       </div>
-      {fly > 0 && fly < 1 ? (
-        <div style={{ position: "absolute", left: interpolate(sine(fly), [0, 1], [L + 560, CA.left + CA.w / 2 - 40]), top: interpolate(sine(fly), [0, 1], [BAND + 10, CA.top + 110]), width: 80, height: 92, boxSizing: "border-box", borderRadius: 10, border: `4px solid ${GREEN}`, background: GREEN_BG, opacity: Math.min(1, fly * 5) }} />
-      ) : null}
       <div style={{ position: "absolute", left: L, top: BAND - 10, display: "flex", alignItems: "center", gap: 22, opacity: fade(frame, nobody - 4, 8) }}>
         <Check color={GREEN} size={96} />
         <span style={{ ...T.number, fontSize: 130, color: GREEN }}>{data.pub_waited}</span>
