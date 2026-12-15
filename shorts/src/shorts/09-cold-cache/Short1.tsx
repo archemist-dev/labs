@@ -1,142 +1,198 @@
-// Week 8 Short "Who pays the refill" (v1, 2026-12-13): one price edit deletes the cached menu; at 200 requests a second
-// and a build of a third of a second, dozens find no menu and each builds it (41 rebuilds), all 20 database connections
-// are busy and about 700 menu loads fail. The fix: the edit builds the new menu and writes it over the old one.
-// Numbers from data.json (09-cold-cache/video_data.py). One stage for the whole Short, in the style of week 7: the cache
-// (a glass box holding the menu) on the left, the database with its 20 connection slots on the right, requests as
-// figures. Only the band above the stage changes. No camera motion. Everything read sits inside SAFE.
-import React, { useMemo } from "react";
-import { interpolate, useCurrentFrame } from "remotion";
-import * as THREE from "three";
+// Week 8 Short "Who pays the refill", visuals v2 (2026-12-15; Javlon on v1: "looks a bit irrelevant": a glass box, a
+// cylinder and pawns did not look like a menu, a cache or customers). Same narration and cues as v1.
+// One stage for the whole Short, drawn from the real things: the customer's phone with the menu app (menu, loading,
+// "Couldn't load the menu"), the cache with its key and what it holds, the database with its 20 connections; requests
+// travel phone -> cache -> database as dots. Only the band above the stage changes. No camera motion; everything read
+// sits inside SAFE (right column stops at x 890 below y 900).
+// Numbers from data.json (09-cold-cache/video_data.py).
+import React from "react";
+import { interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Follow } from "../../components/Follow";
 import { Title } from "../../components/parts";
 import { Sfx, useCue } from "../../components/Shell";
-import { FG, GREEN, GREEN_BG, LIGHT, MONO, RED } from "../../theme";
-import { Canvas } from "../03-uuid-keys/Short1";
-import { BAND, CAM, Check, Cross, Db3, EDGE, L, LOOK, RED_BG, T, cardStyle, clamp, ease, fade, sine, useProject } from "../08-table-bloat/Short2";
+import { FG, GREEN, GREEN_BG, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
+import { BAND, CARD, Check, Cross, EDGE, L, RED_BG, T, cardStyle, clamp, ease, fade, sine } from "../08-table-bloat/Short2";
 import data from "./data.json";
 
 const REBUILDS = 41; // spoken; the two runs' medians are 42 and 41 (data.rebuilds)
 const FAILED = data.failed; // [685, 748]
+export const DB_SLOTS = data.pool; // 20
 
 // ---- the stage ---------------------------------------------------------------------------------------------------------
 
-const CX = -1.75; // the cache
-const CW = 2.2;
-const CH = 2.0;
-const CD = 1.3;
-const DX = 1.75; // the database
-const DR = 0.95;
-const DSEG = 0.56;
-const DTOP = 3 * DSEG + 0.16;
+const PH = { left: L, top: 668, w: 330, h: 610 }; // the customer's phone
+const CA = { left: 450, top: 668, w: 440, h: 236 }; // the cache
+const DB = { left: 450, top: 964, w: 440, h: 314 }; // the database
+const P_OUT: [number, number] = [PH.left + PH.w - 30, CA.top + 150]; // a request leaves the phone
+const C_IN: [number, number] = [CA.left + 6, CA.top + 150]; // reaches the cache's key
+const C_OUT: [number, number] = [CA.left + CA.w / 2, CA.top + CA.h - 10];
+const D_IN: [number, number] = [DB.left + DB.w / 2, DB.top + 6]; // a database connection
 
-type Walker = { at: number; fail?: boolean }; // a request walking from the front to the database
-
-type StageProps = {
-  menu: number; // 0..1 the menu card in the cache (0 = the cache is empty)
-  menuNew?: number; // -1 none; 0..1 a new menu rising from the database into the cache
-  fresh?: boolean; // the card in the cache is the new menu (green edge)
-  busy: number; // connection slots busy, 0..20
-  walkers?: Walker[];
-  dbGlow?: number;
-};
-
-const Person: React.FC<{ x: number; z: number; color: string; opacity: number }> = ({ x, z, color, opacity }) => (
-  <group position={[x, 0, z]}>
-    <mesh position={[0, 0.32, 0]}>
-      <cylinderGeometry args={[0.12, 0.15, 0.5, 20]} />
-      <meshStandardMaterial color="#2a2f36" emissive={color} emissiveIntensity={0.55} transparent opacity={opacity} roughness={0.5} />
-    </mesh>
-    <mesh position={[0, 0.72, 0]}>
-      <sphereGeometry args={[0.15, 20, 16]} />
-      <meshStandardMaterial color="#2a2f36" emissive={color} emissiveIntensity={0.55} transparent opacity={opacity} roughness={0.5} />
-    </mesh>
-  </group>
+export const Logo: React.FC<{ src: string; size: number; color?: string }> = ({ src, size, color = LIGHT }) => (
+  <div style={{ width: size, height: size, flexShrink: 0, background: color, WebkitMaskImage: `url(${staticFile(src)})`, WebkitMaskSize: "contain", WebkitMaskRepeat: "no-repeat", WebkitMaskPosition: "center" }} />
 );
 
-export const DB_SLOTS = 20;
-const WALK = 40; // frames from the front to the database (1.3 s, sine eased)
-const START: [number, number] = [-0.2, 4.2];
-const END: [number, number] = [DX - 0.95, 1.3];
+const ITEMS: [string, string][] = [
+  ["Caesar salad", "£11.99"],
+  ["Chicken wrap", "£8.49"],
+  ["Tomato soup", "£5.99"],
+  ["Fries", "£3.29"],
+  ["Lemonade", "£2.49"],
+];
+const NEW_PRICE = "£12.49";
 
-export const Stage: React.FC<StageProps> = ({ menu, menuNew = -1, fresh, busy, walkers = [], dbGlow = 0 }) => {
+type PhoneState = "menu" | "loading" | "failed";
+
+export const Phone: React.FC<{ state: PhoneState; newPrice?: number; badge?: string; spin?: number }> = ({ state, newPrice = 0, badge, spin = 0 }) => {
+  const ring = 2 * Math.PI * 34;
+  return (
+    <div style={{ position: "absolute", left: PH.left, top: PH.top, width: PH.w, height: PH.h, boxSizing: "border-box", borderRadius: 44, border: `5px solid ${state === "failed" ? RED : LIGHT}`, background: "#101215", padding: "56px 20px 22px", boxShadow: "0 14px 40px rgba(0,0,0,0.55)" }}>
+      <div style={{ position: "absolute", left: PH.w / 2 - 50, top: 20, width: 90, height: 14, borderRadius: 7, background: EDGE }} />
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 14 }}>
+        <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 40, color: FG }}>Menu</span>
+        {badge && state === "menu" ? <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 26, color: GREEN }}>{badge}</span> : null}
+      </div>
+      {state === "menu"
+        ? ITEMS.map(([name, price], i) => (
+            <div key={name} style={{ height: 78, boxSizing: "border-box", borderRadius: 14, background: "#1b1e23", border: `2px solid ${EDGE}`, marginBottom: 10, padding: "0 12px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 23, color: FG, whiteSpace: "nowrap" }}>{name}</span>
+              <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 23, color: i === 0 && newPrice > 0.5 ? GREEN : LIGHT }}>{i === 0 && newPrice > 0.5 ? NEW_PRICE : price}</span>
+            </div>
+          ))
+        : null}
+      {state === "loading" ? (
+        <>
+          {[0, 1].map((i) => (
+            <div key={i} style={{ height: 78, borderRadius: 14, background: "#1b1e23", marginBottom: 10, opacity: 0.6 }} />
+          ))}
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 34 }}>
+            <svg width={84} height={84} viewBox="0 0 84 84">
+              <circle cx={42} cy={42} r={34} fill="none" stroke={EDGE} strokeWidth={8} />
+              <circle cx={42} cy={42} r={34} fill="none" stroke={FG} strokeWidth={8} strokeDasharray={`${ring * 0.28} ${ring}`} transform={`rotate(${spin} 42 42)`} strokeLinecap="round" />
+            </svg>
+            <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 28, color: LIGHT, marginTop: 16 }}>Loading…</span>
+          </div>
+        </>
+      ) : null}
+      {state === "failed" ? (
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 110, textAlign: "center" }}>
+          <Cross color={RED} size={84} />
+          <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 34, lineHeight: 1.2, color: FG, marginTop: 18 }}>
+            Couldn't load
+            <br />
+            the menu
+          </span>
+          <div style={{ marginTop: 26, padding: "10px 26px", borderRadius: 14, border: `3px solid ${LIGHT}`, fontFamily: SANS, fontWeight: 700, fontSize: 26, color: LIGHT }}>Try again</div>
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+type CacheState = "full" | "empty" | "fresh";
+
+export const CacheBox: React.FC<{ state: CacheState; swap?: number }> = ({ state, swap = 1 }) => {
+  const empty = state === "empty";
+  return (
+    <div style={{ ...cardStyle(empty ? RED : EDGE), position: "absolute", left: CA.left, top: CA.top, width: CA.w, height: CA.h, padding: "18px 22px", boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+        <Logo src="tech/redis.svg" size={40} />
+        <span style={{ ...T.name, textShadow: "none", color: empty ? RED : FG }}>cache</span>
+      </div>
+      <div style={{ ...T.note, fontSize: 26, marginTop: 12 }}>menu:store:42</div>
+      <div
+        style={{
+          marginTop: 8,
+          height: 76,
+          boxSizing: "border-box",
+          borderRadius: 14,
+          border: empty ? `3px dashed ${RED}` : `3px solid ${state === "fresh" ? GREEN : LIGHT}`,
+          background: empty ? "transparent" : state === "fresh" ? GREEN_BG : "#2b3038",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "0 18px",
+          opacity: 0.35 + 0.65 * swap,
+        }}
+      >
+        <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 32, color: empty ? RED : FG }}>{empty ? "empty" : state === "fresh" ? "new menu" : "menu"}</span>
+        {empty ? null : <span style={{ fontFamily: MONO, fontSize: 26, color: LIGHT }}>{data.items} items</span>}
+      </div>
+    </div>
+  );
+};
+
+export const DbBox: React.FC<{ busy: number; bad?: boolean }> = ({ busy, bad }) => (
+  <div style={{ ...cardStyle(bad ? RED : EDGE), position: "absolute", left: DB.left, top: DB.top, width: DB.w, height: DB.h, padding: "18px 22px", boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+      <Logo src="tech/postgresql-mono.svg" size={40} />
+      <span style={{ ...T.name, textShadow: "none", color: bad ? RED : FG }}>database</span>
+    </div>
+    <div style={{ ...T.note, fontSize: 26, marginTop: 12, display: "flex", justifyContent: "space-between" }}>
+      <span>connections</span>
+      <span style={{ fontWeight: 800, color: busy >= DB_SLOTS ? RED : LIGHT }}>
+        {busy} / {DB_SLOTS} busy
+      </span>
+    </div>
+    <div style={{ marginTop: 10, display: "grid", gridTemplateColumns: "repeat(10, 32px)", gap: 8 }}>
+      {Array.from({ length: DB_SLOTS }, (_, i) => (
+        <div key={i} style={{ width: 32, height: 32, boxSizing: "border-box", borderRadius: 7, border: `3px solid ${i < busy ? RED : EDGE}`, background: i < busy ? RED : "#1b1e23" }} />
+      ))}
+    </div>
+    <div style={{ marginTop: 16, display: "flex", gap: 10 }}>
+      {["items", "sizes", "options"].map((t) => (
+        <span key={t} style={{ fontFamily: MONO, fontSize: 24, color: LIGHT, border: `2px solid ${EDGE}`, borderRadius: 8, padding: "2px 10px" }}>
+          {t}
+        </span>
+      ))}
+    </div>
+  </div>
+);
+
+type Req = { at: number; to: "cache" | "db"; fail?: boolean };
+const LEG = 22; // frames per leg (0.73 s over about 110 px: calm)
+
+const lerp = (a: [number, number], b: [number, number], t: number): [number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+
+const Requests: React.FC<{ reqs: Req[] }> = ({ reqs }) => {
   const frame = useCurrentFrame();
-  const project = useProject();
-  const boxEdges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(CW, CH, CD)), []);
-  const cacheFoot = project(CX, 0, CD / 2);
-  const dbFoot = project(DX, 0, DR);
-  const cardY = CH / 2;
-  const riseY = menuNew >= 0 ? interpolate(sine(menuNew), [0, 1], [DTOP + 0.6, cardY]) : 0;
-  const riseX = menuNew >= 0 ? interpolate(sine(menuNew), [0, 1], [DX, CX]) : 0;
-  const slots = Array.from({ length: 20 }, (_, i) => ({ x: DX - 0.6 + (i % 5) * 0.3, z: -0.45 + Math.floor(i / 5) * 0.3, on: i < busy }));
-  const cardLabel = project(CX, cardY + 0.1, 0.1);
   return (
     <>
-      <Canvas pos={CAM} look={LOOK}>
-        <pointLight position={[0, 6, 6]} intensity={18} distance={18} color="#ffffff" />
-        {/* the cache: a glass box */}
-        <group position={[CX, 0, 0]}>
-          <mesh position={[0, CH / 2, 0]}>
-            <boxGeometry args={[CW, CH, CD]} />
-            <meshStandardMaterial color="#2a3038" transparent opacity={0.22} depthWrite={false} roughness={0.2} metalness={0.1} />
-          </mesh>
-          <lineSegments geometry={boxEdges} position={[0, CH / 2, 0]}>
-            <lineBasicMaterial color={menu < 0.5 && menuNew < 0 ? RED : LIGHT} />
-          </lineSegments>
-          {menu > 0.01 ? (
-            <mesh position={[0, cardY - (1 - menu) * 0.5, 0]}>
-              <boxGeometry args={[1.65, 1.35, 0.1]} />
-              <meshStandardMaterial color="#d9d4ca" emissive={fresh ? GREEN : FG} emissiveIntensity={fresh ? 0.35 : 0.12} transparent={menu < 1} opacity={menu} roughness={0.6} />
-            </mesh>
-          ) : null}
-        </group>
-        {/* a new menu built by the database, rising into the cache */}
-        {menuNew >= 0 && menuNew < 1 ? (
-          <mesh position={[riseX, riseY, 0]}>
-            <boxGeometry args={[1.65, 1.35, 0.1]} />
-            <meshStandardMaterial color="#d9d4ca" emissive={GREEN} emissiveIntensity={0.35} transparent opacity={Math.min(1, menuNew * 4)} roughness={0.6} />
-          </mesh>
-        ) : null}
-        {/* the database and its 20 connection slots */}
-        <Db3 x={DX} r={DR} seg={DSEG} glow={dbGlow > 0 ? RED : LIGHT} glowAmount={0.1 + 0.25 * dbGlow} />
-        {slots.map((s, i) => (
-          <mesh key={i} position={[s.x, DTOP + 0.1, s.z]}>
-            <boxGeometry args={[0.21, 0.16, 0.21]} />
-            <meshStandardMaterial color={s.on ? "#7a2c30" : "#4a515b"} emissive={s.on ? RED : LIGHT} emissiveIntensity={s.on ? 0.6 : 0.08} roughness={0.5} />
-          </mesh>
-        ))}
-        {/* requests walking to the database */}
-        {walkers.map((w, i) => {
-          const p = interpolate(frame, [w.at, w.at + WALK], [0, 1], clamp);
-          if (frame < w.at - 2) return null;
-          const q = sine(p);
-          const out = interpolate(frame, [w.at + WALK + 6, w.at + WALK + 18], [1, 0], clamp);
-          const x = START[0] + (END[0] - START[0]) * q + ((i % 3) - 1) * 0.35;
-          const z = START[1] + (END[1] - START[1]) * q + ((i % 2) - 0.5) * 0.4;
-          const color = w.fail && p >= 1 ? RED : LIGHT;
-          return <Person key={i} x={x} z={z} color={color} opacity={Math.min(1, (frame - w.at + 2) / 8) * out} />;
-        })}
-      </Canvas>
-      {/* names, always in the same place */}
-      <div style={{ ...T.name, position: "absolute", left: cacheFoot.x - 200, top: cacheFoot.y + 22, width: 400, textAlign: "center", color: menu < 0.5 && menuNew < 0 ? RED : FG }}>
-        {menu < 0.5 && menuNew < 0 ? "cache · empty" : "cache"}
-      </div>
-      <div style={{ ...T.name, position: "absolute", left: dbFoot.x - 200, top: dbFoot.y + 10, width: 400, textAlign: "center", color: dbGlow > 0.5 ? RED : FG }}>database</div>
-      {menu > 0.5 ? <div style={{ ...T.note, position: "absolute", left: cardLabel.x - 100, top: cardLabel.y - 22, width: 200, textAlign: "center", color: "#2a2f36", fontWeight: 800, fontSize: 34, opacity: menu }}>menu</div> : null}
+      {reqs.map((r, i) => {
+        const t = frame - r.at;
+        const legs = r.to === "db" ? 2 : 1;
+        if (t < 0 || t > legs * LEG + 10) return null;
+        const [x, y] = t <= LEG ? lerp(P_OUT, C_IN, sine(t / LEG)) : r.to === "db" ? lerp(C_OUT, D_IN, sine(Math.min(1, (t - LEG) / LEG))) : C_IN;
+        const out = interpolate(t, [legs * LEG, legs * LEG + 10], [1, 0], clamp);
+        const color = r.fail ? RED : r.to === "db" && t > LEG ? FG : LIGHT;
+        return <div key={i} style={{ position: "absolute", left: x - 11, top: y - 11, width: 22, height: 22, borderRadius: 11, background: color, boxShadow: `0 0 14px ${color}`, opacity: Math.min(1, t / 4) * out }} />;
+      })}
     </>
   );
 };
 
 /** Requests every `gap` frames from `from`, `n` of them. */
-const stream = (from: number, n: number, gap: number, fail = false): Walker[] => Array.from({ length: n }, (_, i) => ({ at: from + i * gap, fail }));
+const stream = (from: number, n: number, gap: number, to: "cache" | "db", fail = false): Req[] => Array.from({ length: n }, (_, i) => ({ at: from + i * gap, to, fail }));
 
-const Counter: React.FC<{ from: number; to: number; value: number; color: string; top: number; size?: number }> = ({ from, to, value, color, top, size = 140 }) => {
+type StageProps = { phone: PhoneState; newPrice?: number; badge?: string; cache: CacheState; swap?: number; busy: number; dbBad?: boolean; reqs?: Req[] };
+
+const Stage: React.FC<StageProps> = ({ phone, newPrice, badge, cache, swap, busy, dbBad, reqs = [] }) => {
   const frame = useCurrentFrame();
-  const p = interpolate(frame, [from, to], [0, 1], clamp);
-  const shown = p >= 1 ? value : Math.floor((value * p) / 5) * 5;
-  return <div style={{ ...T.number, fontSize: size, position: "absolute", left: L, top, color, opacity: fade(frame, from - 4, 6) }}>{shown}</div>;
+  return (
+    <>
+      {/* wires: phone -> cache, cache -> database */}
+      <div style={{ position: "absolute", left: PH.left + PH.w, top: P_OUT[1] - 3, width: CA.left - PH.left - PH.w, height: 6, background: EDGE }} />
+      <div style={{ position: "absolute", left: C_OUT[0] - 3, top: CA.top + CA.h, width: 6, height: DB.top - CA.top - CA.h, background: cache === "empty" ? RED : EDGE }} />
+      <Phone state={phone} newPrice={newPrice} badge={badge} spin={(frame * 6) % 360} />
+      <CacheBox state={cache} swap={swap} />
+      <DbBox busy={busy} bad={dbBad} />
+      <Requests reqs={reqs} />
+      <div style={{ ...T.note, fontSize: 22, position: "absolute", left: PH.left, top: PH.top - 30, width: PH.w, textAlign: "center", color: MUTED }}>customer</div>
+    </>
+  );
 };
 
-// ---- 1. Hook: the edit, the cache empties, 41 rebuilds, about 700 failed ---------------------------------------------
+// ---- shared band pieces --------------------------------------------------------------------------------------------------
 
 const PencilIcon: React.FC<{ size: number; color?: string }> = ({ size, color = FG }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
@@ -151,35 +207,47 @@ const EditCard: React.FC<{ at: number; top: number }> = ({ at, top }) => {
   return (
     <div style={{ ...cardStyle(), position: "absolute", left: L, top, width: 920, height: 92, padding: "0 26px", display: "flex", alignItems: "center", gap: 18 }}>
       <PencilIcon size={44} />
-      <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 36, color: FG }}>
-        Caesar salad · £11.99 <span style={{ opacity: fade(frame, at - 2, 8) }}>→ <span style={{ color: GREEN }}>£12.49</span></span>
+      <span style={{ ...T.note, color: LIGHT, whiteSpace: "nowrap" }}>staff edit</span>
+      <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 34, color: FG, whiteSpace: "nowrap" }}>
+        Caesar salad £11.99 <span style={{ opacity: fade(frame, at - 2, 8) }}>→ <span style={{ color: GREEN }}>{NEW_PRICE}</span></span>
       </span>
     </div>
   );
 };
+
+const Big: React.FC<{ top: number; at: number; n: React.ReactNode; label: string; color?: string }> = ({ top, at, n, label, color = FG }) => {
+  const frame = useCurrentFrame();
+  return (
+    <div style={{ position: "absolute", left: L, top, display: "flex", alignItems: "baseline", gap: 22, opacity: fade(frame, at - 4, 8) }}>
+      <span style={{ ...T.number, fontSize: 110, color }}>{n}</span>
+      <span style={T.label}>{label}</span>
+    </div>
+  );
+};
+
+// ---- 1. Hook: the edit empties the cache, 41 rebuilds, the customer's menu fails -------------------------------------
 
 const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const edit = useCue("edit", 10);
   const n = useCue("n", 40);
   const failed = useCue("failed", 110);
-  const menu = 1 - ease(interpolate(frame, [edit + 4, edit + 20], [0, 1], clamp));
-  const busy = Math.round(20 * interpolate(frame, [edit + 20, n + 30], [0, 1], clamp));
+  const emptied = frame >= edit + 6;
+  const busy = Math.round(DB_SLOTS * interpolate(frame, [edit + 6 + 2 * LEG, n + 30], [0, 1], clamp));
+  const count = Math.min(REBUILDS, Math.floor((REBUILDS * interpolate(frame, [n - 14, n], [0, 1], clamp)) / 5) * 5 + (frame >= n ? REBUILDS : 0));
+  const phone: PhoneState = frame >= failed ? "failed" : emptied ? "loading" : "menu";
   return (
     <>
-      <Stage menu={menu} busy={busy} walkers={[{ at: -20 }, ...stream(edit + 10, 14, 7)]} dbGlow={busy / 20} />
+      <Stage phone={phone} badge="2 ms" cache={emptied ? "empty" : "full"} busy={busy} dbBad={busy >= DB_SLOTS} reqs={[{ at: -8, to: "cache" }, ...stream(edit + 6, 16, 6, "db"), ...stream(n + 34, 8, 9, "cache", true)]} />
       <Title text="One price edit" />
       <EditCard at={edit} top={BAND} />
-      <Counter from={n - 14} to={n} value={REBUILDS} color={FG} top={BAND + 120} />
-      <div style={{ ...T.label, position: "absolute", left: L + 220, top: BAND + 168, opacity: fade(frame, n - 4) }}>rebuilds of the same menu</div>
-      <div style={{ ...cardStyle(RED, RED_BG), position: "absolute", left: L, top: BAND + 300, width: 920, height: 92, padding: "0 26px", display: "flex", alignItems: "center", gap: 16, opacity: fade(frame, failed - 4, 8) }}>
-        <Cross color={RED} />
-        <span style={{ ...T.label, color: FG }}>
-          {FAILED[0]}–{FAILED[1]} menu loads failed
-        </span>
+      <Big top={BAND + 92} at={n - 14} n={count} label="rebuilds of the same menu" />
+      <div style={{ ...T.label, fontSize: 36, position: "absolute", left: L, top: BAND + 208, color: RED, display: "flex", alignItems: "center", gap: 12, opacity: fade(frame, failed - 4, 8) }}>
+        <Cross color={RED} size={34} />
+        {FAILED[0]}–{FAILED[1]} menu loads failed
       </div>
       <Sfx name="click" at={edit} volume={0.3} />
-      <Sfx name="whoosh-low" at={edit + 6} volume={0.15} />
+      <Sfx name="crack" at={edit + 6} volume={0.18} />
       <Sfx name="counter" at={n - 14} volume={0.3} />
       <Sfx name="error-thud" at={failed} volume={0.25} />
     </>
@@ -188,33 +256,30 @@ const Hook: React.FC = () => {
 
 // ---- 2. Cached: building the menu takes many queries; from the cache it is 2 ms ---------------------------------------
 
-const Cached: React.FC = () => {
+const Row: React.FC<{ slot: number; at: number; left: React.ReactNode; right: React.ReactNode; color?: string; bg?: string; sub?: string }> = ({ slot, at, left, right, color = EDGE, bg = CARD, sub }) => {
   const frame = useCurrentFrame();
+  return (
+    <div style={{ ...cardStyle(color, bg), position: "absolute", left: L, top: BAND + slot * 124, width: 920, height: 108, padding: "0 26px", display: "flex", alignItems: "center", justifyContent: "space-between", opacity: fade(frame, at - 6, 8) }}>
+      <div>
+        <div style={T.label}>{left}</div>
+        {sub ? <div style={{ ...T.note, fontSize: 26 }}>{sub}</div> : null}
+      </div>
+      <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 48, color: color === EDGE ? FG : color }}>{right}</span>
+    </div>
+  );
+};
+
+const Cached: React.FC = () => {
   const cached = useCue("cached", 10);
   const queries = useCue("queries", 50);
-  const lines = ["SELECT … FROM items", "SELECT … FROM sizes WHERE item = 1", "SELECT … FROM options WHERE item = 1", "SELECT … FROM sizes WHERE item = 2"];
   return (
     <>
-      <Stage menu={1} busy={0} />
+      <Stage phone="menu" badge="2 ms" cache="full" busy={0} reqs={stream(0, 6, 20, "cache")} />
       <Title text="A menu worth caching" />
-      <div style={{ ...cardStyle(GREEN, GREEN_BG), position: "absolute", left: L, top: BAND, width: 920, height: 92, padding: "0 26px", display: "flex", alignItems: "center", justifyContent: "space-between", opacity: fade(frame, cached - 4, 8) }}>
-        <span style={T.label}>from the cache</span>
-        <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 44, color: GREEN }}>{data.cache_ms} ms</span>
-      </div>
-      <div style={{ ...cardStyle(), position: "absolute", left: L, top: BAND + 112, width: 920, padding: "18px 26px", opacity: fade(frame, queries - 10, 8) }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-          <span style={T.label}>building it</span>
-          <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 44, color: FG }}>{data.build_ms} ms</span>
-        </div>
-        {lines.map((l, i) => (
-          <div key={l} style={{ ...T.note, fontSize: 28, opacity: fade(frame, queries - 8 + i * 5, 6) }}>
-            {l}
-          </div>
-        ))}
-        <div style={{ ...T.note, fontSize: 28, color: FG, opacity: fade(frame, queries + 14, 6) }}>… for each of {data.items} items</div>
-      </div>
+      <Row slot={0} at={cached} left="from the cache" right={`${data.cache_ms} ms`} color={GREEN} bg={GREEN_BG} />
+      <Row slot={1} at={queries - 6} left="building it" sub={`a query per item · ${data.items} items`} right={`${data.build_ms} ms`} />
       <Sfx name="success" at={cached} volume={0.2} />
-      <Sfx name="type" at={queries - 8} volume={0.15} />
+      <Sfx name="type" at={queries - 6} volume={0.15} />
     </>
   );
 };
@@ -235,18 +300,17 @@ const Delete: React.FC = () => {
   const frame = useCurrentFrame();
   const del = useCue("deletes", 15);
   const builds = useCue("builds", 60);
-  const menu = 1 - ease(interpolate(frame, [del, del + 16], [0, 1], clamp));
-  const rise = frame < builds + WALK ? -1 : interpolate(frame, [builds + WALK, builds + WALK + 30], [0, 1], clamp);
-  const busy = frame >= builds + WALK - 4 && rise < 1 ? 1 : 0;
+  const back = builds + 2 * LEG + 24; // the one request has built the new menu
+  const cache: CacheState = frame >= back ? "fresh" : frame >= del ? "empty" : "full";
+  const phone: PhoneState = frame >= back ? "menu" : frame >= builds ? "loading" : "menu";
   return (
     <>
-      <Stage menu={rise >= 1 ? 1 : menu} menuNew={rise >= 1 ? -1 : rise} fresh={rise >= 1} busy={busy} walkers={[{ at: builds - 6 }]} />
+      <Stage phone={phone} newPrice={frame >= back ? 1 : 0} cache={cache} busy={frame >= builds + 2 * LEG && frame < back ? 1 : 0} reqs={[{ at: builds, to: "db" }]} />
       <Title text="Delete on edit" />
       <Step slot={0} at={del} who="an edit" what="deletes the cached menu" color={RED} />
       <Step slot={1} at={builds} who="next request" what="builds a new one" />
-      <div style={{ ...T.note, position: "absolute", left: L, top: BAND + 236, opacity: fade(frame, builds + 10) }}>cache-aside</div>
       <Sfx name="crack" at={del} volume={0.2} />
-      <Sfx name="row-land" at={builds + WALK + 30} volume={0.2} />
+      <Sfx name="row-land" at={back} volume={0.2} />
     </>
   );
 };
@@ -259,33 +323,28 @@ const Stampede: React.FC = () => {
   const third = useCue("third", 60);
   const empty = useCue("empty", 120);
   const again = useCue("again", 160);
-  const busy = Math.round(20 * interpolate(frame, [empty, again + 40], [0.1, 1], clamp));
-  const ring = 2 * Math.PI * 54;
+  const busy = Math.round(DB_SLOTS * interpolate(frame, [rps + 2 * LEG, again + 30], [0.05, 1], clamp));
+  const ring = 2 * Math.PI * 30;
   const tp = interpolate(frame, [third - 4, third + 26], [0, 1], clamp);
   return (
     <>
-      <Stage menu={0} busy={busy} walkers={stream(empty - 30, 16, 6)} dbGlow={busy / 20} />
+      <Stage phone="loading" cache="empty" busy={busy} dbBad={busy >= DB_SLOTS} reqs={stream(rps - 6, 40, 6, "db")} />
       <Title text="Dozens find it empty" />
-      <div style={{ position: "absolute", left: L, top: BAND - 10, display: "flex", alignItems: "baseline", gap: 22, opacity: fade(frame, rps - 4, 8) }}>
-        <span style={{ ...T.number, color: FG }}>{data.rps}</span>
-        <span style={T.label}>requests a second</span>
-      </div>
-      <div style={{ position: "absolute", left: L, top: BAND + 150, display: "flex", alignItems: "center", gap: 22, opacity: fade(frame, third - 6, 8) }}>
-        <svg width={120} height={120} viewBox="0 0 120 120">
-          <circle cx={60} cy={60} r={54} fill="none" stroke={EDGE} strokeWidth={10} />
-          <circle cx={60} cy={60} r={54} fill="none" stroke={FG} strokeWidth={10} strokeDasharray={`${ring * tp} ${ring}`} transform="rotate(-90 60 60)" strokeLinecap="round" />
+      <Big top={BAND - 10} at={rps} n={data.rps} label="requests a second" />
+      <div style={{ position: "absolute", left: L, top: BAND + 116, display: "flex", alignItems: "center", gap: 18, opacity: fade(frame, third - 6, 8) }}>
+        <svg width={72} height={72} viewBox="0 0 72 72">
+          <circle cx={36} cy={36} r={30} fill="none" stroke={EDGE} strokeWidth={9} />
+          <circle cx={36} cy={36} r={30} fill="none" stroke={FG} strokeWidth={9} strokeDasharray={`${ring * tp} ${ring}`} transform="rotate(-90 36 36)" strokeLinecap="round" />
         </svg>
-        <div>
-          <div style={T.label}>one build</div>
-          <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 44, color: FG }}>{data.build_ms} ms</div>
-        </div>
+        <span style={T.label}>
+          one build: <span style={{ fontFamily: MONO }}>{data.build_ms} ms</span>
+        </span>
       </div>
-      <div style={{ ...T.label, position: "absolute", left: L, top: BAND + 300, color: RED, display: "flex", alignItems: "center", gap: 14, opacity: fade(frame, again - 4, 8) }}>
-        <Cross color={RED} />
-        each one builds it again
+      <div style={{ ...T.label, fontSize: 36, position: "absolute", left: L, top: BAND + 208, color: RED, display: "flex", alignItems: "center", gap: 12, opacity: fade(frame, again - 4, 8) }}>
+        <Cross color={RED} size={34} />
+        each one builds the menu again
       </div>
       <Sfx name="tick" at={third} volume={0.2} />
-      <Sfx name="whoosh-low" at={empty - 10} volume={0.15} />
       <Sfx name="stack" at={again} volume={0.2} />
     </>
   );
@@ -297,22 +356,14 @@ const Pool: React.FC = () => {
   const frame = useCurrentFrame();
   const pool = useCue("pool", 30);
   const busy = useCue("busy", 60);
-  const filled = Math.round(20 * interpolate(frame, [pool - 10, busy], [0, 1], clamp));
   return (
     <>
-      <Stage menu={0} busy={20} walkers={stream(-20, 8, 10, true)} dbGlow={1} />
+      <Stage phone={frame >= busy + 20 ? "failed" : "loading"} cache="empty" busy={DB_SLOTS} dbBad reqs={stream(0, 14, 9, "cache", true)} />
       <Title text="In my test" />
-      <div style={{ position: "absolute", left: L, top: BAND, display: "grid", gridTemplateColumns: "repeat(10, 78px)", gap: 14, opacity: fade(frame, pool - 12, 8) }}>
-        {Array.from({ length: 20 }, (_, i) => (
-          <div key={i} style={{ width: 78, height: 54, borderRadius: 10, border: `4px solid ${i < filled ? RED : EDGE}`, background: i < filled ? RED_BG : "#1b1e23", boxSizing: "border-box" }} />
-        ))}
-      </div>
-      <div style={{ ...T.label, position: "absolute", left: L, top: BAND + 150, opacity: fade(frame, pool - 4) }}>
-        <span style={{ fontFamily: MONO, color: RED }}>{filled} / {data.pool}</span> database connections busy
-      </div>
-      <div style={{ ...T.note, position: "absolute", left: L, top: BAND + 226, color: FG, opacity: fade(frame, busy + 10) }}>everyone else waits 5 s, then fails</div>
-      <Sfx name="counter" at={pool - 10} volume={0.25} />
-      <Sfx name="lock" at={busy} volume={0.25} />
+      <Big top={BAND - 10} at={pool} n={`${DB_SLOTS}/${DB_SLOTS}`} label="connections busy" color={RED} />
+      <div style={{ ...T.label, fontSize: 36, position: "absolute", left: L, top: BAND + 130, color: FG, opacity: fade(frame, busy + 10) }}>everyone else waits 5 s, then fails</div>
+      <Sfx name="lock" at={pool} volume={0.25} />
+      <Sfx name="error-thud" at={busy + 20} volume={0.2} />
     </>
   );
 };
@@ -325,27 +376,26 @@ const Fix: React.FC = () => {
   const old = useCue("old", 80);
   const nobody = useCue("nobody", 140);
   const half = useCue("half", 190);
-  const rise = frame < build ? -1 : interpolate(frame, [build, old + 4], [0, 1], clamp);
-  const swapped = rise >= 1;
+  const written = frame >= old + 4;
+  const swap = written ? ease(interpolate(frame, [old + 4, old + 16], [0, 1], clamp)) : 1;
   return (
     <>
-      <Stage menu={1} menuNew={swapped ? -1 : rise} fresh={swapped} busy={rise > 0 && !swapped ? 1 : 0} />
+      <Stage phone="menu" newPrice={written ? 1 : 0} badge="2 ms" cache={written ? "fresh" : "full"} swap={swap} busy={frame >= build && !written ? 1 : 0} reqs={stream(0, 14, 18, "cache")} />
       <Title text="The fix" />
-      <div style={{ ...cardStyle(GREEN, GREEN_BG), position: "absolute", left: L, top: BAND, width: 920, padding: "20px 26px", display: "flex", alignItems: "center", gap: 18, opacity: fade(frame, build - 8, 8) }}>
+      <div style={{ ...cardStyle(GREEN, GREEN_BG), position: "absolute", left: L, top: BAND, width: 920, padding: "16px 26px", display: "flex", alignItems: "center", gap: 18, opacity: fade(frame, build - 8, 8) }}>
         <PencilIcon size={48} color={GREEN} />
         <div>
           <div style={T.label}>the edit builds the new menu</div>
           <div style={{ ...T.label, opacity: fade(frame, old - 6, 8) }}>and writes it over the old one</div>
-          <div style={{ ...T.note, marginTop: 4, opacity: fade(frame, old + 6, 8) }}>write-through · rebuild on publish</div>
         </div>
       </div>
-      <div style={{ position: "absolute", left: L, top: BAND + 220, display: "flex", alignItems: "center", gap: 18, opacity: fade(frame, nobody - 4, 8) }}>
-        <Check color={GREEN} size={52} />
-        <span style={{ ...T.label, color: FG }}>
+      <div style={{ position: "absolute", left: L, top: BAND + 164, display: "flex", alignItems: "center", gap: 16, opacity: fade(frame, nobody - 4, 8) }}>
+        <Check color={GREEN} size={48} />
+        <span style={T.label}>
           <span style={{ fontFamily: MONO, color: GREEN }}>{data.pub_waited}</span> requests waited
         </span>
+        <span style={{ ...T.note, color: FG, marginLeft: 14, opacity: fade(frame, half - 4, 8) }}>old menu for {data.pub_stale_s} s</span>
       </div>
-      <div style={{ ...T.note, position: "absolute", left: L, top: BAND + 300, color: FG, opacity: fade(frame, half - 4, 8) }}>old menu shown for {data.pub_stale_s} s</div>
       <Sfx name="row-land" at={old + 4} volume={0.2} />
       <Sfx name="success" at={nobody} volume={0.25} />
     </>
