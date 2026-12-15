@@ -1,123 +1,79 @@
-// 3D stage of v1 (2026-12-13), kept for the 3D cover only; the Short itself uses the drawn stage in Short1.tsx (v2).
-// Week 8 Short "Who pays the refill": one price edit deletes the cached menu; at 200 requests a second
-// and a build of a third of a second, dozens find no menu and each builds it (41 rebuilds), all 20 database connections
-// are busy and about 700 menu loads fail. The fix: the edit builds the new menu and writes it over the old one.
-// Numbers from data.json (09-cold-cache/video_data.py). One stage for the whole Short, in the style of week 7: the cache
-// (a glass box holding the menu) on the left, the database with its 20 connection slots on the right, requests as
-// figures. Only the band above the stage changes. No camera motion. Everything read sits inside SAFE.
+// 3D version of the Short's stage, for the 3D cover (CLAUDE.md: the 3D cover uses the video's own objects): the
+// customer's phone showing the failed load, the empty cache, the database with all 20 connections busy.
+// A still: the camera sits a little to the side so the slabs show their depth. Names stay flat HTML on top.
 import React, { useMemo } from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { FG, GREEN, LIGHT, RED } from "../../theme";
+import { RBox } from "../../long/07-saga/objects";
+import { FG, LIGHT, MONO, RED } from "../../theme";
 import { Canvas } from "../03-uuid-keys/Short1";
-import { CAM, Db3, LOOK, T, clamp, sine, useProject } from "../08-table-bloat/Short2";
+import { DB_SLOTS } from "./Short1";
 
+const CAM: [number, number, number] = [3.4, 4.6, 19];
+const LOOK: [number, number, number] = [0.1, 3.3, 0];
+const PX = -1.95; // phone
+const BX = 1.0; // cache and database
+const CY = 2.75;
+const DY = 0.85;
 
-// ---- the stage ---------------------------------------------------------------------------------------------------------
-
-const CX = -1.75; // the cache
-const CW = 2.2;
-const CH = 2.0;
-const CD = 1.3;
-const DX = 1.75; // the database
-const DR = 0.95;
-const DSEG = 0.56;
-const DTOP = 3 * DSEG + 0.16;
-
-type Walker = { at: number; fail?: boolean }; // a request walking from the front to the database
-
-type StageProps = {
-  menu: number; // 0..1 the menu card in the cache (0 = the cache is empty)
-  menuNew?: number; // -1 none; 0..1 a new menu rising from the database into the cache
-  fresh?: boolean; // the card in the cache is the new menu (green edge)
-  busy: number; // connection slots busy, 0..20
-  walkers?: Walker[];
-  dbGlow?: number;
+const useProject = () => {
+  const { width, height } = useVideoConfig();
+  return useMemo(() => {
+    const cam = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+    cam.position.set(...CAM);
+    cam.lookAt(...LOOK);
+    cam.updateMatrixWorld();
+    cam.updateProjectionMatrix();
+    return (x: number, y: number, z: number) => {
+      const v = new THREE.Vector3(x, y, z).project(cam);
+      return { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height };
+    };
+  }, [width, height]);
 };
 
-const Person: React.FC<{ x: number; z: number; color: string; opacity: number }> = ({ x, z, color, opacity }) => (
-  <group position={[x, 0, z]}>
-    <mesh position={[0, 0.32, 0]}>
-      <cylinderGeometry args={[0.12, 0.15, 0.5, 20]} />
-      <meshStandardMaterial color="#2a2f36" emissive={color} emissiveIntensity={0.55} transparent opacity={opacity} roughness={0.5} />
-    </mesh>
-    <mesh position={[0, 0.72, 0]}>
-      <sphereGeometry args={[0.15, 20, 16]} />
-      <meshStandardMaterial color="#2a2f36" emissive={color} emissiveIntensity={0.55} transparent opacity={opacity} roughness={0.5} />
-    </mesh>
-  </group>
+const Glow: React.FC<{ p: [number, number, number]; s: [number, number, number]; color: string; rot?: number; glow?: number }> = ({ p, s, color, rot = 0, glow = 0.7 }) => (
+  <mesh position={p} rotation={[0, 0, rot]}>
+    <boxGeometry args={s} />
+    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={0.5} />
+  </mesh>
 );
 
-export const DB_SLOTS = 20;
-const WALK = 40; // frames from the front to the database (1.3 s, sine eased)
-const START: [number, number] = [-0.2, 4.2];
-const END: [number, number] = [DX - 0.95, 1.3];
-
-export const Stage: React.FC<StageProps> = ({ menu, menuNew = -1, fresh, busy, walkers = [], dbGlow = 0 }) => {
-  const frame = useCurrentFrame();
+export const Cover3D: React.FC = () => {
   const project = useProject();
-  const boxEdges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(CW, CH, CD)), []);
-  const cacheFoot = project(CX, 0, CD / 2);
-  const dbFoot = project(DX, 0, DR);
-  const cardY = CH / 2;
-  const riseY = menuNew >= 0 ? interpolate(sine(menuNew), [0, 1], [DTOP + 0.6, cardY]) : 0;
-  const riseX = menuNew >= 0 ? interpolate(sine(menuNew), [0, 1], [DX, CX]) : 0;
-  const slots = Array.from({ length: 20 }, (_, i) => ({ x: DX - 0.6 + (i % 5) * 0.3, z: -0.45 + Math.floor(i / 5) * 0.3, on: i < busy }));
-  const cardLabel = project(CX, cardY + 0.1, 0.1);
+  const slot = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.95, 0.8, 0.06)), []);
+  const cacheName = project(BX - 1.1, CY + 0.52, 0.3);
+  const dbName = project(BX - 1.1, DY + 0.52, 0.3);
   return (
     <>
       <Canvas pos={CAM} look={LOOK}>
-        <pointLight position={[0, 6, 6]} intensity={18} distance={18} color="#ffffff" />
-        {/* the cache: a glass box */}
-        <group position={[CX, 0, 0]}>
-          <mesh position={[0, CH / 2, 0]}>
-            <boxGeometry args={[CW, CH, CD]} />
-            <meshStandardMaterial color="#2a3038" transparent opacity={0.22} depthWrite={false} roughness={0.2} metalness={0.1} />
-          </mesh>
-          <lineSegments geometry={boxEdges} position={[0, CH / 2, 0]}>
-            <lineBasicMaterial color={menu < 0.5 && menuNew < 0 ? RED : LIGHT} />
-          </lineSegments>
-          {menu > 0.01 ? (
-            <mesh position={[0, cardY - (1 - menu) * 0.5, 0]}>
-              <boxGeometry args={[1.65, 1.35, 0.1]} />
-              <meshStandardMaterial color="#d9d4ca" emissive={fresh ? GREEN : FG} emissiveIntensity={fresh ? 0.35 : 0.12} transparent={menu < 1} opacity={menu} roughness={0.6} />
-            </mesh>
-          ) : null}
-        </group>
-        {/* a new menu built by the database, rising into the cache */}
-        {menuNew >= 0 && menuNew < 1 ? (
-          <mesh position={[riseX, riseY, 0]}>
-            <boxGeometry args={[1.65, 1.35, 0.1]} />
-            <meshStandardMaterial color="#d9d4ca" emissive={GREEN} emissiveIntensity={0.35} transparent opacity={Math.min(1, menuNew * 4)} roughness={0.6} />
-          </mesh>
-        ) : null}
-        {/* the database and its 20 connection slots */}
-        <Db3 x={DX} r={DR} seg={DSEG} glow={dbGlow > 0 ? RED : LIGHT} glowAmount={0.1 + 0.25 * dbGlow} />
-        {slots.map((s, i) => (
-          <mesh key={i} position={[s.x, DTOP + 0.1, s.z]}>
-            <boxGeometry args={[0.21, 0.16, 0.21]} />
-            <meshStandardMaterial color={s.on ? "#7a2c30" : "#4a515b"} emissive={s.on ? RED : LIGHT} emissiveIntensity={s.on ? 0.6 : 0.08} roughness={0.5} />
-          </mesh>
+        <pointLight position={[2, 6, 8]} intensity={30} distance={24} color="#ffffff" />
+        {/* the phone: bezel, screen, the red cross, two lines of an error message */}
+        <RBox p={[PX, 1.75, 0]} s={[1.9, 3.5, 0.24]} r={0.2} color="#7a2c30" glow={0.5} />
+        <RBox p={[PX, 1.75, 0.1]} s={[1.72, 3.32, 0.08]} r={0.14} color="#101215" glow={0.05} />
+        <Glow p={[PX, 2.25, 0.18]} s={[1.0, 0.17, 0.08]} color={RED} rot={Math.PI / 4} />
+        <Glow p={[PX, 2.25, 0.18]} s={[1.0, 0.17, 0.08]} color={RED} rot={-Math.PI / 4} />
+        <Glow p={[PX, 1.3, 0.16]} s={[0.95, 0.09, 0.04]} color="#4a515b" glow={0.3} />
+        <Glow p={[PX, 1.08, 0.16]} s={[0.62, 0.09, 0.04]} color="#4a515b" glow={0.3} />
+        {/* the cache: a slab with an empty slot */}
+        <RBox p={[BX, CY, 0]} s={[2.7, 1.55, 0.5]} r={0.1} color="#2a2f36" glow={0.12} />
+        <lineSegments geometry={slot} position={[BX + 0.55, CY - 0.1, 0.28]}>
+          <lineBasicMaterial color={RED} />
+        </lineSegments>
+        <Glow p={[BX, CY + 0.79, 0]} s={[2.7, 0.05, 0.5]} color={RED} glow={0.9} />
+        {/* the database: a slab with 20 connection blocks, all busy */}
+        <RBox p={[BX, DY, 0]} s={[2.7, 1.55, 0.5]} r={0.1} color="#2a2f36" glow={0.12} />
+        <Glow p={[BX, DY + 0.79, 0]} s={[2.7, 0.05, 0.5]} color={RED} glow={0.9} />
+        {Array.from({ length: DB_SLOTS }, (_, i) => (
+          <Glow key={i} p={[BX - 1.08 + (i % 10) * 0.24, DY - 0.05 - Math.floor(i / 10) * 0.42, 0.3]} s={[0.17, 0.3, 0.12]} color={RED} glow={0.75} />
         ))}
-        {/* requests walking to the database */}
-        {walkers.map((w, i) => {
-          const p = interpolate(frame, [w.at, w.at + WALK], [0, 1], clamp);
-          if (frame < w.at - 2) return null;
-          const q = sine(p);
-          const out = interpolate(frame, [w.at + WALK + 6, w.at + WALK + 18], [1, 0], clamp);
-          const x = START[0] + (END[0] - START[0]) * q + ((i % 3) - 1) * 0.35;
-          const z = START[1] + (END[1] - START[1]) * q + ((i % 2) - 0.5) * 0.4;
-          const color = w.fail && p >= 1 ? RED : LIGHT;
-          return <Person key={i} x={x} z={z} color={color} opacity={Math.min(1, (frame - w.at + 2) / 8) * out} />;
-        })}
+        {/* wires */}
+        <Glow p={[(PX + 0.95 + BX - 1.35) / 2, CY, 0]} s={[BX - 1.35 - PX - 0.95, 0.06, 0.06]} color={LIGHT} glow={0.3} />
+        <Glow p={[BX, (CY + DY) / 2, 0]} s={[0.06, CY - DY - 1.55, 0.06]} color={RED} glow={0.8} />
       </Canvas>
-      {/* names, always in the same place */}
-      <div style={{ ...T.name, position: "absolute", left: cacheFoot.x - 200, top: cacheFoot.y + 22, width: 400, textAlign: "center", color: menu < 0.5 && menuNew < 0 ? RED : FG }}>
-        {menu < 0.5 && menuNew < 0 ? "cache · empty" : "cache"}
+      <div style={{ position: "absolute", left: cacheName.x, top: cacheName.y - 6, fontFamily: MONO, fontWeight: 800, fontSize: 30, color: RED, textShadow: "0 4px 18px #000" }}>cache · empty</div>
+      <div style={{ position: "absolute", left: dbName.x, top: dbName.y - 6, fontFamily: MONO, fontWeight: 800, fontSize: 30, color: FG, textShadow: "0 4px 18px #000" }}>
+        database <span style={{ color: RED }}>{DB_SLOTS}/{DB_SLOTS}</span>
       </div>
-      <div style={{ ...T.name, position: "absolute", left: dbFoot.x - 200, top: dbFoot.y + 10, width: 400, textAlign: "center", color: dbGlow > 0.5 ? RED : FG }}>database</div>
-      {menu > 0.5 ? <div style={{ ...T.note, position: "absolute", left: cardLabel.x - 100, top: cardLabel.y - 22, width: 200, textAlign: "center", color: "#2a2f36", fontWeight: 800, fontSize: 34, opacity: menu }}>menu</div> : null}
     </>
   );
 };
-

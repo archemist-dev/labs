@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { BG, FG, GOLD, LIGHT, MONO, MUTED, RED, SANS } from "../../theme";
 import { CacheBox, DB_SLOTS, DbBox, Logo, Phone } from "./Short1";
-import { Stage } from "./Stage3D";
+import { Cover3D } from "./Stage3D";
 import data from "./data.json";
 
 // Covers for week 8 "Who pays the refill" (2D and 3D, CLAUDE.md 2026-12-06). Key content inside the centre 4:5 area
@@ -50,13 +50,14 @@ export const Thumbnail: React.FC = () => (
   </AbsoluteFill>
 );
 
-/** 3D: the Short's own stage held still at the stampede: the cache empty, requests walking in, every slot busy. */
+/** 3D: the same three objects as the video, modelled: the phone that can't load the menu, the empty cache, the
+ *  database with every connection busy. */
 export const Thumbnail3D: React.FC = () => (
   <AbsoluteFill style={{ background: BG }}>
-    <AbsoluteFill style={{ transform: "translateY(110px)" }}>
-      <Stage menu={0} busy={DB_SLOTS} dbGlow={1} walkers={Array.from({ length: 9 }, (_, i) => ({ at: -12 - i * 4 }))} />
+    <AbsoluteFill style={{ transform: "translateY(0px)" }}>
+      <Cover3D />
     </AbsoluteFill>
     <Words />
-    <Footer top={1440} />
+    <Footer top={1424} />
   </AbsoluteFill>
 );
