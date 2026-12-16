@@ -132,11 +132,11 @@ export const DbBox: React.FC<{ busy: number; bad?: boolean }> = ({ busy, bad }) 
 /** Requests every `gap` frames from `from`, `n` of them. */
 const stream = (from: number, n: number, gap: number, to: "cache" | "db", fail = false): Req[] => Array.from({ length: n }, (_, i) => ({ at: from + i * gap, to, fail }));
 
-type StageProps = { phone: PhoneState; newPrice?: number; cache: CacheState; swap?: number; busy: number; dbBad?: boolean; reqs?: Req[]; incoming?: { p: number; from: "db" | "edit" } };
+type StageProps = { phone: PhoneState; newPrice?: number; cache: CacheState; swap?: number; busy: number; dbBad?: boolean; reqs?: Req[]; incoming?: { p: number; from: "db" | "edit" }; drain?: number; pop?: number };
 
 /** The stage is 3D since v4; the flat Phone, CacheBox and DbBox above stay for the 2D cover. */
-const Stage: React.FC<StageProps> = ({ phone, newPrice = 0, cache, swap, busy, dbBad, reqs = [], incoming }) => (
-  <Stage3 phone={phone} newPrice={newPrice > 0.5} cache={cache} swap={swap} busy={busy} dbBad={dbBad} reqs={reqs} incoming={incoming} />
+const Stage: React.FC<StageProps> = ({ phone, newPrice = 0, cache, swap, busy, dbBad, reqs = [], incoming, drain, pop }) => (
+  <Stage3 phone={phone} newPrice={newPrice > 0.5} cache={cache} swap={swap} busy={busy} dbBad={dbBad} reqs={reqs} incoming={incoming} drain={drain} pop={pop} />
 );
 
 // ---- band pieces: one number or one short label per idea ----------------------------------------------------------------
@@ -179,13 +179,13 @@ const Hook: React.FC = () => {
   const n = useCue("n", 40);
   const failed = useCue("failed", 110);
   const emptied = frame >= edit + 6;
-  const busy = Math.round(DB_SLOTS * interpolate(frame, [edit + 6 + 2 * LEG, n + 30], [0, 1], clamp));
+  const busy = DB_SLOTS * interpolate(frame, [edit + 6 + 2 * LEG, n + 30], [0, 1], clamp); // a fraction: the lights ramp up
   const count = frame >= n ? REBUILDS : Math.floor((REBUILDS * interpolate(frame, [n - 14, n], [0, 1], clamp)) / 5) * 5;
   const phone: PhoneState = frame >= failed ? "failed" : emptied ? "loading" : "menu";
   const showFailed = fade(frame, failed - 4, 8);
   return (
     <>
-      <Stage phone={phone} cache={emptied ? "empty" : "full"} busy={busy} dbBad={busy >= DB_SLOTS} reqs={[{ at: -8, to: "cache" }, ...stream(edit + 6, 16, 6, "db"), ...stream(n + 34, 8, 9, "cache", true)]} />
+      <Stage phone={phone} cache={emptied ? "empty" : "full"} busy={busy} dbBad={busy >= DB_SLOTS} drain={interpolate(frame, [edit + 6, edit + 18], [0, 1], clamp)} pop={interpolate(frame, [failed, failed + 9], [0, 1], clamp)} reqs={[{ at: -8, to: "cache" }, ...stream(edit + 6, 16, 6, "db"), ...stream(n + 34, 8, 9, "cache", true)]} />
       <Title text="One price edit" />
       <div style={{ opacity: 1 - fade(frame, n - 18, 8) }}>
         <PriceEdit at={edit} top={BAND + 20} />
@@ -245,7 +245,7 @@ const Delete: React.FC = () => {
   const phone: PhoneState = frame >= back ? "menu" : frame >= builds ? "loading" : "menu";
   return (
     <>
-      <Stage phone={phone} newPrice={frame >= back ? 1 : 0} cache={cache} busy={frame >= builds + 2 * LEG && frame < back ? 1 : 0} reqs={[{ at: builds, to: "db" }]} incoming={{ p: rise, from: "db" }} />
+      <Stage phone={phone} newPrice={frame >= back ? 1 : 0} cache={cache} busy={frame >= builds + 2 * LEG && frame < back ? 1 : 0} reqs={[{ at: builds, to: "db" }]} incoming={{ p: rise, from: "db" }} drain={interpolate(frame, [del, del + 12], [0, 1], clamp)} />
       <Title text="Delete on edit" />
       <PriceEdit at={del - 10} top={BAND + 10} />
       <div style={{ opacity: fade(frame, builds - 4, 8) }}>
@@ -264,7 +264,7 @@ const Stampede: React.FC = () => {
   const rps = useCue("rps", 10);
   const third = useCue("third", 60);
   const again = useCue("again", 160);
-  const busy = Math.round(DB_SLOTS * interpolate(frame, [rps + 2 * LEG, again + 30], [0.05, 1], clamp));
+  const busy = DB_SLOTS * interpolate(frame, [rps + 2 * LEG, again + 30], [0.05, 1], clamp);
   const ring = 2 * Math.PI * 30;
   const tp = interpolate(frame, [third - 4, third + 26], [0, 1], clamp);
   const count = frame >= again + 24 ? REBUILDS : Math.floor((REBUILDS * interpolate(frame, [again - 6, again + 24], [0, 1], clamp)) / 5) * 5;
@@ -298,7 +298,7 @@ const Pool: React.FC = () => {
   const busy = useCue("busy", 60);
   return (
     <>
-      <Stage phone={frame >= busy + 20 ? "failed" : "loading"} cache="empty" busy={DB_SLOTS} dbBad reqs={stream(0, 14, 9, "cache", true)} />
+      <Stage phone={frame >= busy + 20 ? "failed" : "loading"} cache="empty" busy={DB_SLOTS} dbBad pop={interpolate(frame, [busy + 20, busy + 29], [0, 1], clamp)} reqs={stream(0, 14, 9, "cache", true)} />
       <Title text="In my test" />
       <Big top={BAND - 10} at={pool} n={`${DB_SLOTS}/${DB_SLOTS}`} label="busy" color={RED} />
       <div style={{ ...T.label, position: "absolute", left: L, top: BAND + 150, color: FG, opacity: fade(frame, busy + 14) }}>
