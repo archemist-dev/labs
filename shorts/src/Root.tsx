@@ -72,6 +72,8 @@ import { L01_SCENES, L01_TOTAL, LongFull as L01Full } from "./long/01-payload";
 import { L08_SCENES, L08_TOTAL, LongFull as L08Full } from "./long/08-table-bloat";
 import { L07_SCENES, L07_TOTAL, LongFull as L07Full } from "./long/07-saga";
 import { L04_SCENES, L04_TOTAL, LongFull as L04Full } from "./long/04-response-time";
+import { L10_SCENES, L10_TOTAL, LongFull as L10Full } from "./long/10-python-runtimes";
+import { ThumbLoop as L10ThumbLoop, ThumbNumbers as L10ThumbNumbers, ThumbStakes as L10ThumbStakes, TH as L10TH, TW as L10TW } from "./long/10-python-runtimes/Thumb";
 import { ThumbLog as L04ThumbLog, ThumbSetup as L04ThumbSetup, ThumbTail as L04ThumbTail, TH as L04TH, TW as L04TW } from "./long/04-response-time/Thumb";
 import { Thumb as L07Thumb, ThumbQuestion as L07ThumbC, ThumbStakes as L07ThumbB, TW as L07TW, TH as L07TH } from "./long/07-saga/Thumb";
 import { Thumb3D as L07Thumb3D, ThumbQuestion3D as L07ThumbC3D, ThumbStakes3D as L07ThumbB3D } from "./long/07-saga/Thumb3D";
@@ -141,12 +143,19 @@ export const Root: React.FC = () => (
     {L07_SCENES.map((c) => (
       <Composition key={c.id} id={c.id} component={c.component} width={LW} height={LH} fps={FPS} durationInFrames={c.frames} />
     ))}
+    {L10_SCENES.map((c) => (
+      <Composition key={c.id} id={c.id} component={c.component} width={LW} height={LH} fps={FPS} durationInFrames={c.frames} />
+    ))}
     {L04_SCENES.map((c) => (
       <Composition key={c.id} id={c.id} component={c.component} width={LW} height={LH} fps={FPS} durationInFrames={c.frames} />
     ))}
     <Still id="long-04-thumb-log" component={L04ThumbLog} width={L04TW} height={L04TH} />
     <Still id="long-04-thumb-tail" component={L04ThumbTail} width={L04TW} height={L04TH} />
     <Still id="long-04-thumb-setup" component={L04ThumbSetup} width={L04TW} height={L04TH} />
+    <Still id="long-10-thumb-numbers" component={L10ThumbNumbers} width={L10TW} height={L10TH} />
+    <Still id="long-10-thumb-stakes" component={L10ThumbStakes} width={L10TW} height={L10TH} />
+    <Still id="long-10-thumb-loop" component={L10ThumbLoop} width={L10TW} height={L10TH} />
+    <Composition id="long-10-full" component={L10Full} width={LW} height={LH} fps={FPS} durationInFrames={L10_TOTAL} />
     <Composition id="long-04-full" component={L04Full} width={LW} height={LH} fps={FPS} durationInFrames={L04_TOTAL} />
     <Composition id="long-07-full" component={L07Full} width={LW} height={LH} fps={FPS} durationInFrames={L07_TOTAL} />
     <Still id="long-07-thumb" component={L07Thumb} width={L07TW} height={L07TH} />
