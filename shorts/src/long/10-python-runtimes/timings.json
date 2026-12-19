@@ -1,0 +1,8307 @@
+{
+ "01": {
+  "audio": "audio/long-10-s01-en.wav",
+  "seconds": 19.68,
+  "frames": 621,
+  "words": [
+   {
+    "w": "Python",
+    "start": 0.0,
+    "end": 0.44
+   },
+   {
+    "w": "is",
+    "start": 0.44,
+    "end": 0.66
+   },
+   {
+    "w": "slow,",
+    "start": 0.66,
+    "end": 1.08
+   },
+   {
+    "w": "so",
+    "start": 1.5,
+    "end": 1.76
+   },
+   {
+    "w": "the",
+    "start": 1.76,
+    "end": 1.98
+   },
+   {
+    "w": "hot",
+    "start": 1.98,
+    "end": 2.16
+   },
+   {
+    "w": "path",
+    "start": 2.16,
+    "end": 2.44
+   },
+   {
+    "w": "gets",
+    "start": 2.44,
+    "end": 2.74
+   },
+   {
+    "w": "rewritten",
+    "start": 2.74,
+    "end": 3.14
+   },
+   {
+    "w": "in",
+    "start": 3.14,
+    "end": 3.38
+   },
+   {
+    "w": "Rust.",
+    "start": 3.38,
+    "end": 3.68
+   },
+   {
+    "w": "In",
+    "start": 4.24,
+    "end": 4.38
+   },
+   {
+    "w": "my",
+    "start": 4.38,
+    "end": 4.56
+   },
+   {
+    "w": "test,",
+    "start": 4.56,
+    "end": 5.0
+   },
+   {
+    "w": "that",
+    "start": 5.32,
+    "end": 5.44
+   },
+   {
+    "w": "Rust",
+    "start": 5.44,
+    "end": 5.78
+   },
+   {
+    "w": "function",
+    "start": 5.78,
+    "end": 6.14
+   },
+   {
+    "w": "ran",
+    "start": 6.14,
+    "end": 6.4
+   },
+   {
+    "w": "the",
+    "start": 6.4,
+    "end": 6.56
+   },
+   {
+    "w": "job",
+    "start": 6.56,
+    "end": 6.76
+   },
+   {
+    "w": "23",
+    "start": 6.76,
+    "end": 7.34
+   },
+   {
+    "w": "times",
+    "start": 7.34,
+    "end": 7.72
+   },
+   {
+    "w": "faster.",
+    "start": 7.72,
+    "end": 8.3
+   },
+   {
+    "w": "The",
+    "start": 8.66,
+    "end": 8.82
+   },
+   {
+    "w": "same",
+    "start": 8.82,
+    "end": 9.08
+   },
+   {
+    "w": "function",
+    "start": 9.08,
+    "end": 9.44
+   },
+   {
+    "w": "compiled",
+    "start": 9.44,
+    "end": 9.9
+   },
+   {
+    "w": "with",
+    "start": 9.9,
+    "end": 10.12
+   },
+   {
+    "w": "Cython",
+    "start": 10.12,
+    "end": 10.62
+   },
+   {
+    "w": "ran",
+    "start": 10.62,
+    "end": 10.92
+   },
+   {
+    "w": "it",
+    "start": 10.92,
+    "end": 11.1
+   },
+   {
+    "w": "28",
+    "start": 11.1,
+    "end": 11.58
+   },
+   {
+    "w": "times",
+    "start": 11.58,
+    "end": 12.08
+   },
+   {
+    "w": "faster,",
+    "start": 12.08,
+    "end": 12.58
+   },
+   {
+    "w": "and",
+    "start": 12.88,
+    "end": 13.08
+   },
+   {
+    "w": "plain",
+    "start": 13.08,
+    "end": 13.34
+   },
+   {
+    "w": "Python",
+    "start": 13.34,
+    "end": 13.76
+   },
+   {
+    "w": "on",
+    "start": 13.76,
+    "end": 13.96
+   },
+   {
+    "w": "another",
+    "start": 13.96,
+    "end": 14.24
+   },
+   {
+    "w": "runtime,",
+    "start": 14.24,
+    "end": 14.68
+   },
+   {
+    "w": "19.",
+    "start": 15.08,
+    "end": 15.5
+   },
+   {
+    "w": "I",
+    "start": 16.08,
+    "end": 16.26
+   },
+   {
+    "w": "ran",
+    "start": 16.26,
+    "end": 16.44
+   },
+   {
+    "w": "one",
+    "start": 16.44,
+    "end": 16.72
+   },
+   {
+    "w": "job",
+    "start": 16.72,
+    "end": 16.96
+   },
+   {
+    "w": "twelve",
+    "start": 16.96,
+    "end": 17.32
+   },
+   {
+    "w": "ways,",
+    "start": 17.32,
+    "end": 17.76
+   },
+   {
+    "w": "to",
+    "start": 18.02,
+    "end": 18.14
+   },
+   {
+    "w": "see",
+    "start": 18.14,
+    "end": 18.32
+   },
+   {
+    "w": "what",
+    "start": 18.32,
+    "end": 18.5
+   },
+   {
+    "w": "each",
+    "start": 18.5,
+    "end": 18.68
+   },
+   {
+    "w": "step",
+    "start": 18.68,
+    "end": 18.96
+   },
+   {
+    "w": "costs.",
+    "start": 18.96,
+    "end": 19.48
+   }
+  ]
+ },
+ "03": {
+  "audio": "audio/long-10-s03-en.wav",
+  "seconds": 34.24,
+  "frames": 1058,
+  "words": [
+   {
+    "w": "The",
+    "start": 0.0,
+    "end": 0.22
+   },
+   {
+    "w": "job",
+    "start": 0.22,
+    "end": 0.46
+   },
+   {
+    "w": "prices",
+    "start": 0.46,
+    "end": 0.85
+   },
+   {
+    "w": "one",
+    "start": 0.85,
+    "end": 1.25
+   },
+   {
+    "w": "hundred",
+    "start": 1.25,
+    "end": 1.65
+   },
+   {
+    "w": "thousand",
+    "start": 1.65,
+    "end": 2.04
+   },
+   {
+    "w": "orders.",
+    "start": 2.04,
+    "end": 2.5
+   },
+   {
+    "w": "Each",
+    "start": 3.04,
+    "end": 3.2
+   },
+   {
+    "w": "order",
+    "start": 3.2,
+    "end": 3.48
+   },
+   {
+    "w": "has",
+    "start": 3.48,
+    "end": 3.8
+   },
+   {
+    "w": "about",
+    "start": 3.8,
+    "end": 4.02
+   },
+   {
+    "w": "three",
+    "start": 4.02,
+    "end": 4.32
+   },
+   {
+    "w": "items,",
+    "start": 4.32,
+    "end": 4.86
+   },
+   {
+    "w": "a",
+    "start": 5.16,
+    "end": 5.38
+   },
+   {
+    "w": "promo",
+    "start": 5.38,
+    "end": 5.58
+   },
+   {
+    "w": "code,",
+    "start": 5.58,
+    "end": 6.0
+   },
+   {
+    "w": "a",
+    "start": 6.26,
+    "end": 6.44
+   },
+   {
+    "w": "delivery",
+    "start": 6.44,
+    "end": 6.74
+   },
+   {
+    "w": "fee",
+    "start": 6.74,
+    "end": 7.0
+   },
+   {
+    "w": "by",
+    "start": 7.0,
+    "end": 7.22
+   },
+   {
+    "w": "distance,",
+    "start": 7.22,
+    "end": 7.7
+   },
+   {
+    "w": "and",
+    "start": 7.7,
+    "end": 8.3
+   },
+   {
+    "w": "VAT.",
+    "start": 8.3,
+    "end": 8.76
+   },
+   {
+    "w": "For",
+    "start": 9.34,
+    "end": 9.46
+   },
+   {
+    "w": "the",
+    "start": 9.46,
+    "end": 9.64
+   },
+   {
+    "w": "fee,",
+    "start": 9.64,
+    "end": 9.9
+   },
+   {
+    "w": "the",
+    "start": 10.22,
+    "end": 10.36
+   },
+   {
+    "w": "code",
+    "start": 10.36,
+    "end": 10.56
+   },
+   {
+    "w": "finds",
+    "start": 10.56,
+    "end": 10.88
+   },
+   {
+    "w": "the",
+    "start": 10.88,
+    "end": 11.12
+   },
+   {
+    "w": "nearest",
+    "start": 11.12,
+    "end": 11.42
+   },
+   {
+    "w": "of",
+    "start": 11.42,
+    "end": 11.72
+   },
+   {
+    "w": "50",
+    "start": 11.72,
+    "end": 12.0
+   },
+   {
+    "w": "stores.",
+    "start": 12.0,
+    "end": 12.5
+   },
+   {
+    "w": "It",
+    "start": 12.9,
+    "end": 12.98
+   },
+   {
+    "w": "is",
+    "start": 12.98,
+    "end": 13.14
+   },
+   {
+    "w": "plain",
+    "start": 13.14,
+    "end": 13.38
+   },
+   {
+    "w": "Python:",
+    "start": 13.38,
+    "end": 13.78
+   },
+   {
+    "w": "loops,",
+    "start": 14.26,
+    "end": 14.5
+   },
+   {
+    "w": "dictionaries",
+    "start": 14.84,
+    "end": 15.34
+   },
+   {
+    "w": "and",
+    "start": 15.34,
+    "end": 15.68
+   },
+   {
+    "w": "some",
+    "start": 15.68,
+    "end": 15.94
+   },
+   {
+    "w": "trigonometry.",
+    "start": 15.94,
+    "end": 16.52
+   },
+   {
+    "w": "On",
+    "start": 16.98,
+    "end": 17.14
+   },
+   {
+    "w": "CPython",
+    "start": 17.14,
+    "end": 17.82
+   },
+   {
+    "w": "3.12,",
+    "start": 17.82,
+    "end": 18.82
+   },
+   {
+    "w": "the",
+    "start": 19.14,
+    "end": 19.36
+   },
+   {
+    "w": "standard",
+    "start": 19.36,
+    "end": 19.66
+   },
+   {
+    "w": "Python",
+    "start": 19.66,
+    "end": 20.02
+   },
+   {
+    "w": "that",
+    "start": 20.02,
+    "end": 20.26
+   },
+   {
+    "w": "most",
+    "start": 20.26,
+    "end": 20.5
+   },
+   {
+    "w": "services",
+    "start": 20.5,
+    "end": 20.86
+   },
+   {
+    "w": "run,",
+    "start": 20.86,
+    "end": 21.22
+   },
+   {
+    "w": "it",
+    "start": 21.58,
+    "end": 21.76
+   },
+   {
+    "w": "took",
+    "start": 21.76,
+    "end": 21.92
+   },
+   {
+    "w": "4",
+    "start": 21.92,
+    "end": 22.34
+   },
+   {
+    "w": "seconds.",
+    "start": 22.34,
+    "end": 22.82
+   },
+   {
+    "w": "The",
+    "start": 23.26,
+    "end": 23.44
+   },
+   {
+    "w": "server",
+    "start": 23.44,
+    "end": 23.7
+   },
+   {
+    "w": "is",
+    "start": 23.7,
+    "end": 23.9
+   },
+   {
+    "w": "a",
+    "start": 23.9,
+    "end": 24.12
+   },
+   {
+    "w": "small",
+    "start": 24.12,
+    "end": 24.38
+   },
+   {
+    "w": "cloud",
+    "start": 24.38,
+    "end": 24.7
+   },
+   {
+    "w": "machine",
+    "start": 24.7,
+    "end": 25.04
+   },
+   {
+    "w": "with",
+    "start": 25.04,
+    "end": 25.32
+   },
+   {
+    "w": "two",
+    "start": 25.32,
+    "end": 25.64
+   },
+   {
+    "w": "virtual",
+    "start": 25.64,
+    "end": 26.06
+   },
+   {
+    "w": "CPUs,",
+    "start": 26.06,
+    "end": 26.62
+   },
+   {
+    "w": "so",
+    "start": 27.06,
+    "end": 27.28
+   },
+   {
+    "w": "compare",
+    "start": 27.28,
+    "end": 27.7
+   },
+   {
+    "w": "the",
+    "start": 27.7,
+    "end": 27.94
+   },
+   {
+    "w": "ratios,",
+    "start": 27.94,
+    "end": 28.44
+   },
+   {
+    "w": "not",
+    "start": 28.62,
+    "end": 28.78
+   },
+   {
+    "w": "the",
+    "start": 28.78,
+    "end": 28.98
+   },
+   {
+    "w": "seconds.",
+    "start": 28.98,
+    "end": 29.4
+   },
+   {
+    "w": "Every",
+    "start": 29.4,
+    "end": 30.04
+   },
+   {
+    "w": "version",
+    "start": 30.04,
+    "end": 30.4
+   },
+   {
+    "w": "after",
+    "start": 30.4,
+    "end": 30.74
+   },
+   {
+    "w": "this",
+    "start": 30.74,
+    "end": 31.02
+   },
+   {
+    "w": "returns",
+    "start": 31.02,
+    "end": 31.4
+   },
+   {
+    "w": "the",
+    "start": 31.4,
+    "end": 31.66
+   },
+   {
+    "w": "same",
+    "start": 31.66,
+    "end": 31.94
+   },
+   {
+    "w": "totals.",
+    "start": 31.94,
+    "end": 32.46
+   },
+   {
+    "w": "I",
+    "start": 32.82,
+    "end": 32.92
+   },
+   {
+    "w": "checked",
+    "start": 32.92,
+    "end": 33.14
+   },
+   {
+    "w": "that",
+    "start": 33.14,
+    "end": 33.32
+   },
+   {
+    "w": "with",
+    "start": 33.32,
+    "end": 33.48
+   },
+   {
+    "w": "a",
+    "start": 33.48,
+    "end": 33.62
+   },
+   {
+    "w": "checksum.",
+    "start": 33.62,
+    "end": 34.04
+   }
+  ]
+ },
+ "04": {
+  "audio": "audio/long-10-s04-en.wav",
+  "seconds": 37.92,
+  "frames": 1168,
+  "words": [
+   {
+    "w": "The",
+    "start": 0.0,
+    "end": 0.22
+   },
+   {
+    "w": "cheapest",
+    "start": 0.22,
+    "end": 0.5
+   },
+   {
+    "w": "step",
+    "start": 0.5,
+    "end": 0.88
+   },
+   {
+    "w": "changes",
+    "start": 0.88,
+    "end": 1.4
+   },
+   {
+    "w": "no",
+    "start": 1.4,
+    "end": 1.72
+   },
+   {
+    "w": "code.",
+    "start": 1.72,
+    "end": 2.04
+   },
+   {
+    "w": "A",
+    "start": 2.54,
+    "end": 2.7
+   },
+   {
+    "w": "runtime",
+    "start": 2.7,
+    "end": 3.02
+   },
+   {
+    "w": "is",
+    "start": 3.02,
+    "end": 3.36
+   },
+   {
+    "w": "the",
+    "start": 3.36,
+    "end": 3.54
+   },
+   {
+    "w": "program",
+    "start": 3.54,
+    "end": 3.9
+   },
+   {
+    "w": "that",
+    "start": 3.9,
+    "end": 4.14
+   },
+   {
+    "w": "runs",
+    "start": 4.14,
+    "end": 4.4
+   },
+   {
+    "w": "your",
+    "start": 4.4,
+    "end": 4.66
+   },
+   {
+    "w": "Python,",
+    "start": 4.66,
+    "end": 5.06
+   },
+   {
+    "w": "and",
+    "start": 5.34,
+    "end": 5.64
+   },
+   {
+    "w": "you",
+    "start": 5.64,
+    "end": 5.76
+   },
+   {
+    "w": "can",
+    "start": 5.76,
+    "end": 5.94
+   },
+   {
+    "w": "swap",
+    "start": 5.94,
+    "end": 6.16
+   },
+   {
+    "w": "it.",
+    "start": 6.16,
+    "end": 6.48
+   },
+   {
+    "w": "First,",
+    "start": 6.82,
+    "end": 7.08
+   },
+   {
+    "w": "the",
+    "start": 7.36,
+    "end": 7.5
+   },
+   {
+    "w": "upgrade",
+    "start": 7.5,
+    "end": 7.82
+   },
+   {
+    "w": "to",
+    "start": 7.82,
+    "end": 8.08
+   },
+   {
+    "w": "Python",
+    "start": 8.08,
+    "end": 8.44
+   },
+   {
+    "w": "3.14.",
+    "start": 8.44,
+    "end": 9.46
+   },
+   {
+    "w": "The",
+    "start": 9.96,
+    "end": 10.16
+   },
+   {
+    "w": "job",
+    "start": 10.16,
+    "end": 10.34
+   },
+   {
+    "w": "took",
+    "start": 10.34,
+    "end": 10.58
+   },
+   {
+    "w": "4.1",
+    "start": 10.58,
+    "end": 11.4
+   },
+   {
+    "w": "seconds,",
+    "start": 11.4,
+    "end": 11.78
+   },
+   {
+    "w": "so",
+    "start": 11.96,
+    "end": 12.18
+   },
+   {
+    "w": "nothing",
+    "start": 12.18,
+    "end": 12.54
+   },
+   {
+    "w": "changed.",
+    "start": 12.54,
+    "end": 13.06
+   },
+   {
+    "w": "Then",
+    "start": 13.4,
+    "end": 13.64
+   },
+   {
+    "w": "I",
+    "start": 13.64,
+    "end": 13.86
+   },
+   {
+    "w": "turned",
+    "start": 13.86,
+    "end": 14.14
+   },
+   {
+    "w": "on",
+    "start": 14.14,
+    "end": 14.3
+   },
+   {
+    "w": "its",
+    "start": 14.3,
+    "end": 14.46
+   },
+   {
+    "w": "new",
+    "start": 14.46,
+    "end": 14.8
+   },
+   {
+    "w": "JIT.",
+    "start": 14.8,
+    "end": 15.12
+   },
+   {
+    "w": "A",
+    "start": 15.62,
+    "end": 15.76
+   },
+   {
+    "w": "JIT",
+    "start": 15.76,
+    "end": 16.02
+   },
+   {
+    "w": "is",
+    "start": 16.02,
+    "end": 16.2
+   },
+   {
+    "w": "a",
+    "start": 16.2,
+    "end": 16.36
+   },
+   {
+    "w": "compiler",
+    "start": 16.36,
+    "end": 16.8
+   },
+   {
+    "w": "that",
+    "start": 16.8,
+    "end": 17.04
+   },
+   {
+    "w": "turns",
+    "start": 17.04,
+    "end": 17.32
+   },
+   {
+    "w": "the",
+    "start": 17.32,
+    "end": 17.6
+   },
+   {
+    "w": "busiest",
+    "start": 17.6,
+    "end": 17.86
+   },
+   {
+    "w": "code",
+    "start": 17.86,
+    "end": 18.3
+   },
+   {
+    "w": "into",
+    "start": 18.3,
+    "end": 18.58
+   },
+   {
+    "w": "machine",
+    "start": 18.58,
+    "end": 18.96
+   },
+   {
+    "w": "code",
+    "start": 18.96,
+    "end": 19.34
+   },
+   {
+    "w": "while",
+    "start": 19.34,
+    "end": 19.66
+   },
+   {
+    "w": "the",
+    "start": 19.66,
+    "end": 19.86
+   },
+   {
+    "w": "program",
+    "start": 19.86,
+    "end": 20.2
+   },
+   {
+    "w": "runs.",
+    "start": 20.2,
+    "end": 20.66
+   },
+   {
+    "w": "It",
+    "start": 21.14,
+    "end": 21.34
+   },
+   {
+    "w": "made",
+    "start": 21.34,
+    "end": 21.52
+   },
+   {
+    "w": "the",
+    "start": 21.52,
+    "end": 21.68
+   },
+   {
+    "w": "job",
+    "start": 21.68,
+    "end": 21.88
+   },
+   {
+    "w": "1.1",
+    "start": 21.88,
+    "end": 22.8
+   },
+   {
+    "w": "times",
+    "start": 22.8,
+    "end": 23.14
+   },
+   {
+    "w": "faster.",
+    "start": 23.14,
+    "end": 23.72
+   },
+   {
+    "w": "Then",
+    "start": 23.72,
+    "end": 24.24
+   },
+   {
+    "w": "I",
+    "start": 24.24,
+    "end": 24.48
+   },
+   {
+    "w": "switched",
+    "start": 24.48,
+    "end": 24.74
+   },
+   {
+    "w": "to",
+    "start": 24.74,
+    "end": 25.0
+   },
+   {
+    "w": "PyPy,",
+    "start": 25.0,
+    "end": 25.52
+   },
+   {
+    "w": "a",
+    "start": 25.84,
+    "end": 26.04
+   },
+   {
+    "w": "different",
+    "start": 26.04,
+    "end": 26.32
+   },
+   {
+    "w": "Python",
+    "start": 26.32,
+    "end": 26.74
+   },
+   {
+    "w": "runtime,",
+    "start": 26.74,
+    "end": 27.24
+   },
+   {
+    "w": "built",
+    "start": 27.48,
+    "end": 27.64
+   },
+   {
+    "w": "around",
+    "start": 27.64,
+    "end": 27.94
+   },
+   {
+    "w": "a",
+    "start": 27.94,
+    "end": 28.14
+   },
+   {
+    "w": "JIT",
+    "start": 28.14,
+    "end": 28.34
+   },
+   {
+    "w": "that",
+    "start": 28.34,
+    "end": 28.5
+   },
+   {
+    "w": "has",
+    "start": 28.5,
+    "end": 28.64
+   },
+   {
+    "w": "been",
+    "start": 28.64,
+    "end": 28.8
+   },
+   {
+    "w": "tuned",
+    "start": 28.8,
+    "end": 29.12
+   },
+   {
+    "w": "for",
+    "start": 29.12,
+    "end": 29.34
+   },
+   {
+    "w": "many",
+    "start": 29.34,
+    "end": 29.64
+   },
+   {
+    "w": "years.",
+    "start": 29.64,
+    "end": 30.14
+   },
+   {
+    "w": "The",
+    "start": 30.54,
+    "end": 30.72
+   },
+   {
+    "w": "same",
+    "start": 30.72,
+    "end": 30.98
+   },
+   {
+    "w": "file",
+    "start": 30.98,
+    "end": 31.38
+   },
+   {
+    "w": "ran",
+    "start": 31.38,
+    "end": 31.6
+   },
+   {
+    "w": "in",
+    "start": 31.6,
+    "end": 31.9
+   },
+   {
+    "w": "0.6",
+    "start": 31.9,
+    "end": 32.86
+   },
+   {
+    "w": "seconds.",
+    "start": 32.86,
+    "end": 33.34
+   },
+   {
+    "w": "That",
+    "start": 33.72,
+    "end": 33.82
+   },
+   {
+    "w": "is",
+    "start": 33.82,
+    "end": 33.98
+   },
+   {
+    "w": "6.6",
+    "start": 33.98,
+    "end": 34.9
+   },
+   {
+    "w": "times",
+    "start": 34.9,
+    "end": 35.14
+   },
+   {
+    "w": "faster,",
+    "start": 35.14,
+    "end": 35.74
+   },
+   {
+    "w": "and",
+    "start": 35.96,
+    "end": 36.1
+   },
+   {
+    "w": "not",
+    "start": 36.1,
+    "end": 36.24
+   },
+   {
+    "w": "one",
+    "start": 36.24,
+    "end": 36.6
+   },
+   {
+    "w": "character",
+    "start": 36.6,
+    "end": 37.06
+   },
+   {
+    "w": "was",
+    "start": 37.06,
+    "end": 37.24
+   },
+   {
+    "w": "changed.",
+    "start": 37.24,
+    "end": 37.72
+   }
+  ]
+ },
+ "05": {
+  "audio": "audio/long-10-s05-en.wav",
+  "seconds": 79.2,
+  "frames": 2406,
+  "words": [
+   {
+    "w": "The",
+    "start": 0.0,
+    "end": 0.2
+   },
+   {
+    "w": "first",
+    "start": 0.2,
+    "end": 0.48
+   },
+   {
+    "w": "version",
+    "start": 0.48,
+    "end": 0.86
+   },
+   {
+    "w": "had",
+    "start": 0.86,
+    "end": 1.08
+   },
+   {
+    "w": "a",
+    "start": 1.08,
+    "end": 1.28
+   },
+   {
+    "w": "common",
+    "start": 1.28,
+    "end": 1.56
+   },
+   {
+    "w": "problem.",
+    "start": 1.56,
+    "end": 2.02
+   },
+   {
+    "w": "For",
+    "start": 2.6,
+    "end": 2.74
+   },
+   {
+    "w": "every",
+    "start": 2.74,
+    "end": 3.12
+   },
+   {
+    "w": "order,",
+    "start": 3.12,
+    "end": 3.48
+   },
+   {
+    "w": "it",
+    "start": 3.8,
+    "end": 3.86
+   },
+   {
+    "w": "computed",
+    "start": 3.86,
+    "end": 4.26
+   },
+   {
+    "w": "the",
+    "start": 4.26,
+    "end": 4.6
+   },
+   {
+    "w": "full",
+    "start": 4.6,
+    "end": 4.78
+   },
+   {
+    "w": "distance",
+    "start": 4.78,
+    "end": 5.22
+   },
+   {
+    "w": "to",
+    "start": 5.22,
+    "end": 5.46
+   },
+   {
+    "w": "each",
+    "start": 5.46,
+    "end": 5.76
+   },
+   {
+    "w": "of",
+    "start": 5.76,
+    "end": 5.92
+   },
+   {
+    "w": "the",
+    "start": 5.92,
+    "end": 6.1
+   },
+   {
+    "w": "50",
+    "start": 6.1,
+    "end": 6.38
+   },
+   {
+    "w": "stores,",
+    "start": 6.38,
+    "end": 6.86
+   },
+   {
+    "w": "with",
+    "start": 7.02,
+    "end": 7.22
+   },
+   {
+    "w": "all",
+    "start": 7.22,
+    "end": 7.48
+   },
+   {
+    "w": "the",
+    "start": 7.48,
+    "end": 7.68
+   },
+   {
+    "w": "trigonometry,",
+    "start": 7.68,
+    "end": 8.24
+   },
+   {
+    "w": "and",
+    "start": 8.62,
+    "end": 8.88
+   },
+   {
+    "w": "then",
+    "start": 8.88,
+    "end": 9.12
+   },
+   {
+    "w": "kept",
+    "start": 9.12,
+    "end": 9.46
+   },
+   {
+    "w": "the",
+    "start": 9.46,
+    "end": 9.68
+   },
+   {
+    "w": "smallest.",
+    "start": 9.68,
+    "end": 10.04
+   },
+   {
+    "w": "The",
+    "start": 10.58,
+    "end": 10.72
+   },
+   {
+    "w": "fix",
+    "start": 10.72,
+    "end": 11.0
+   },
+   {
+    "w": "is",
+    "start": 11.0,
+    "end": 11.28
+   },
+   {
+    "w": "small.",
+    "start": 11.28,
+    "end": 11.72
+   },
+   {
+    "w": "Convert",
+    "start": 12.22,
+    "end": 12.48
+   },
+   {
+    "w": "the",
+    "start": 12.48,
+    "end": 12.72
+   },
+   {
+    "w": "store",
+    "start": 12.72,
+    "end": 12.96
+   },
+   {
+    "w": "coordinates",
+    "start": 12.96,
+    "end": 13.36
+   },
+   {
+    "w": "once,",
+    "start": 13.36,
+    "end": 13.82
+   },
+   {
+    "w": "before",
+    "start": 14.16,
+    "end": 14.42
+   },
+   {
+    "w": "the",
+    "start": 14.42,
+    "end": 14.66
+   },
+   {
+    "w": "loop.",
+    "start": 14.66,
+    "end": 14.9
+   },
+   {
+    "w": "Compare",
+    "start": 15.36,
+    "end": 15.64
+   },
+   {
+    "w": "the",
+    "start": 15.64,
+    "end": 15.86
+   },
+   {
+    "w": "stores",
+    "start": 15.86,
+    "end": 16.14
+   },
+   {
+    "w": "by",
+    "start": 16.14,
+    "end": 16.34
+   },
+   {
+    "w": "a",
+    "start": 16.34,
+    "end": 16.58
+   },
+   {
+    "w": "cheaper",
+    "start": 16.58,
+    "end": 16.82
+   },
+   {
+    "w": "middle",
+    "start": 16.82,
+    "end": 17.12
+   },
+   {
+    "w": "value",
+    "start": 17.12,
+    "end": 17.5
+   },
+   {
+    "w": "of",
+    "start": 17.5,
+    "end": 17.66
+   },
+   {
+    "w": "the",
+    "start": 17.66,
+    "end": 17.8
+   },
+   {
+    "w": "same",
+    "start": 17.8,
+    "end": 18.12
+   },
+   {
+    "w": "formula.",
+    "start": 18.12,
+    "end": 18.64
+   },
+   {
+    "w": "Then",
+    "start": 19.08,
+    "end": 19.28
+   },
+   {
+    "w": "compute",
+    "start": 19.28,
+    "end": 19.66
+   },
+   {
+    "w": "one",
+    "start": 19.66,
+    "end": 20.02
+   },
+   {
+    "w": "real",
+    "start": 20.02,
+    "end": 20.28
+   },
+   {
+    "w": "distance",
+    "start": 20.28,
+    "end": 20.62
+   },
+   {
+    "w": "per",
+    "start": 20.62,
+    "end": 20.88
+   },
+   {
+    "w": "order,",
+    "start": 20.88,
+    "end": 21.18
+   },
+   {
+    "w": "for",
+    "start": 21.36,
+    "end": 21.52
+   },
+   {
+    "w": "the",
+    "start": 21.52,
+    "end": 21.66
+   },
+   {
+    "w": "store",
+    "start": 21.66,
+    "end": 21.88
+   },
+   {
+    "w": "that",
+    "start": 21.88,
+    "end": 22.06
+   },
+   {
+    "w": "won.",
+    "start": 22.06,
+    "end": 22.28
+   },
+   {
+    "w": "The",
+    "start": 22.74,
+    "end": 22.9
+   },
+   {
+    "w": "totals",
+    "start": 22.9,
+    "end": 23.18
+   },
+   {
+    "w": "are",
+    "start": 23.18,
+    "end": 23.44
+   },
+   {
+    "w": "identical,",
+    "start": 23.44,
+    "end": 23.94
+   },
+   {
+    "w": "and",
+    "start": 24.28,
+    "end": 24.4
+   },
+   {
+    "w": "the",
+    "start": 24.4,
+    "end": 24.54
+   },
+   {
+    "w": "job",
+    "start": 24.54,
+    "end": 24.72
+   },
+   {
+    "w": "takes",
+    "start": 24.72,
+    "end": 25.06
+   },
+   {
+    "w": "2",
+    "start": 25.06,
+    "end": 25.32
+   },
+   {
+    "w": "seconds.",
+    "start": 25.32,
+    "end": 25.8
+   },
+   {
+    "w": "That",
+    "start": 25.8,
+    "end": 26.34
+   },
+   {
+    "w": "is",
+    "start": 26.34,
+    "end": 26.52
+   },
+   {
+    "w": "1.9",
+    "start": 26.52,
+    "end": 27.26
+   },
+   {
+    "w": "times",
+    "start": 27.26,
+    "end": 27.54
+   },
+   {
+    "w": "faster,",
+    "start": 27.54,
+    "end": 28.06
+   },
+   {
+    "w": "and",
+    "start": 28.16,
+    "end": 28.44
+   },
+   {
+    "w": "the",
+    "start": 28.44,
+    "end": 28.62
+   },
+   {
+    "w": "gain",
+    "start": 28.62,
+    "end": 28.78
+   },
+   {
+    "w": "carries",
+    "start": 28.78,
+    "end": 29.16
+   },
+   {
+    "w": "over",
+    "start": 29.16,
+    "end": 29.4
+   },
+   {
+    "w": "to",
+    "start": 29.4,
+    "end": 29.6
+   },
+   {
+    "w": "every",
+    "start": 29.6,
+    "end": 29.96
+   },
+   {
+    "w": "step",
+    "start": 29.96,
+    "end": 30.28
+   },
+   {
+    "w": "after",
+    "start": 30.28,
+    "end": 30.64
+   },
+   {
+    "w": "it.",
+    "start": 30.64,
+    "end": 30.92
+   },
+   {
+    "w": "Python's",
+    "start": 31.28,
+    "end": 31.7
+   },
+   {
+    "w": "own",
+    "start": 31.7,
+    "end": 31.96
+   },
+   {
+    "w": "JIT",
+    "start": 31.96,
+    "end": 32.18
+   },
+   {
+    "w": "added",
+    "start": 32.18,
+    "end": 32.5
+   },
+   {
+    "w": "nothing",
+    "start": 32.5,
+    "end": 32.9
+   },
+   {
+    "w": "on",
+    "start": 32.9,
+    "end": 33.14
+   },
+   {
+    "w": "the",
+    "start": 33.14,
+    "end": 33.28
+   },
+   {
+    "w": "fixed",
+    "start": 33.28,
+    "end": 33.5
+   },
+   {
+    "w": "loop.",
+    "start": 33.5,
+    "end": 33.78
+   },
+   {
+    "w": "With",
+    "start": 34.18,
+    "end": 34.32
+   },
+   {
+    "w": "the",
+    "start": 34.32,
+    "end": 34.46
+   },
+   {
+    "w": "loop",
+    "start": 34.46,
+    "end": 34.62
+   },
+   {
+    "w": "fixed,",
+    "start": 34.62,
+    "end": 35.06
+   },
+   {
+    "w": "you",
+    "start": 35.26,
+    "end": 35.4
+   },
+   {
+    "w": "can",
+    "start": 35.4,
+    "end": 35.56
+   },
+   {
+    "w": "also",
+    "start": 35.56,
+    "end": 35.84
+   },
+   {
+    "w": "compile",
+    "start": 35.84,
+    "end": 36.28
+   },
+   {
+    "w": "the",
+    "start": 36.28,
+    "end": 36.54
+   },
+   {
+    "w": "file,",
+    "start": 36.54,
+    "end": 36.82
+   },
+   {
+    "w": "without",
+    "start": 36.98,
+    "end": 37.22
+   },
+   {
+    "w": "changing",
+    "start": 37.22,
+    "end": 37.66
+   },
+   {
+    "w": "a",
+    "start": 37.66,
+    "end": 37.9
+   },
+   {
+    "w": "line.",
+    "start": 37.9,
+    "end": 38.14
+   },
+   {
+    "w": "mypyc",
+    "start": 38.66,
+    "end": 39.2
+   },
+   {
+    "w": "turns",
+    "start": 39.2,
+    "end": 39.56
+   },
+   {
+    "w": "Python",
+    "start": 39.56,
+    "end": 40.0
+   },
+   {
+    "w": "with",
+    "start": 40.0,
+    "end": 40.22
+   },
+   {
+    "w": "type",
+    "start": 40.22,
+    "end": 40.5
+   },
+   {
+    "w": "hints",
+    "start": 40.5,
+    "end": 40.72
+   },
+   {
+    "w": "into",
+    "start": 40.72,
+    "end": 41.02
+   },
+   {
+    "w": "a",
+    "start": 41.02,
+    "end": 41.22
+   },
+   {
+    "w": "compiled",
+    "start": 41.22,
+    "end": 41.66
+   },
+   {
+    "w": "module.",
+    "start": 41.66,
+    "end": 42.14
+   },
+   {
+    "w": "The",
+    "start": 42.58,
+    "end": 42.72
+   },
+   {
+    "w": "job",
+    "start": 42.72,
+    "end": 42.94
+   },
+   {
+    "w": "took",
+    "start": 42.94,
+    "end": 43.16
+   },
+   {
+    "w": "1.2",
+    "start": 43.16,
+    "end": 43.96
+   },
+   {
+    "w": "seconds,",
+    "start": 43.96,
+    "end": 44.42
+   },
+   {
+    "w": "3.4",
+    "start": 44.78,
+    "end": 45.44
+   },
+   {
+    "w": "times",
+    "start": 45.44,
+    "end": 45.74
+   },
+   {
+    "w": "faster",
+    "start": 45.74,
+    "end": 46.16
+   },
+   {
+    "w": "than",
+    "start": 46.16,
+    "end": 46.34
+   },
+   {
+    "w": "the",
+    "start": 46.34,
+    "end": 46.52
+   },
+   {
+    "w": "start.",
+    "start": 46.52,
+    "end": 46.8
+   },
+   {
+    "w": "Cython",
+    "start": 47.34,
+    "end": 47.58
+   },
+   {
+    "w": "is",
+    "start": 47.58,
+    "end": 47.84
+   },
+   {
+    "w": "the",
+    "start": 47.84,
+    "end": 48.04
+   },
+   {
+    "w": "older",
+    "start": 48.04,
+    "end": 48.32
+   },
+   {
+    "w": "tool",
+    "start": 48.32,
+    "end": 48.58
+   },
+   {
+    "w": "for",
+    "start": 48.58,
+    "end": 48.78
+   },
+   {
+    "w": "the",
+    "start": 48.78,
+    "end": 48.94
+   },
+   {
+    "w": "same",
+    "start": 48.94,
+    "end": 49.14
+   },
+   {
+    "w": "job.",
+    "start": 49.14,
+    "end": 49.56
+   },
+   {
+    "w": "Given",
+    "start": 49.96,
+    "end": 50.16
+   },
+   {
+    "w": "the",
+    "start": 50.16,
+    "end": 50.34
+   },
+   {
+    "w": "file",
+    "start": 50.34,
+    "end": 50.58
+   },
+   {
+    "w": "as",
+    "start": 50.58,
+    "end": 50.72
+   },
+   {
+    "w": "it",
+    "start": 50.72,
+    "end": 50.86
+   },
+   {
+    "w": "was,",
+    "start": 50.86,
+    "end": 51.22
+   },
+   {
+    "w": "it",
+    "start": 51.42,
+    "end": 51.54
+   },
+   {
+    "w": "reached",
+    "start": 51.54,
+    "end": 51.78
+   },
+   {
+    "w": "1.8",
+    "start": 51.78,
+    "end": 52.56
+   },
+   {
+    "w": "seconds.",
+    "start": 52.56,
+    "end": 53.06
+   },
+   {
+    "w": "Cython",
+    "start": 53.06,
+    "end": 53.8
+   },
+   {
+    "w": "is",
+    "start": 53.8,
+    "end": 53.98
+   },
+   {
+    "w": "built",
+    "start": 53.98,
+    "end": 54.2
+   },
+   {
+    "w": "to",
+    "start": 54.2,
+    "end": 54.38
+   },
+   {
+    "w": "be",
+    "start": 54.38,
+    "end": 54.54
+   },
+   {
+    "w": "used",
+    "start": 54.54,
+    "end": 54.74
+   },
+   {
+    "w": "with",
+    "start": 54.74,
+    "end": 54.92
+   },
+   {
+    "w": "its",
+    "start": 54.92,
+    "end": 55.04
+   },
+   {
+    "w": "own",
+    "start": 55.04,
+    "end": 55.28
+   },
+   {
+    "w": "types,",
+    "start": 55.28,
+    "end": 55.7
+   },
+   {
+    "w": "and",
+    "start": 55.96,
+    "end": 56.16
+   },
+   {
+    "w": "that",
+    "start": 56.16,
+    "end": 56.3
+   },
+   {
+    "w": "is",
+    "start": 56.3,
+    "end": 56.42
+   },
+   {
+    "w": "a",
+    "start": 56.42,
+    "end": 56.58
+   },
+   {
+    "w": "rewrite",
+    "start": 56.58,
+    "end": 56.88
+   },
+   {
+    "w": "of",
+    "start": 56.88,
+    "end": 57.06
+   },
+   {
+    "w": "the",
+    "start": 57.06,
+    "end": 57.2
+   },
+   {
+    "w": "function,",
+    "start": 57.2,
+    "end": 57.54
+   },
+   {
+    "w": "so",
+    "start": 57.78,
+    "end": 57.96
+   },
+   {
+    "w": "it",
+    "start": 57.96,
+    "end": 58.16
+   },
+   {
+    "w": "comes",
+    "start": 58.16,
+    "end": 58.34
+   },
+   {
+    "w": "in",
+    "start": 58.34,
+    "end": 58.48
+   },
+   {
+    "w": "the",
+    "start": 58.48,
+    "end": 58.6
+   },
+   {
+    "w": "next",
+    "start": 58.6,
+    "end": 58.76
+   },
+   {
+    "w": "step.",
+    "start": 58.76,
+    "end": 59.1
+   },
+   {
+    "w": "Then",
+    "start": 59.46,
+    "end": 59.6
+   },
+   {
+    "w": "the",
+    "start": 59.6,
+    "end": 59.8
+   },
+   {
+    "w": "runtime",
+    "start": 59.8,
+    "end": 60.08
+   },
+   {
+    "w": "again,",
+    "start": 60.08,
+    "end": 60.5
+   },
+   {
+    "w": "with",
+    "start": 60.7,
+    "end": 60.86
+   },
+   {
+    "w": "no",
+    "start": 60.86,
+    "end": 61.16
+   },
+   {
+    "w": "compile",
+    "start": 61.16,
+    "end": 61.54
+   },
+   {
+    "w": "step.",
+    "start": 61.54,
+    "end": 61.98
+   },
+   {
+    "w": "PyPy",
+    "start": 62.52,
+    "end": 62.9
+   },
+   {
+    "w": "ran",
+    "start": 62.9,
+    "end": 63.18
+   },
+   {
+    "w": "the",
+    "start": 63.18,
+    "end": 63.38
+   },
+   {
+    "w": "fixed",
+    "start": 63.38,
+    "end": 63.62
+   },
+   {
+    "w": "loop",
+    "start": 63.62,
+    "end": 63.84
+   },
+   {
+    "w": "in",
+    "start": 63.84,
+    "end": 64.1
+   },
+   {
+    "w": "0.2",
+    "start": 64.1,
+    "end": 64.98
+   },
+   {
+    "w": "seconds.",
+    "start": 64.98,
+    "end": 65.46
+   },
+   {
+    "w": "That",
+    "start": 65.8,
+    "end": 65.9
+   },
+   {
+    "w": "is",
+    "start": 65.9,
+    "end": 66.1
+   },
+   {
+    "w": "19",
+    "start": 66.1,
+    "end": 66.58
+   },
+   {
+    "w": "times",
+    "start": 66.58,
+    "end": 66.98
+   },
+   {
+    "w": "faster",
+    "start": 66.98,
+    "end": 67.4
+   },
+   {
+    "w": "than",
+    "start": 67.4,
+    "end": 67.6
+   },
+   {
+    "w": "the",
+    "start": 67.6,
+    "end": 67.74
+   },
+   {
+    "w": "start,",
+    "start": 67.74,
+    "end": 68.06
+   },
+   {
+    "w": "on",
+    "start": 68.16,
+    "end": 68.34
+   },
+   {
+    "w": "plain",
+    "start": 68.34,
+    "end": 68.68
+   },
+   {
+    "w": "Python.",
+    "start": 68.68,
+    "end": 69.12
+   },
+   {
+    "w": "A",
+    "start": 69.56,
+    "end": 69.64
+   },
+   {
+    "w": "JIT",
+    "start": 69.64,
+    "end": 69.84
+   },
+   {
+    "w": "needs",
+    "start": 69.84,
+    "end": 70.08
+   },
+   {
+    "w": "time",
+    "start": 70.08,
+    "end": 70.36
+   },
+   {
+    "w": "to",
+    "start": 70.36,
+    "end": 70.56
+   },
+   {
+    "w": "warm",
+    "start": 70.56,
+    "end": 70.72
+   },
+   {
+    "w": "up.",
+    "start": 70.72,
+    "end": 71.06
+   },
+   {
+    "w": "The",
+    "start": 71.46,
+    "end": 71.6
+   },
+   {
+    "w": "first",
+    "start": 71.6,
+    "end": 71.84
+   },
+   {
+    "w": "run",
+    "start": 71.84,
+    "end": 72.1
+   },
+   {
+    "w": "took",
+    "start": 72.1,
+    "end": 72.34
+   },
+   {
+    "w": "0.25",
+    "start": 72.34,
+    "end": 73.4
+   },
+   {
+    "w": "seconds,",
+    "start": 73.4,
+    "end": 73.9
+   },
+   {
+    "w": "and",
+    "start": 74.16,
+    "end": 74.28
+   },
+   {
+    "w": "the",
+    "start": 74.28,
+    "end": 74.42
+   },
+   {
+    "w": "later",
+    "start": 74.42,
+    "end": 74.64
+   },
+   {
+    "w": "ones",
+    "start": 74.64,
+    "end": 75.04
+   },
+   {
+    "w": "0.2.",
+    "start": 75.04,
+    "end": 75.82
+   },
+   {
+    "w": "So",
+    "start": 76.2,
+    "end": 76.5
+   },
+   {
+    "w": "a",
+    "start": 76.5,
+    "end": 76.72
+   },
+   {
+    "w": "script",
+    "start": 76.72,
+    "end": 76.94
+   },
+   {
+    "w": "that",
+    "start": 76.94,
+    "end": 77.1
+   },
+   {
+    "w": "lives",
+    "start": 77.1,
+    "end": 77.3
+   },
+   {
+    "w": "for",
+    "start": 77.3,
+    "end": 77.56
+   },
+   {
+    "w": "one",
+    "start": 77.56,
+    "end": 77.8
+   },
+   {
+    "w": "second",
+    "start": 77.8,
+    "end": 78.24
+   },
+   {
+    "w": "gains",
+    "start": 78.24,
+    "end": 78.6
+   },
+   {
+    "w": "less.",
+    "start": 78.6,
+    "end": 78.96
+   }
+  ]
+ },
+ "06": {
+  "audio": "audio/long-10-s06-en.wav",
+  "seconds": 93.2,
+  "frames": 2826,
+  "words": [
+   {
+    "w": "The",
+    "start": 0.0,
+    "end": 0.2
+   },
+   {
+    "w": "hot",
+    "start": 0.2,
+    "end": 0.42
+   },
+   {
+    "w": "path",
+    "start": 0.42,
+    "end": 0.72
+   },
+   {
+    "w": "is",
+    "start": 0.72,
+    "end": 1.0
+   },
+   {
+    "w": "the",
+    "start": 1.0,
+    "end": 1.18
+   },
+   {
+    "w": "code",
+    "start": 1.18,
+    "end": 1.44
+   },
+   {
+    "w": "where",
+    "start": 1.44,
+    "end": 1.66
+   },
+   {
+    "w": "most",
+    "start": 1.66,
+    "end": 1.94
+   },
+   {
+    "w": "of",
+    "start": 1.94,
+    "end": 2.16
+   },
+   {
+    "w": "the",
+    "start": 2.16,
+    "end": 2.28
+   },
+   {
+    "w": "time",
+    "start": 2.28,
+    "end": 2.48
+   },
+   {
+    "w": "goes.",
+    "start": 2.48,
+    "end": 2.92
+   },
+   {
+    "w": "The",
+    "start": 3.44,
+    "end": 3.54
+   },
+   {
+    "w": "next",
+    "start": 3.54,
+    "end": 3.74
+   },
+   {
+    "w": "step",
+    "start": 3.74,
+    "end": 4.04
+   },
+   {
+    "w": "rewrites",
+    "start": 4.04,
+    "end": 4.6
+   },
+   {
+    "w": "only",
+    "start": 4.6,
+    "end": 4.94
+   },
+   {
+    "w": "that:",
+    "start": 4.94,
+    "end": 5.32
+   },
+   {
+    "w": "one",
+    "start": 5.76,
+    "end": 6.0
+   },
+   {
+    "w": "function,",
+    "start": 6.0,
+    "end": 6.44
+   },
+   {
+    "w": "and",
+    "start": 6.44,
+    "end": 6.84
+   },
+   {
+    "w": "the",
+    "start": 6.84,
+    "end": 7.04
+   },
+   {
+    "w": "service",
+    "start": 7.04,
+    "end": 7.28
+   },
+   {
+    "w": "around",
+    "start": 7.28,
+    "end": 7.6
+   },
+   {
+    "w": "it",
+    "start": 7.6,
+    "end": 7.82
+   },
+   {
+    "w": "stays",
+    "start": 7.82,
+    "end": 8.14
+   },
+   {
+    "w": "as",
+    "start": 8.14,
+    "end": 8.4
+   },
+   {
+    "w": "it",
+    "start": 8.4,
+    "end": 8.56
+   },
+   {
+    "w": "is.",
+    "start": 8.56,
+    "end": 8.9
+   },
+   {
+    "w": "I",
+    "start": 9.46,
+    "end": 9.6
+   },
+   {
+    "w": "rewrote",
+    "start": 9.6,
+    "end": 9.9
+   },
+   {
+    "w": "it",
+    "start": 9.9,
+    "end": 10.16
+   },
+   {
+    "w": "three",
+    "start": 10.16,
+    "end": 10.42
+   },
+   {
+    "w": "ways.",
+    "start": 10.42,
+    "end": 10.88
+   },
+   {
+    "w": "First",
+    "start": 11.36,
+    "end": 11.64
+   },
+   {
+    "w": "with",
+    "start": 11.64,
+    "end": 11.92
+   },
+   {
+    "w": "numpy,",
+    "start": 11.92,
+    "end": 12.36
+   },
+   {
+    "w": "the",
+    "start": 12.72,
+    "end": 12.88
+   },
+   {
+    "w": "usual",
+    "start": 12.88,
+    "end": 13.2
+   },
+   {
+    "w": "first",
+    "start": 13.2,
+    "end": 13.52
+   },
+   {
+    "w": "tool",
+    "start": 13.52,
+    "end": 13.8
+   },
+   {
+    "w": "for",
+    "start": 13.8,
+    "end": 14.04
+   },
+   {
+    "w": "a",
+    "start": 14.04,
+    "end": 14.2
+   },
+   {
+    "w": "loop",
+    "start": 14.2,
+    "end": 14.32
+   },
+   {
+    "w": "over",
+    "start": 14.32,
+    "end": 14.58
+   },
+   {
+    "w": "numbers.",
+    "start": 14.58,
+    "end": 14.98
+   },
+   {
+    "w": "The",
+    "start": 15.48,
+    "end": 15.62
+   },
+   {
+    "w": "distances",
+    "start": 15.62,
+    "end": 16.06
+   },
+   {
+    "w": "for",
+    "start": 16.06,
+    "end": 16.32
+   },
+   {
+    "w": "all",
+    "start": 16.32,
+    "end": 16.6
+   },
+   {
+    "w": "orders",
+    "start": 16.6,
+    "end": 16.96
+   },
+   {
+    "w": "become",
+    "start": 16.96,
+    "end": 17.32
+   },
+   {
+    "w": "operations",
+    "start": 17.32,
+    "end": 17.92
+   },
+   {
+    "w": "on",
+    "start": 17.92,
+    "end": 18.22
+   },
+   {
+    "w": "whole",
+    "start": 18.22,
+    "end": 18.54
+   },
+   {
+    "w": "arrays.",
+    "start": 18.54,
+    "end": 18.98
+   },
+   {
+    "w": "The",
+    "start": 19.42,
+    "end": 19.62
+   },
+   {
+    "w": "job",
+    "start": 19.62,
+    "end": 19.82
+   },
+   {
+    "w": "ran",
+    "start": 19.82,
+    "end": 20.14
+   },
+   {
+    "w": "11",
+    "start": 20.14,
+    "end": 20.52
+   },
+   {
+    "w": "times",
+    "start": 20.52,
+    "end": 20.9
+   },
+   {
+    "w": "faster",
+    "start": 20.9,
+    "end": 21.34
+   },
+   {
+    "w": "than",
+    "start": 21.34,
+    "end": 21.54
+   },
+   {
+    "w": "the",
+    "start": 21.54,
+    "end": 21.72
+   },
+   {
+    "w": "start.",
+    "start": 21.72,
+    "end": 22.04
+   },
+   {
+    "w": "Then",
+    "start": 22.44,
+    "end": 22.74
+   },
+   {
+    "w": "in",
+    "start": 22.74,
+    "end": 23.1
+   },
+   {
+    "w": "Rust.",
+    "start": 23.1,
+    "end": 23.36
+   },
+   {
+    "w": "The",
+    "start": 23.78,
+    "end": 24.0
+   },
+   {
+    "w": "pricing",
+    "start": 24.0,
+    "end": 24.28
+   },
+   {
+    "w": "function",
+    "start": 24.28,
+    "end": 24.72
+   },
+   {
+    "w": "moves",
+    "start": 24.72,
+    "end": 25.02
+   },
+   {
+    "w": "to",
+    "start": 25.02,
+    "end": 25.2
+   },
+   {
+    "w": "a",
+    "start": 25.2,
+    "end": 25.4
+   },
+   {
+    "w": "Rust",
+    "start": 25.4,
+    "end": 25.56
+   },
+   {
+    "w": "module,",
+    "start": 25.56,
+    "end": 25.92
+   },
+   {
+    "w": "and",
+    "start": 25.92,
+    "end": 26.26
+   },
+   {
+    "w": "Python",
+    "start": 26.26,
+    "end": 26.6
+   },
+   {
+    "w": "imports",
+    "start": 26.6,
+    "end": 26.98
+   },
+   {
+    "w": "it",
+    "start": 26.98,
+    "end": 27.2
+   },
+   {
+    "w": "like",
+    "start": 27.2,
+    "end": 27.38
+   },
+   {
+    "w": "any",
+    "start": 27.38,
+    "end": 27.66
+   },
+   {
+    "w": "other",
+    "start": 27.66,
+    "end": 27.84
+   },
+   {
+    "w": "module.",
+    "start": 27.84,
+    "end": 28.26
+   },
+   {
+    "w": "PyO3",
+    "start": 28.26,
+    "end": 29.26
+   },
+   {
+    "w": "is",
+    "start": 29.26,
+    "end": 29.58
+   },
+   {
+    "w": "the",
+    "start": 29.58,
+    "end": 29.76
+   },
+   {
+    "w": "library",
+    "start": 29.76,
+    "end": 30.04
+   },
+   {
+    "w": "that",
+    "start": 30.04,
+    "end": 30.24
+   },
+   {
+    "w": "connects",
+    "start": 30.24,
+    "end": 30.56
+   },
+   {
+    "w": "the",
+    "start": 30.56,
+    "end": 30.78
+   },
+   {
+    "w": "two,",
+    "start": 30.78,
+    "end": 31.02
+   },
+   {
+    "w": "and",
+    "start": 31.02,
+    "end": 31.34
+   },
+   {
+    "w": "maturin",
+    "start": 31.34,
+    "end": 31.84
+   },
+   {
+    "w": "builds",
+    "start": 31.84,
+    "end": 32.18
+   },
+   {
+    "w": "the",
+    "start": 32.18,
+    "end": 32.36
+   },
+   {
+    "w": "module.",
+    "start": 32.36,
+    "end": 32.7
+   },
+   {
+    "w": "A",
+    "start": 33.14,
+    "end": 33.2
+   },
+   {
+    "w": "direct",
+    "start": 33.2,
+    "end": 33.52
+   },
+   {
+    "w": "port",
+    "start": 33.52,
+    "end": 33.84
+   },
+   {
+    "w": "of",
+    "start": 33.84,
+    "end": 34.0
+   },
+   {
+    "w": "the",
+    "start": 34.0,
+    "end": 34.14
+   },
+   {
+    "w": "first",
+    "start": 34.14,
+    "end": 34.42
+   },
+   {
+    "w": "version",
+    "start": 34.42,
+    "end": 34.82
+   },
+   {
+    "w": "took",
+    "start": 34.82,
+    "end": 35.1
+   },
+   {
+    "w": "0.26",
+    "start": 35.1,
+    "end": 36.32
+   },
+   {
+    "w": "seconds,",
+    "start": 36.32,
+    "end": 36.82
+   },
+   {
+    "w": "15",
+    "start": 37.18,
+    "end": 37.54
+   },
+   {
+    "w": "times",
+    "start": 37.54,
+    "end": 37.96
+   },
+   {
+    "w": "faster",
+    "start": 37.96,
+    "end": 38.4
+   },
+   {
+    "w": "than",
+    "start": 38.4,
+    "end": 38.58
+   },
+   {
+    "w": "the",
+    "start": 38.58,
+    "end": 38.78
+   },
+   {
+    "w": "start.",
+    "start": 38.78,
+    "end": 39.08
+   },
+   {
+    "w": "With",
+    "start": 39.48,
+    "end": 39.7
+   },
+   {
+    "w": "the",
+    "start": 39.7,
+    "end": 39.86
+   },
+   {
+    "w": "same",
+    "start": 39.86,
+    "end": 40.08
+   },
+   {
+    "w": "loop",
+    "start": 40.08,
+    "end": 40.32
+   },
+   {
+    "w": "fix,",
+    "start": 40.32,
+    "end": 40.6
+   },
+   {
+    "w": "it",
+    "start": 40.78,
+    "end": 40.88
+   },
+   {
+    "w": "took",
+    "start": 40.88,
+    "end": 41.08
+   },
+   {
+    "w": "0.17",
+    "start": 41.08,
+    "end": 42.24
+   },
+   {
+    "w": "seconds,",
+    "start": 42.24,
+    "end": 42.78
+   },
+   {
+    "w": "23",
+    "start": 43.06,
+    "end": 43.6
+   },
+   {
+    "w": "times",
+    "start": 43.6,
+    "end": 44.08
+   },
+   {
+    "w": "faster.",
+    "start": 44.08,
+    "end": 44.58
+   },
+   {
+    "w": "Then",
+    "start": 44.88,
+    "end": 45.18
+   },
+   {
+    "w": "with",
+    "start": 45.18,
+    "end": 45.44
+   },
+   {
+    "w": "Cython's",
+    "start": 45.44,
+    "end": 46.04
+   },
+   {
+    "w": "own",
+    "start": 46.04,
+    "end": 46.24
+   },
+   {
+    "w": "types.",
+    "start": 46.24,
+    "end": 46.66
+   },
+   {
+    "w": "Every",
+    "start": 47.12,
+    "end": 47.38
+   },
+   {
+    "w": "variable",
+    "start": 47.38,
+    "end": 47.8
+   },
+   {
+    "w": "in",
+    "start": 47.8,
+    "end": 47.98
+   },
+   {
+    "w": "the",
+    "start": 47.98,
+    "end": 48.14
+   },
+   {
+    "w": "loop",
+    "start": 48.14,
+    "end": 48.28
+   },
+   {
+    "w": "gets",
+    "start": 48.28,
+    "end": 48.54
+   },
+   {
+    "w": "a",
+    "start": 48.54,
+    "end": 48.76
+   },
+   {
+    "w": "C",
+    "start": 48.76,
+    "end": 48.94
+   },
+   {
+    "w": "type,",
+    "start": 48.94,
+    "end": 49.22
+   },
+   {
+    "w": "so",
+    "start": 49.28,
+    "end": 49.56
+   },
+   {
+    "w": "the",
+    "start": 49.56,
+    "end": 49.7
+   },
+   {
+    "w": "function",
+    "start": 49.7,
+    "end": 49.96
+   },
+   {
+    "w": "is",
+    "start": 49.96,
+    "end": 50.18
+   },
+   {
+    "w": "written",
+    "start": 50.18,
+    "end": 50.36
+   },
+   {
+    "w": "again",
+    "start": 50.36,
+    "end": 50.76
+   },
+   {
+    "w": "in",
+    "start": 50.76,
+    "end": 51.02
+   },
+   {
+    "w": "Cython's",
+    "start": 51.02,
+    "end": 51.58
+   },
+   {
+    "w": "dialect.",
+    "start": 51.58,
+    "end": 51.84
+   },
+   {
+    "w": "It",
+    "start": 52.38,
+    "end": 52.58
+   },
+   {
+    "w": "took",
+    "start": 52.58,
+    "end": 52.8
+   },
+   {
+    "w": "0.14",
+    "start": 52.8,
+    "end": 54.06
+   },
+   {
+    "w": "seconds.",
+    "start": 54.06,
+    "end": 54.66
+   },
+   {
+    "w": "That",
+    "start": 54.82,
+    "end": 55.0
+   },
+   {
+    "w": "is",
+    "start": 55.0,
+    "end": 55.2
+   },
+   {
+    "w": "28",
+    "start": 55.2,
+    "end": 55.8
+   },
+   {
+    "w": "times",
+    "start": 55.8,
+    "end": 56.22
+   },
+   {
+    "w": "faster",
+    "start": 56.22,
+    "end": 56.6
+   },
+   {
+    "w": "than",
+    "start": 56.6,
+    "end": 56.8
+   },
+   {
+    "w": "the",
+    "start": 56.8,
+    "end": 56.98
+   },
+   {
+    "w": "start,",
+    "start": 56.98,
+    "end": 57.3
+   },
+   {
+    "w": "and",
+    "start": 57.3,
+    "end": 57.62
+   },
+   {
+    "w": "ahead",
+    "start": 57.62,
+    "end": 57.96
+   },
+   {
+    "w": "of",
+    "start": 57.96,
+    "end": 58.14
+   },
+   {
+    "w": "the",
+    "start": 58.14,
+    "end": 58.3
+   },
+   {
+    "w": "Rust",
+    "start": 58.3,
+    "end": 58.44
+   },
+   {
+    "w": "function.",
+    "start": 58.44,
+    "end": 58.86
+   },
+   {
+    "w": "All",
+    "start": 59.22,
+    "end": 59.38
+   },
+   {
+    "w": "three",
+    "start": 59.38,
+    "end": 59.72
+   },
+   {
+    "w": "read",
+    "start": 59.72,
+    "end": 60.0
+   },
+   {
+    "w": "the",
+    "start": 60.0,
+    "end": 60.22
+   },
+   {
+    "w": "same",
+    "start": 60.22,
+    "end": 60.5
+   },
+   {
+    "w": "Python",
+    "start": 60.5,
+    "end": 60.88
+   },
+   {
+    "w": "dictionaries,",
+    "start": 60.88,
+    "end": 61.52
+   },
+   {
+    "w": "in",
+    "start": 61.52,
+    "end": 61.78
+   },
+   {
+    "w": "the",
+    "start": 61.78,
+    "end": 61.92
+   },
+   {
+    "w": "same",
+    "start": 61.92,
+    "end": 62.18
+   },
+   {
+    "w": "run.",
+    "start": 62.18,
+    "end": 62.42
+   },
+   {
+    "w": "For",
+    "start": 62.88,
+    "end": 63.02
+   },
+   {
+    "w": "numpy",
+    "start": 63.02,
+    "end": 63.4
+   },
+   {
+    "w": "that",
+    "start": 63.5,
+    "end": 63.68
+   },
+   {
+    "w": "means",
+    "start": 63.68,
+    "end": 63.9
+   },
+   {
+    "w": "copying",
+    "start": 63.9,
+    "end": 64.3
+   },
+   {
+    "w": "the",
+    "start": 64.3,
+    "end": 64.56
+   },
+   {
+    "w": "orders",
+    "start": 64.56,
+    "end": 64.76
+   },
+   {
+    "w": "into",
+    "start": 64.76,
+    "end": 65.06
+   },
+   {
+    "w": "arrays",
+    "start": 65.06,
+    "end": 65.42
+   },
+   {
+    "w": "first,",
+    "start": 65.42,
+    "end": 65.84
+   },
+   {
+    "w": "and",
+    "start": 65.96,
+    "end": 66.22
+   },
+   {
+    "w": "that",
+    "start": 66.22,
+    "end": 66.42
+   },
+   {
+    "w": "is",
+    "start": 66.42,
+    "end": 66.58
+   },
+   {
+    "w": "where",
+    "start": 66.58,
+    "end": 66.76
+   },
+   {
+    "w": "its",
+    "start": 66.76,
+    "end": 66.92
+   },
+   {
+    "w": "time",
+    "start": 66.92,
+    "end": 67.16
+   },
+   {
+    "w": "goes.",
+    "start": 67.16,
+    "end": 67.56
+   },
+   {
+    "w": "I",
+    "start": 68.02,
+    "end": 68.16
+   },
+   {
+    "w": "didn't",
+    "start": 68.16,
+    "end": 68.38
+   },
+   {
+    "w": "measure",
+    "start": 68.38,
+    "end": 68.62
+   },
+   {
+    "w": "why",
+    "start": 68.62,
+    "end": 68.92
+   },
+   {
+    "w": "the",
+    "start": 68.92,
+    "end": 69.2
+   },
+   {
+    "w": "Cython",
+    "start": 69.2,
+    "end": 69.48
+   },
+   {
+    "w": "function",
+    "start": 69.48,
+    "end": 69.82
+   },
+   {
+    "w": "is",
+    "start": 69.82,
+    "end": 70.04
+   },
+   {
+    "w": "faster",
+    "start": 70.04,
+    "end": 70.42
+   },
+   {
+    "w": "than",
+    "start": 70.42,
+    "end": 70.6
+   },
+   {
+    "w": "the",
+    "start": 70.6,
+    "end": 70.76
+   },
+   {
+    "w": "Rust",
+    "start": 70.76,
+    "end": 70.9
+   },
+   {
+    "w": "one.",
+    "start": 70.9,
+    "end": 71.2
+   },
+   {
+    "w": "Compare",
+    "start": 71.56,
+    "end": 71.84
+   },
+   {
+    "w": "that",
+    "start": 71.84,
+    "end": 72.08
+   },
+   {
+    "w": "with",
+    "start": 72.08,
+    "end": 72.3
+   },
+   {
+    "w": "step",
+    "start": 72.3,
+    "end": 72.5
+   },
+   {
+    "w": "2.",
+    "start": 72.5,
+    "end": 72.96
+   },
+   {
+    "w": "PyPy",
+    "start": 73.44,
+    "end": 73.84
+   },
+   {
+    "w": "is",
+    "start": 73.84,
+    "end": 74.12
+   },
+   {
+    "w": "at",
+    "start": 74.12,
+    "end": 74.4
+   },
+   {
+    "w": "0.2",
+    "start": 74.4,
+    "end": 75.16
+   },
+   {
+    "w": "seconds",
+    "start": 75.16,
+    "end": 75.54
+   },
+   {
+    "w": "with",
+    "start": 75.54,
+    "end": 75.76
+   },
+   {
+    "w": "no",
+    "start": 75.76,
+    "end": 76.02
+   },
+   {
+    "w": "function",
+    "start": 76.02,
+    "end": 76.44
+   },
+   {
+    "w": "rewritten.",
+    "start": 76.44,
+    "end": 76.88
+   },
+   {
+    "w": "The",
+    "start": 77.36,
+    "end": 77.52
+   },
+   {
+    "w": "Rust",
+    "start": 77.52,
+    "end": 77.7
+   },
+   {
+    "w": "function",
+    "start": 77.7,
+    "end": 78.04
+   },
+   {
+    "w": "is",
+    "start": 78.04,
+    "end": 78.24
+   },
+   {
+    "w": "about",
+    "start": 78.24,
+    "end": 78.44
+   },
+   {
+    "w": "20",
+    "start": 78.44,
+    "end": 78.86
+   },
+   {
+    "w": "percent",
+    "start": 78.86,
+    "end": 79.08
+   },
+   {
+    "w": "ahead",
+    "start": 79.08,
+    "end": 79.4
+   },
+   {
+    "w": "of",
+    "start": 79.4,
+    "end": 79.54
+   },
+   {
+    "w": "it,",
+    "start": 79.54,
+    "end": 79.7
+   },
+   {
+    "w": "and",
+    "start": 79.7,
+    "end": 79.94
+   },
+   {
+    "w": "it",
+    "start": 79.94,
+    "end": 80.08
+   },
+   {
+    "w": "adds",
+    "start": 80.08,
+    "end": 80.24
+   },
+   {
+    "w": "a",
+    "start": 80.24,
+    "end": 80.46
+   },
+   {
+    "w": "second",
+    "start": 80.46,
+    "end": 80.7
+   },
+   {
+    "w": "language",
+    "start": 80.7,
+    "end": 81.1
+   },
+   {
+    "w": "and",
+    "start": 81.1,
+    "end": 81.42
+   },
+   {
+    "w": "a",
+    "start": 81.42,
+    "end": 81.62
+   },
+   {
+    "w": "build",
+    "start": 81.62,
+    "end": 81.8
+   },
+   {
+    "w": "step.",
+    "start": 81.8,
+    "end": 82.14
+   },
+   {
+    "w": "Rust",
+    "start": 82.56,
+    "end": 82.84
+   },
+   {
+    "w": "and",
+    "start": 82.84,
+    "end": 83.06
+   },
+   {
+    "w": "PyPy",
+    "start": 83.06,
+    "end": 83.56
+   },
+   {
+    "w": "don't",
+    "start": 83.56,
+    "end": 84.0
+   },
+   {
+    "w": "combine.",
+    "start": 84.0,
+    "end": 84.46
+   },
+   {
+    "w": "The",
+    "start": 84.8,
+    "end": 85.02
+   },
+   {
+    "w": "same",
+    "start": 85.02,
+    "end": 85.3
+   },
+   {
+    "w": "Rust",
+    "start": 85.3,
+    "end": 85.52
+   },
+   {
+    "w": "module",
+    "start": 85.52,
+    "end": 85.9
+   },
+   {
+    "w": "called",
+    "start": 85.9,
+    "end": 86.18
+   },
+   {
+    "w": "from",
+    "start": 86.18,
+    "end": 86.44
+   },
+   {
+    "w": "PyPy",
+    "start": 86.44,
+    "end": 86.92
+   },
+   {
+    "w": "took",
+    "start": 86.92,
+    "end": 87.2
+   },
+   {
+    "w": "1.4",
+    "start": 87.2,
+    "end": 88.1
+   },
+   {
+    "w": "seconds,",
+    "start": 88.1,
+    "end": 88.6
+   },
+   {
+    "w": "because",
+    "start": 88.6,
+    "end": 89.0
+   },
+   {
+    "w": "PyPy",
+    "start": 89.0,
+    "end": 89.54
+   },
+   {
+    "w": "has",
+    "start": 89.54,
+    "end": 89.76
+   },
+   {
+    "w": "to",
+    "start": 89.76,
+    "end": 89.96
+   },
+   {
+    "w": "imitate",
+    "start": 89.96,
+    "end": 90.34
+   },
+   {
+    "w": "standard",
+    "start": 90.34,
+    "end": 90.82
+   },
+   {
+    "w": "Python's",
+    "start": 90.82,
+    "end": 91.34
+   },
+   {
+    "w": "interface",
+    "start": 91.34,
+    "end": 91.72
+   },
+   {
+    "w": "for",
+    "start": 91.72,
+    "end": 92.0
+   },
+   {
+    "w": "compiled",
+    "start": 92.0,
+    "end": 92.44
+   },
+   {
+    "w": "modules.",
+    "start": 92.44,
+    "end": 92.94
+   }
+  ]
+ },
+ "07": {
+  "audio": "audio/long-10-s07-en.wav",
+  "seconds": 63.12,
+  "frames": 1924,
+  "words": [
+   {
+    "w": "So",
+    "start": 0.0,
+    "end": 0.36
+   },
+   {
+    "w": "where",
+    "start": 0.36,
+    "end": 0.64
+   },
+   {
+    "w": "does",
+    "start": 0.64,
+    "end": 0.88
+   },
+   {
+    "w": "the",
+    "start": 0.88,
+    "end": 1.12
+   },
+   {
+    "w": "Rust",
+    "start": 1.12,
+    "end": 1.3
+   },
+   {
+    "w": "function's",
+    "start": 1.3,
+    "end": 1.94
+   },
+   {
+    "w": "0.17",
+    "start": 1.94,
+    "end": 2.92
+   },
+   {
+    "w": "seconds",
+    "start": 2.92,
+    "end": 3.42
+   },
+   {
+    "w": "go?",
+    "start": 3.42,
+    "end": 3.68
+   },
+   {
+    "w": "To",
+    "start": 4.42,
+    "end": 4.54
+   },
+   {
+    "w": "find",
+    "start": 4.54,
+    "end": 4.74
+   },
+   {
+    "w": "out,",
+    "start": 4.74,
+    "end": 5.12
+   },
+   {
+    "w": "I",
+    "start": 5.28,
+    "end": 5.48
+   },
+   {
+    "w": "wrote",
+    "start": 5.48,
+    "end": 5.64
+   },
+   {
+    "w": "the",
+    "start": 5.64,
+    "end": 5.86
+   },
+   {
+    "w": "whole",
+    "start": 5.86,
+    "end": 6.12
+   },
+   {
+    "w": "job",
+    "start": 6.12,
+    "end": 6.46
+   },
+   {
+    "w": "as",
+    "start": 6.46,
+    "end": 6.66
+   },
+   {
+    "w": "a",
+    "start": 6.66,
+    "end": 6.86
+   },
+   {
+    "w": "Rust",
+    "start": 6.86,
+    "end": 7.02
+   },
+   {
+    "w": "program,",
+    "start": 7.02,
+    "end": 7.5
+   },
+   {
+    "w": "with",
+    "start": 7.64,
+    "end": 7.86
+   },
+   {
+    "w": "no",
+    "start": 7.86,
+    "end": 8.18
+   },
+   {
+    "w": "Python",
+    "start": 8.18,
+    "end": 8.56
+   },
+   {
+    "w": "in",
+    "start": 8.56,
+    "end": 8.76
+   },
+   {
+    "w": "the",
+    "start": 8.76,
+    "end": 8.92
+   },
+   {
+    "w": "process.",
+    "start": 8.92,
+    "end": 9.3
+   },
+   {
+    "w": "The",
+    "start": 9.98,
+    "end": 10.14
+   },
+   {
+    "w": "orders,",
+    "start": 10.14,
+    "end": 10.46
+   },
+   {
+    "w": "the",
+    "start": 10.82,
+    "end": 10.94
+   },
+   {
+    "w": "loop",
+    "start": 10.94,
+    "end": 11.1
+   },
+   {
+    "w": "fix",
+    "start": 11.1,
+    "end": 11.38
+   },
+   {
+    "w": "and",
+    "start": 11.48,
+    "end": 11.72
+   },
+   {
+    "w": "the",
+    "start": 11.72,
+    "end": 11.88
+   },
+   {
+    "w": "totals",
+    "start": 11.88,
+    "end": 12.14
+   },
+   {
+    "w": "are",
+    "start": 12.14,
+    "end": 12.4
+   },
+   {
+    "w": "the",
+    "start": 12.4,
+    "end": 12.54
+   },
+   {
+    "w": "same.",
+    "start": 12.54,
+    "end": 12.9
+   },
+   {
+    "w": "It",
+    "start": 13.4,
+    "end": 13.54
+   },
+   {
+    "w": "took",
+    "start": 13.54,
+    "end": 13.76
+   },
+   {
+    "w": "0.07",
+    "start": 13.76,
+    "end": 15.18
+   },
+   {
+    "w": "seconds:",
+    "start": 15.18,
+    "end": 15.8
+   },
+   {
+    "w": "53",
+    "start": 16.22,
+    "end": 16.82
+   },
+   {
+    "w": "times",
+    "start": 16.82,
+    "end": 17.26
+   },
+   {
+    "w": "faster",
+    "start": 17.26,
+    "end": 17.7
+   },
+   {
+    "w": "than",
+    "start": 17.7,
+    "end": 17.88
+   },
+   {
+    "w": "the",
+    "start": 17.88,
+    "end": 18.04
+   },
+   {
+    "w": "start.",
+    "start": 18.04,
+    "end": 18.36
+   },
+   {
+    "w": "That",
+    "start": 18.82,
+    "end": 19.0
+   },
+   {
+    "w": "is",
+    "start": 19.0,
+    "end": 19.22
+   },
+   {
+    "w": "2.3",
+    "start": 19.22,
+    "end": 19.98
+   },
+   {
+    "w": "times",
+    "start": 19.98,
+    "end": 20.28
+   },
+   {
+    "w": "faster",
+    "start": 20.28,
+    "end": 20.76
+   },
+   {
+    "w": "than",
+    "start": 20.76,
+    "end": 20.98
+   },
+   {
+    "w": "the",
+    "start": 20.98,
+    "end": 21.18
+   },
+   {
+    "w": "same",
+    "start": 21.18,
+    "end": 21.42
+   },
+   {
+    "w": "Rust",
+    "start": 21.42,
+    "end": 21.7
+   },
+   {
+    "w": "code",
+    "start": 21.7,
+    "end": 21.96
+   },
+   {
+    "w": "called",
+    "start": 21.96,
+    "end": 22.26
+   },
+   {
+    "w": "from",
+    "start": 22.26,
+    "end": 22.5
+   },
+   {
+    "w": "Python,",
+    "start": 22.5,
+    "end": 22.96
+   },
+   {
+    "w": "and",
+    "start": 23.26,
+    "end": 23.58
+   },
+   {
+    "w": "about",
+    "start": 23.58,
+    "end": 23.84
+   },
+   {
+    "w": "1.8",
+    "start": 23.84,
+    "end": 24.6
+   },
+   {
+    "w": "times",
+    "start": 24.6,
+    "end": 24.94
+   },
+   {
+    "w": "faster",
+    "start": 24.94,
+    "end": 25.38
+   },
+   {
+    "w": "than",
+    "start": 25.38,
+    "end": 25.56
+   },
+   {
+    "w": "the",
+    "start": 25.56,
+    "end": 25.74
+   },
+   {
+    "w": "typed",
+    "start": 25.74,
+    "end": 25.98
+   },
+   {
+    "w": "Cython,",
+    "start": 25.98,
+    "end": 26.46
+   },
+   {
+    "w": "which",
+    "start": 26.62,
+    "end": 26.82
+   },
+   {
+    "w": "ran",
+    "start": 26.82,
+    "end": 27.04
+   },
+   {
+    "w": "on",
+    "start": 27.04,
+    "end": 27.22
+   },
+   {
+    "w": "another",
+    "start": 27.22,
+    "end": 27.52
+   },
+   {
+    "w": "server",
+    "start": 27.52,
+    "end": 27.86
+   },
+   {
+    "w": "of",
+    "start": 27.86,
+    "end": 28.04
+   },
+   {
+    "w": "the",
+    "start": 28.04,
+    "end": 28.16
+   },
+   {
+    "w": "same",
+    "start": 28.16,
+    "end": 28.36
+   },
+   {
+    "w": "type.",
+    "start": 28.36,
+    "end": 28.74
+   },
+   {
+    "w": "So",
+    "start": 28.74,
+    "end": 29.48
+   },
+   {
+    "w": "about",
+    "start": 29.48,
+    "end": 29.88
+   },
+   {
+    "w": "0.1",
+    "start": 29.88,
+    "end": 30.82
+   },
+   {
+    "w": "seconds",
+    "start": 30.82,
+    "end": 31.16
+   },
+   {
+    "w": "of",
+    "start": 31.16,
+    "end": 31.34
+   },
+   {
+    "w": "the",
+    "start": 31.34,
+    "end": 31.54
+   },
+   {
+    "w": "Rust",
+    "start": 31.54,
+    "end": 31.68
+   },
+   {
+    "w": "function's",
+    "start": 31.68,
+    "end": 32.34
+   },
+   {
+    "w": "time",
+    "start": 32.34,
+    "end": 32.6
+   },
+   {
+    "w": "went",
+    "start": 32.6,
+    "end": 32.92
+   },
+   {
+    "w": "to",
+    "start": 32.92,
+    "end": 33.12
+   },
+   {
+    "w": "the",
+    "start": 33.12,
+    "end": 33.32
+   },
+   {
+    "w": "border",
+    "start": 33.32,
+    "end": 33.58
+   },
+   {
+    "w": "between",
+    "start": 33.58,
+    "end": 33.92
+   },
+   {
+    "w": "the",
+    "start": 33.92,
+    "end": 34.1
+   },
+   {
+    "w": "two",
+    "start": 34.1,
+    "end": 34.28
+   },
+   {
+    "w": "languages:",
+    "start": 34.28,
+    "end": 34.78
+   },
+   {
+    "w": "reading",
+    "start": 35.26,
+    "end": 35.54
+   },
+   {
+    "w": "one",
+    "start": 35.54,
+    "end": 35.85
+   },
+   {
+    "w": "hundred",
+    "start": 35.85,
+    "end": 36.17
+   },
+   {
+    "w": "thousand",
+    "start": 36.17,
+    "end": 36.48
+   },
+   {
+    "w": "Python",
+    "start": 36.48,
+    "end": 36.8
+   },
+   {
+    "w": "dictionaries,",
+    "start": 36.8,
+    "end": 37.54
+   },
+   {
+    "w": "and",
+    "start": 37.54,
+    "end": 37.86
+   },
+   {
+    "w": "building",
+    "start": 37.86,
+    "end": 38.2
+   },
+   {
+    "w": "the",
+    "start": 38.2,
+    "end": 38.42
+   },
+   {
+    "w": "list",
+    "start": 38.42,
+    "end": 38.58
+   },
+   {
+    "w": "of",
+    "start": 38.58,
+    "end": 38.78
+   },
+   {
+    "w": "results.",
+    "start": 38.78,
+    "end": 39.22
+   },
+   {
+    "w": "Moving",
+    "start": 39.76,
+    "end": 39.98
+   },
+   {
+    "w": "one",
+    "start": 39.98,
+    "end": 40.34
+   },
+   {
+    "w": "function",
+    "start": 40.34,
+    "end": 40.78
+   },
+   {
+    "w": "gave",
+    "start": 40.78,
+    "end": 41.1
+   },
+   {
+    "w": "23",
+    "start": 41.1,
+    "end": 41.74
+   },
+   {
+    "w": "times.",
+    "start": 41.74,
+    "end": 42.28
+   },
+   {
+    "w": "The",
+    "start": 42.78,
+    "end": 42.92
+   },
+   {
+    "w": "full",
+    "start": 42.92,
+    "end": 43.14
+   },
+   {
+    "w": "53",
+    "start": 43.14,
+    "end": 43.7
+   },
+   {
+    "w": "needs",
+    "start": 43.7,
+    "end": 44.1
+   },
+   {
+    "w": "the",
+    "start": 44.1,
+    "end": 44.3
+   },
+   {
+    "w": "data",
+    "start": 44.3,
+    "end": 44.5
+   },
+   {
+    "w": "to",
+    "start": 44.5,
+    "end": 44.74
+   },
+   {
+    "w": "live",
+    "start": 44.74,
+    "end": 44.84
+   },
+   {
+    "w": "in",
+    "start": 44.84,
+    "end": 45.04
+   },
+   {
+    "w": "Rust",
+    "start": 45.04,
+    "end": 45.24
+   },
+   {
+    "w": "too,",
+    "start": 45.24,
+    "end": 45.56
+   },
+   {
+    "w": "and",
+    "start": 45.8,
+    "end": 46.02
+   },
+   {
+    "w": "that",
+    "start": 46.02,
+    "end": 46.2
+   },
+   {
+    "w": "means",
+    "start": 46.2,
+    "end": 46.44
+   },
+   {
+    "w": "rewriting",
+    "start": 46.44,
+    "end": 46.86
+   },
+   {
+    "w": "the",
+    "start": 46.86,
+    "end": 47.16
+   },
+   {
+    "w": "service",
+    "start": 47.16,
+    "end": 47.42
+   },
+   {
+    "w": "around",
+    "start": 47.42,
+    "end": 47.74
+   },
+   {
+    "w": "it.",
+    "start": 47.74,
+    "end": 48.04
+   },
+   {
+    "w": "The",
+    "start": 48.4,
+    "end": 48.58
+   },
+   {
+    "w": "loop",
+    "start": 48.58,
+    "end": 48.76
+   },
+   {
+    "w": "fix",
+    "start": 48.76,
+    "end": 48.98
+   },
+   {
+    "w": "matters",
+    "start": 48.98,
+    "end": 49.32
+   },
+   {
+    "w": "in",
+    "start": 49.32,
+    "end": 49.58
+   },
+   {
+    "w": "Rust",
+    "start": 49.58,
+    "end": 49.76
+   },
+   {
+    "w": "as",
+    "start": 49.76,
+    "end": 50.02
+   },
+   {
+    "w": "well.",
+    "start": 50.02,
+    "end": 50.28
+   },
+   {
+    "w": "The",
+    "start": 50.66,
+    "end": 50.88
+   },
+   {
+    "w": "Rust",
+    "start": 50.88,
+    "end": 51.08
+   },
+   {
+    "w": "program",
+    "start": 51.08,
+    "end": 51.42
+   },
+   {
+    "w": "without",
+    "start": 51.42,
+    "end": 51.74
+   },
+   {
+    "w": "it",
+    "start": 51.74,
+    "end": 52.02
+   },
+   {
+    "w": "took",
+    "start": 52.02,
+    "end": 52.22
+   },
+   {
+    "w": "0.16",
+    "start": 52.22,
+    "end": 53.34
+   },
+   {
+    "w": "seconds.",
+    "start": 53.34,
+    "end": 53.94
+   },
+   {
+    "w": "So",
+    "start": 53.94,
+    "end": 54.5
+   },
+   {
+    "w": "a",
+    "start": 54.5,
+    "end": 54.74
+   },
+   {
+    "w": "full",
+    "start": 54.74,
+    "end": 55.0
+   },
+   {
+    "w": "rewrite",
+    "start": 55.0,
+    "end": 55.38
+   },
+   {
+    "w": "of",
+    "start": 55.38,
+    "end": 55.56
+   },
+   {
+    "w": "the",
+    "start": 55.56,
+    "end": 55.7
+   },
+   {
+    "w": "slow",
+    "start": 55.7,
+    "end": 55.92
+   },
+   {
+    "w": "version",
+    "start": 55.92,
+    "end": 56.28
+   },
+   {
+    "w": "gives",
+    "start": 56.28,
+    "end": 56.56
+   },
+   {
+    "w": "24",
+    "start": 56.56,
+    "end": 57.16
+   },
+   {
+    "w": "times,",
+    "start": 57.16,
+    "end": 57.72
+   },
+   {
+    "w": "against",
+    "start": 57.94,
+    "end": 58.22
+   },
+   {
+    "w": "19",
+    "start": 58.22,
+    "end": 58.74
+   },
+   {
+    "w": "for",
+    "start": 58.74,
+    "end": 59.04
+   },
+   {
+    "w": "the",
+    "start": 59.04,
+    "end": 59.22
+   },
+   {
+    "w": "fixed",
+    "start": 59.22,
+    "end": 59.42
+   },
+   {
+    "w": "Python",
+    "start": 59.42,
+    "end": 59.84
+   },
+   {
+    "w": "on",
+    "start": 59.84,
+    "end": 60.04
+   },
+   {
+    "w": "PyPy,",
+    "start": 60.04,
+    "end": 60.54
+   },
+   {
+    "w": "and",
+    "start": 60.98,
+    "end": 61.14
+   },
+   {
+    "w": "28",
+    "start": 61.14,
+    "end": 61.64
+   },
+   {
+    "w": "for",
+    "start": 61.64,
+    "end": 62.0
+   },
+   {
+    "w": "the",
+    "start": 62.0,
+    "end": 62.12
+   },
+   {
+    "w": "typed",
+    "start": 62.12,
+    "end": 62.34
+   },
+   {
+    "w": "Cython.",
+    "start": 62.34,
+    "end": 62.78
+   }
+  ]
+ },
+ "08": {
+  "audio": "audio/long-10-s08-en.wav",
+  "seconds": 81.8,
+  "frames": 2484,
+  "words": [
+   {
+    "w": "A",
+    "start": 0.0,
+    "end": 0.16
+   },
+   {
+    "w": "job",
+    "start": 0.16,
+    "end": 0.36
+   },
+   {
+    "w": "that",
+    "start": 0.36,
+    "end": 0.56
+   },
+   {
+    "w": "only",
+    "start": 0.56,
+    "end": 0.96
+   },
+   {
+    "w": "computes",
+    "start": 0.96,
+    "end": 1.58
+   },
+   {
+    "w": "is",
+    "start": 1.58,
+    "end": 1.84
+   },
+   {
+    "w": "the",
+    "start": 1.84,
+    "end": 2.06
+   },
+   {
+    "w": "best",
+    "start": 2.06,
+    "end": 2.34
+   },
+   {
+    "w": "case",
+    "start": 2.34,
+    "end": 2.62
+   },
+   {
+    "w": "for",
+    "start": 2.62,
+    "end": 2.84
+   },
+   {
+    "w": "a",
+    "start": 2.84,
+    "end": 3.0
+   },
+   {
+    "w": "faster",
+    "start": 3.0,
+    "end": 3.32
+   },
+   {
+    "w": "runtime.",
+    "start": 3.32,
+    "end": 3.7
+   },
+   {
+    "w": "Most",
+    "start": 4.42,
+    "end": 4.64
+   },
+   {
+    "w": "Python",
+    "start": 4.64,
+    "end": 4.98
+   },
+   {
+    "w": "services",
+    "start": 4.98,
+    "end": 5.42
+   },
+   {
+    "w": "are",
+    "start": 5.42,
+    "end": 5.68
+   },
+   {
+    "w": "different.",
+    "start": 5.68,
+    "end": 6.04
+   },
+   {
+    "w": "They",
+    "start": 6.6,
+    "end": 6.72
+   },
+   {
+    "w": "read",
+    "start": 6.72,
+    "end": 6.92
+   },
+   {
+    "w": "a",
+    "start": 6.92,
+    "end": 7.04
+   },
+   {
+    "w": "request,",
+    "start": 7.04,
+    "end": 7.48
+   },
+   {
+    "w": "call",
+    "start": 7.84,
+    "end": 7.96
+   },
+   {
+    "w": "a",
+    "start": 7.96,
+    "end": 8.12
+   },
+   {
+    "w": "database,",
+    "start": 8.12,
+    "end": 8.5
+   },
+   {
+    "w": "and",
+    "start": 8.84,
+    "end": 8.96
+   },
+   {
+    "w": "return",
+    "start": 8.96,
+    "end": 9.3
+   },
+   {
+    "w": "JSON.",
+    "start": 9.3,
+    "end": 9.74
+   },
+   {
+    "w": "So",
+    "start": 10.24,
+    "end": 10.38
+   },
+   {
+    "w": "the",
+    "start": 10.38,
+    "end": 10.54
+   },
+   {
+    "w": "second",
+    "start": 10.54,
+    "end": 10.84
+   },
+   {
+    "w": "test",
+    "start": 10.84,
+    "end": 11.24
+   },
+   {
+    "w": "is",
+    "start": 11.24,
+    "end": 11.48
+   },
+   {
+    "w": "one",
+    "start": 11.48,
+    "end": 11.8
+   },
+   {
+    "w": "endpoint.",
+    "start": 11.8,
+    "end": 12.22
+   },
+   {
+    "w": "It",
+    "start": 12.82,
+    "end": 12.94
+   },
+   {
+    "w": "reads",
+    "start": 12.94,
+    "end": 13.2
+   },
+   {
+    "w": "an",
+    "start": 13.2,
+    "end": 13.36
+   },
+   {
+    "w": "order,",
+    "start": 13.36,
+    "end": 13.64
+   },
+   {
+    "w": "prices",
+    "start": 13.96,
+    "end": 14.2
+   },
+   {
+    "w": "it,",
+    "start": 14.2,
+    "end": 14.54
+   },
+   {
+    "w": "waits",
+    "start": 14.78,
+    "end": 14.94
+   },
+   {
+    "w": "5",
+    "start": 14.94,
+    "end": 15.32
+   },
+   {
+    "w": "milliseconds",
+    "start": 15.32,
+    "end": 15.8
+   },
+   {
+    "w": "for",
+    "start": 15.8,
+    "end": 16.12
+   },
+   {
+    "w": "a",
+    "start": 16.12,
+    "end": 16.32
+   },
+   {
+    "w": "simulated",
+    "start": 16.32,
+    "end": 16.72
+   },
+   {
+    "w": "database",
+    "start": 16.72,
+    "end": 17.22
+   },
+   {
+    "w": "call,",
+    "start": 17.22,
+    "end": 17.64
+   },
+   {
+    "w": "and",
+    "start": 17.7,
+    "end": 18.02
+   },
+   {
+    "w": "returns",
+    "start": 18.02,
+    "end": 18.44
+   },
+   {
+    "w": "JSON.",
+    "start": 18.44,
+    "end": 18.92
+   },
+   {
+    "w": "I",
+    "start": 19.44,
+    "end": 19.58
+   },
+   {
+    "w": "sent",
+    "start": 19.58,
+    "end": 19.78
+   },
+   {
+    "w": "up",
+    "start": 19.78,
+    "end": 19.98
+   },
+   {
+    "w": "to",
+    "start": 19.98,
+    "end": 20.2
+   },
+   {
+    "w": "one",
+    "start": 20.2,
+    "end": 20.52
+   },
+   {
+    "w": "thousand",
+    "start": 20.52,
+    "end": 20.84
+   },
+   {
+    "w": "requests",
+    "start": 20.84,
+    "end": 21.26
+   },
+   {
+    "w": "a",
+    "start": 21.26,
+    "end": 21.48
+   },
+   {
+    "w": "second.",
+    "start": 21.48,
+    "end": 21.86
+   },
+   {
+    "w": "The",
+    "start": 22.24,
+    "end": 22.42
+   },
+   {
+    "w": "median",
+    "start": 22.42,
+    "end": 22.72
+   },
+   {
+    "w": "is",
+    "start": 22.72,
+    "end": 23.02
+   },
+   {
+    "w": "the",
+    "start": 23.02,
+    "end": 23.2
+   },
+   {
+    "w": "time",
+    "start": 23.2,
+    "end": 23.44
+   },
+   {
+    "w": "that",
+    "start": 23.44,
+    "end": 23.66
+   },
+   {
+    "w": "half",
+    "start": 23.66,
+    "end": 23.9
+   },
+   {
+    "w": "of",
+    "start": 23.9,
+    "end": 24.1
+   },
+   {
+    "w": "the",
+    "start": 24.1,
+    "end": 24.22
+   },
+   {
+    "w": "requests",
+    "start": 24.22,
+    "end": 24.62
+   },
+   {
+    "w": "beat.",
+    "start": 24.62,
+    "end": 25.0
+   },
+   {
+    "w": "It",
+    "start": 25.34,
+    "end": 25.62
+   },
+   {
+    "w": "was",
+    "start": 25.62,
+    "end": 25.78
+   },
+   {
+    "w": "6.5",
+    "start": 25.78,
+    "end": 26.66
+   },
+   {
+    "w": "to",
+    "start": 26.66,
+    "end": 26.82
+   },
+   {
+    "w": "7.2",
+    "start": 26.82,
+    "end": 27.62
+   },
+   {
+    "w": "milliseconds",
+    "start": 27.62,
+    "end": 28.12
+   },
+   {
+    "w": "on",
+    "start": 28.12,
+    "end": 28.6
+   },
+   {
+    "w": "every",
+    "start": 28.6,
+    "end": 29.06
+   },
+   {
+    "w": "Python",
+    "start": 29.06,
+    "end": 29.48
+   },
+   {
+    "w": "runtime,",
+    "start": 29.48,
+    "end": 29.88
+   },
+   {
+    "w": "and",
+    "start": 30.14,
+    "end": 30.44
+   },
+   {
+    "w": "5",
+    "start": 30.44,
+    "end": 30.7
+   },
+   {
+    "w": "of",
+    "start": 30.7,
+    "end": 30.84
+   },
+   {
+    "w": "those",
+    "start": 30.84,
+    "end": 31.02
+   },
+   {
+    "w": "milliseconds",
+    "start": 31.02,
+    "end": 31.56
+   },
+   {
+    "w": "are",
+    "start": 31.56,
+    "end": 31.86
+   },
+   {
+    "w": "the",
+    "start": 31.86,
+    "end": 32.02
+   },
+   {
+    "w": "wait.",
+    "start": 32.02,
+    "end": 32.2
+   },
+   {
+    "w": "I",
+    "start": 32.64,
+    "end": 32.74
+   },
+   {
+    "w": "also",
+    "start": 32.74,
+    "end": 33.02
+   },
+   {
+    "w": "swapped",
+    "start": 33.02,
+    "end": 33.36
+   },
+   {
+    "w": "the",
+    "start": 33.36,
+    "end": 33.62
+   },
+   {
+    "w": "JSON",
+    "start": 33.62,
+    "end": 33.9
+   },
+   {
+    "w": "library",
+    "start": 33.9,
+    "end": 34.34
+   },
+   {
+    "w": "for",
+    "start": 34.34,
+    "end": 34.66
+   },
+   {
+    "w": "orjson,",
+    "start": 34.66,
+    "end": 35.26
+   },
+   {
+    "w": "which",
+    "start": 35.5,
+    "end": 35.64
+   },
+   {
+    "w": "is",
+    "start": 35.64,
+    "end": 35.8
+   },
+   {
+    "w": "written",
+    "start": 35.8,
+    "end": 36.0
+   },
+   {
+    "w": "in",
+    "start": 36.0,
+    "end": 36.28
+   },
+   {
+    "w": "Rust.",
+    "start": 36.28,
+    "end": 36.48
+   },
+   {
+    "w": "Nothing",
+    "start": 37.14,
+    "end": 37.34
+   },
+   {
+    "w": "changed",
+    "start": 37.34,
+    "end": 37.72
+   },
+   {
+    "w": "in",
+    "start": 37.72,
+    "end": 37.9
+   },
+   {
+    "w": "the",
+    "start": 37.9,
+    "end": 38.04
+   },
+   {
+    "w": "API",
+    "start": 38.04,
+    "end": 38.36
+   },
+   {
+    "w": "test:",
+    "start": 38.36,
+    "end": 38.86
+   },
+   {
+    "w": "with",
+    "start": 39.06,
+    "end": 39.36
+   },
+   {
+    "w": "a",
+    "start": 39.36,
+    "end": 39.5
+   },
+   {
+    "w": "three-item",
+    "start": 39.5,
+    "end": 40.04
+   },
+   {
+    "w": "order,",
+    "start": 40.04,
+    "end": 40.42
+   },
+   {
+    "w": "encoding",
+    "start": 40.58,
+    "end": 40.98
+   },
+   {
+    "w": "the",
+    "start": 40.98,
+    "end": 41.16
+   },
+   {
+    "w": "JSON",
+    "start": 41.16,
+    "end": 41.5
+   },
+   {
+    "w": "is",
+    "start": 41.5,
+    "end": 41.72
+   },
+   {
+    "w": "too",
+    "start": 41.72,
+    "end": 42.02
+   },
+   {
+    "w": "small",
+    "start": 42.02,
+    "end": 42.38
+   },
+   {
+    "w": "a",
+    "start": 42.38,
+    "end": 42.52
+   },
+   {
+    "w": "part",
+    "start": 42.52,
+    "end": 42.72
+   },
+   {
+    "w": "of",
+    "start": 42.72,
+    "end": 42.86
+   },
+   {
+    "w": "the",
+    "start": 42.86,
+    "end": 42.96
+   },
+   {
+    "w": "request.",
+    "start": 42.96,
+    "end": 43.38
+   },
+   {
+    "w": "Then",
+    "start": 43.82,
+    "end": 44.08
+   },
+   {
+    "w": "I",
+    "start": 44.08,
+    "end": 44.3
+   },
+   {
+    "w": "wrote",
+    "start": 44.3,
+    "end": 44.46
+   },
+   {
+    "w": "the",
+    "start": 44.46,
+    "end": 44.62
+   },
+   {
+    "w": "same",
+    "start": 44.62,
+    "end": 44.9
+   },
+   {
+    "w": "API",
+    "start": 44.9,
+    "end": 45.34
+   },
+   {
+    "w": "in",
+    "start": 45.34,
+    "end": 45.7
+   },
+   {
+    "w": "Rust.",
+    "start": 45.7,
+    "end": 46.16
+   },
+   {
+    "w": "You",
+    "start": 46.42,
+    "end": 46.64
+   },
+   {
+    "w": "rewrote",
+    "start": 46.64,
+    "end": 47.04
+   },
+   {
+    "w": "me",
+    "start": 47.04,
+    "end": 47.22
+   },
+   {
+    "w": "in",
+    "start": 47.22,
+    "end": 47.42
+   },
+   {
+    "w": "Rust.",
+    "start": 47.42,
+    "end": 47.76
+   },
+   {
+    "w": "I'm",
+    "start": 48.3,
+    "end": 48.58
+   },
+   {
+    "w": "still",
+    "start": 48.58,
+    "end": 48.76
+   },
+   {
+    "w": "waiting",
+    "start": 48.76,
+    "end": 49.02
+   },
+   {
+    "w": "for",
+    "start": 49.02,
+    "end": 49.24
+   },
+   {
+    "w": "the",
+    "start": 49.24,
+    "end": 49.4
+   },
+   {
+    "w": "database.",
+    "start": 49.4,
+    "end": 49.76
+   },
+   {
+    "w": "It",
+    "start": 50.42,
+    "end": 50.54
+   },
+   {
+    "w": "answered",
+    "start": 50.54,
+    "end": 50.84
+   },
+   {
+    "w": "in",
+    "start": 50.84,
+    "end": 51.1
+   },
+   {
+    "w": "6.3",
+    "start": 51.1,
+    "end": 52.0
+   },
+   {
+    "w": "milliseconds.",
+    "start": 52.0,
+    "end": 52.56
+   },
+   {
+    "w": "In",
+    "start": 52.56,
+    "end": 53.24
+   },
+   {
+    "w": "the",
+    "start": 53.24,
+    "end": 53.42
+   },
+   {
+    "w": "same",
+    "start": 53.42,
+    "end": 53.62
+   },
+   {
+    "w": "run,",
+    "start": 53.62,
+    "end": 53.88
+   },
+   {
+    "w": "standard",
+    "start": 54.18,
+    "end": 54.44
+   },
+   {
+    "w": "Python",
+    "start": 54.44,
+    "end": 54.8
+   },
+   {
+    "w": "answered",
+    "start": 54.8,
+    "end": 55.26
+   },
+   {
+    "w": "in",
+    "start": 55.26,
+    "end": 55.52
+   },
+   {
+    "w": "6.5.",
+    "start": 55.52,
+    "end": 56.44
+   },
+   {
+    "w": "The",
+    "start": 56.78,
+    "end": 56.98
+   },
+   {
+    "w": "language",
+    "start": 56.98,
+    "end": 57.24
+   },
+   {
+    "w": "that",
+    "start": 57.24,
+    "end": 57.52
+   },
+   {
+    "w": "ran",
+    "start": 57.52,
+    "end": 57.72
+   },
+   {
+    "w": "the",
+    "start": 57.72,
+    "end": 57.96
+   },
+   {
+    "w": "pricing",
+    "start": 57.96,
+    "end": 58.26
+   },
+   {
+    "w": "job",
+    "start": 58.26,
+    "end": 58.54
+   },
+   {
+    "w": "53",
+    "start": 58.54,
+    "end": 59.18
+   },
+   {
+    "w": "times",
+    "start": 59.18,
+    "end": 59.6
+   },
+   {
+    "w": "faster",
+    "start": 59.6,
+    "end": 60.22
+   },
+   {
+    "w": "saved",
+    "start": 60.22,
+    "end": 60.66
+   },
+   {
+    "w": "0.2",
+    "start": 60.66,
+    "end": 61.68
+   },
+   {
+    "w": "milliseconds",
+    "start": 61.68,
+    "end": 62.12
+   },
+   {
+    "w": "per",
+    "start": 62.12,
+    "end": 62.46
+   },
+   {
+    "w": "request",
+    "start": 62.46,
+    "end": 62.9
+   },
+   {
+    "w": "in",
+    "start": 62.9,
+    "end": 63.16
+   },
+   {
+    "w": "the",
+    "start": 63.16,
+    "end": 63.3
+   },
+   {
+    "w": "API",
+    "start": 63.3,
+    "end": 63.62
+   },
+   {
+    "w": "test.",
+    "start": 63.62,
+    "end": 64.08
+   },
+   {
+    "w": "What",
+    "start": 64.42,
+    "end": 64.6
+   },
+   {
+    "w": "did",
+    "start": 64.6,
+    "end": 64.84
+   },
+   {
+    "w": "change",
+    "start": 64.84,
+    "end": 65.3
+   },
+   {
+    "w": "is",
+    "start": 65.3,
+    "end": 65.54
+   },
+   {
+    "w": "the",
+    "start": 65.54,
+    "end": 65.7
+   },
+   {
+    "w": "CPU.",
+    "start": 65.7,
+    "end": 66.2
+   },
+   {
+    "w": "At",
+    "start": 66.88,
+    "end": 67.08
+   },
+   {
+    "w": "one",
+    "start": 67.08,
+    "end": 67.35
+   },
+   {
+    "w": "thousand",
+    "start": 67.35,
+    "end": 67.62
+   },
+   {
+    "w": "requests",
+    "start": 67.62,
+    "end": 68.0
+   },
+   {
+    "w": "a",
+    "start": 68.0,
+    "end": 68.16
+   },
+   {
+    "w": "second,",
+    "start": 68.16,
+    "end": 68.64
+   },
+   {
+    "w": "standard",
+    "start": 68.92,
+    "end": 69.2
+   },
+   {
+    "w": "Python",
+    "start": 69.2,
+    "end": 69.6
+   },
+   {
+    "w": "used",
+    "start": 69.6,
+    "end": 69.92
+   },
+   {
+    "w": "55",
+    "start": 69.92,
+    "end": 70.54
+   },
+   {
+    "w": "to",
+    "start": 70.54,
+    "end": 70.76
+   },
+   {
+    "w": "60",
+    "start": 70.76,
+    "end": 71.22
+   },
+   {
+    "w": "percent",
+    "start": 71.22,
+    "end": 71.54
+   },
+   {
+    "w": "of",
+    "start": 71.54,
+    "end": 71.74
+   },
+   {
+    "w": "one",
+    "start": 71.74,
+    "end": 72.02
+   },
+   {
+    "w": "CPU.",
+    "start": 72.02,
+    "end": 72.6
+   },
+   {
+    "w": "PyPy",
+    "start": 73.24,
+    "end": 73.56
+   },
+   {
+    "w": "used",
+    "start": 73.56,
+    "end": 73.92
+   },
+   {
+    "w": "35",
+    "start": 73.92,
+    "end": 74.38
+   },
+   {
+    "w": "to",
+    "start": 74.38,
+    "end": 74.64
+   },
+   {
+    "w": "40,",
+    "start": 74.64,
+    "end": 75.06
+   },
+   {
+    "w": "and",
+    "start": 75.36,
+    "end": 75.5
+   },
+   {
+    "w": "Rust",
+    "start": 75.5,
+    "end": 75.86
+   },
+   {
+    "w": "20.",
+    "start": 75.86,
+    "end": 76.44
+   },
+   {
+    "w": "That",
+    "start": 76.8,
+    "end": 77.0
+   },
+   {
+    "w": "is",
+    "start": 77.0,
+    "end": 77.18
+   },
+   {
+    "w": "spare",
+    "start": 77.18,
+    "end": 77.54
+   },
+   {
+    "w": "capacity,",
+    "start": 77.54,
+    "end": 78.16
+   },
+   {
+    "w": "or",
+    "start": 78.34,
+    "end": 78.68
+   },
+   {
+    "w": "a",
+    "start": 78.68,
+    "end": 78.9
+   },
+   {
+    "w": "smaller",
+    "start": 78.9,
+    "end": 79.2
+   },
+   {
+    "w": "server.",
+    "start": 79.2,
+    "end": 79.66
+   },
+   {
+    "w": "The",
+    "start": 80.04,
+    "end": 80.22
+   },
+   {
+    "w": "response",
+    "start": 80.22,
+    "end": 80.56
+   },
+   {
+    "w": "is",
+    "start": 80.56,
+    "end": 80.82
+   },
+   {
+    "w": "not",
+    "start": 80.82,
+    "end": 81.06
+   },
+   {
+    "w": "faster.",
+    "start": 81.06,
+    "end": 81.6
+   }
+  ]
+ },
+ "09": {
+  "audio": "audio/long-10-s09-en.wav",
+  "seconds": 54.4,
+  "frames": 1662,
+  "words": [
+   {
+    "w": "One",
+    "start": 0.0,
+    "end": 0.3
+   },
+   {
+    "w": "more",
+    "start": 0.3,
+    "end": 0.54
+   },
+   {
+    "w": "option",
+    "start": 0.54,
+    "end": 0.9
+   },
+   {
+    "w": "is",
+    "start": 0.9,
+    "end": 1.24
+   },
+   {
+    "w": "new.",
+    "start": 1.24,
+    "end": 1.64
+   },
+   {
+    "w": "The",
+    "start": 2.24,
+    "end": 2.36
+   },
+   {
+    "w": "GIL",
+    "start": 2.36,
+    "end": 2.9
+   },
+   {
+    "w": "is",
+    "start": 2.9,
+    "end": 3.3
+   },
+   {
+    "w": "the",
+    "start": 3.3,
+    "end": 3.48
+   },
+   {
+    "w": "lock",
+    "start": 3.48,
+    "end": 3.74
+   },
+   {
+    "w": "that",
+    "start": 3.74,
+    "end": 4.0
+   },
+   {
+    "w": "lets",
+    "start": 4.0,
+    "end": 4.2
+   },
+   {
+    "w": "only",
+    "start": 4.2,
+    "end": 4.52
+   },
+   {
+    "w": "one",
+    "start": 4.52,
+    "end": 4.92
+   },
+   {
+    "w": "thread",
+    "start": 4.92,
+    "end": 5.24
+   },
+   {
+    "w": "run",
+    "start": 5.24,
+    "end": 5.5
+   },
+   {
+    "w": "Python",
+    "start": 5.5,
+    "end": 5.9
+   },
+   {
+    "w": "code",
+    "start": 5.9,
+    "end": 6.18
+   },
+   {
+    "w": "at",
+    "start": 6.18,
+    "end": 6.36
+   },
+   {
+    "w": "a",
+    "start": 6.36,
+    "end": 6.52
+   },
+   {
+    "w": "time.",
+    "start": 6.52,
+    "end": 6.86
+   },
+   {
+    "w": "Python",
+    "start": 7.56,
+    "end": 7.78
+   },
+   {
+    "w": "3.14",
+    "start": 7.78,
+    "end": 8.66
+   },
+   {
+    "w": "has",
+    "start": 8.66,
+    "end": 8.96
+   },
+   {
+    "w": "an",
+    "start": 8.96,
+    "end": 9.14
+   },
+   {
+    "w": "official",
+    "start": 9.14,
+    "end": 9.44
+   },
+   {
+    "w": "build",
+    "start": 9.44,
+    "end": 9.76
+   },
+   {
+    "w": "without",
+    "start": 9.76,
+    "end": 10.08
+   },
+   {
+    "w": "it,",
+    "start": 10.08,
+    "end": 10.36
+   },
+   {
+    "w": "so",
+    "start": 10.56,
+    "end": 10.68
+   },
+   {
+    "w": "threads",
+    "start": 10.68,
+    "end": 11.0
+   },
+   {
+    "w": "can",
+    "start": 11.0,
+    "end": 11.24
+   },
+   {
+    "w": "use",
+    "start": 11.24,
+    "end": 11.48
+   },
+   {
+    "w": "several",
+    "start": 11.48,
+    "end": 11.84
+   },
+   {
+    "w": "cores.",
+    "start": 11.84,
+    "end": 12.26
+   },
+   {
+    "w": "On",
+    "start": 12.82,
+    "end": 12.94
+   },
+   {
+    "w": "the",
+    "start": 12.94,
+    "end": 13.1
+   },
+   {
+    "w": "same",
+    "start": 13.1,
+    "end": 13.38
+   },
+   {
+    "w": "API,",
+    "start": 13.38,
+    "end": 13.84
+   },
+   {
+    "w": "that",
+    "start": 14.28,
+    "end": 14.42
+   },
+   {
+    "w": "build",
+    "start": 14.42,
+    "end": 14.7
+   },
+   {
+    "w": "needed",
+    "start": 14.7,
+    "end": 15.04
+   },
+   {
+    "w": "about",
+    "start": 15.04,
+    "end": 15.34
+   },
+   {
+    "w": "twice",
+    "start": 15.34,
+    "end": 15.76
+   },
+   {
+    "w": "the",
+    "start": 15.76,
+    "end": 16.1
+   },
+   {
+    "w": "CPU",
+    "start": 16.1,
+    "end": 16.48
+   },
+   {
+    "w": "for",
+    "start": 16.48,
+    "end": 16.74
+   },
+   {
+    "w": "the",
+    "start": 16.74,
+    "end": 16.88
+   },
+   {
+    "w": "same",
+    "start": 16.88,
+    "end": 17.12
+   },
+   {
+    "w": "work.",
+    "start": 17.12,
+    "end": 17.48
+   },
+   {
+    "w": "At",
+    "start": 17.84,
+    "end": 18.04
+   },
+   {
+    "w": "one",
+    "start": 18.04,
+    "end": 18.3
+   },
+   {
+    "w": "thousand",
+    "start": 18.3,
+    "end": 18.56
+   },
+   {
+    "w": "requests",
+    "start": 18.56,
+    "end": 18.98
+   },
+   {
+    "w": "a",
+    "start": 18.98,
+    "end": 19.24
+   },
+   {
+    "w": "second,",
+    "start": 19.24,
+    "end": 19.58
+   },
+   {
+    "w": "it",
+    "start": 19.76,
+    "end": 19.96
+   },
+   {
+    "w": "could",
+    "start": 19.96,
+    "end": 20.16
+   },
+   {
+    "w": "not",
+    "start": 20.16,
+    "end": 20.38
+   },
+   {
+    "w": "keep",
+    "start": 20.38,
+    "end": 20.64
+   },
+   {
+    "w": "up.",
+    "start": 20.64,
+    "end": 21.04
+   },
+   {
+    "w": "On",
+    "start": 21.4,
+    "end": 21.56
+   },
+   {
+    "w": "one",
+    "start": 21.56,
+    "end": 21.82
+   },
+   {
+    "w": "server,",
+    "start": 21.82,
+    "end": 22.2
+   },
+   {
+    "w": "8",
+    "start": 22.48,
+    "end": 22.64
+   },
+   {
+    "w": "to",
+    "start": 22.64,
+    "end": 22.64
+   },
+   {
+    "w": "10",
+    "start": 22.64,
+    "end": 23.06
+   },
+   {
+    "w": "percent",
+    "start": 23.06,
+    "end": 23.4
+   },
+   {
+    "w": "of",
+    "start": 23.4,
+    "end": 23.56
+   },
+   {
+    "w": "the",
+    "start": 23.56,
+    "end": 23.7
+   },
+   {
+    "w": "requests",
+    "start": 23.7,
+    "end": 24.08
+   },
+   {
+    "w": "failed.",
+    "start": 24.08,
+    "end": 24.6
+   },
+   {
+    "w": "On",
+    "start": 24.6,
+    "end": 25.12
+   },
+   {
+    "w": "a",
+    "start": 25.12,
+    "end": 25.34
+   },
+   {
+    "w": "second",
+    "start": 25.34,
+    "end": 25.6
+   },
+   {
+    "w": "server",
+    "start": 25.6,
+    "end": 25.92
+   },
+   {
+    "w": "of",
+    "start": 25.92,
+    "end": 26.08
+   },
+   {
+    "w": "the",
+    "start": 26.08,
+    "end": 26.22
+   },
+   {
+    "w": "same",
+    "start": 26.22,
+    "end": 26.46
+   },
+   {
+    "w": "type,",
+    "start": 26.46,
+    "end": 26.86
+   },
+   {
+    "w": "none",
+    "start": 27.24,
+    "end": 27.32
+   },
+   {
+    "w": "failed,",
+    "start": 27.32,
+    "end": 27.78
+   },
+   {
+    "w": "and",
+    "start": 28.06,
+    "end": 28.14
+   },
+   {
+    "w": "the",
+    "start": 28.14,
+    "end": 28.3
+   },
+   {
+    "w": "median",
+    "start": 28.3,
+    "end": 28.56
+   },
+   {
+    "w": "was",
+    "start": 28.56,
+    "end": 28.84
+   },
+   {
+    "w": "0.12",
+    "start": 28.84,
+    "end": 29.9
+   },
+   {
+    "w": "to",
+    "start": 29.9,
+    "end": 30.16
+   },
+   {
+    "w": "0.16",
+    "start": 30.16,
+    "end": 31.28
+   },
+   {
+    "w": "seconds,",
+    "start": 31.28,
+    "end": 31.8
+   },
+   {
+    "w": "against",
+    "start": 31.98,
+    "end": 32.28
+   },
+   {
+    "w": "6.5",
+    "start": 32.28,
+    "end": 33.36
+   },
+   {
+    "w": "milliseconds.",
+    "start": 33.36,
+    "end": 33.88
+   },
+   {
+    "w": "The",
+    "start": 34.6,
+    "end": 34.74
+   },
+   {
+    "w": "API",
+    "start": 34.74,
+    "end": 35.1
+   },
+   {
+    "w": "result",
+    "start": 35.1,
+    "end": 35.48
+   },
+   {
+    "w": "has",
+    "start": 35.48,
+    "end": 35.84
+   },
+   {
+    "w": "its",
+    "start": 35.84,
+    "end": 36.02
+   },
+   {
+    "w": "limits.",
+    "start": 36.02,
+    "end": 36.42
+   },
+   {
+    "w": "This",
+    "start": 36.98,
+    "end": 37.18
+   },
+   {
+    "w": "server's",
+    "start": 37.18,
+    "end": 37.68
+   },
+   {
+    "w": "two",
+    "start": 37.68,
+    "end": 37.9
+   },
+   {
+    "w": "virtual",
+    "start": 37.9,
+    "end": 38.28
+   },
+   {
+    "w": "CPUs",
+    "start": 38.28,
+    "end": 38.76
+   },
+   {
+    "w": "sit",
+    "start": 38.76,
+    "end": 39.12
+   },
+   {
+    "w": "on",
+    "start": 39.12,
+    "end": 39.36
+   },
+   {
+    "w": "one",
+    "start": 39.36,
+    "end": 39.6
+   },
+   {
+    "w": "physical",
+    "start": 39.6,
+    "end": 40.04
+   },
+   {
+    "w": "core,",
+    "start": 40.04,
+    "end": 40.4
+   },
+   {
+    "w": "so",
+    "start": 40.6,
+    "end": 40.76
+   },
+   {
+    "w": "the",
+    "start": 40.76,
+    "end": 40.9
+   },
+   {
+    "w": "build",
+    "start": 40.9,
+    "end": 41.1
+   },
+   {
+    "w": "had",
+    "start": 41.1,
+    "end": 41.3
+   },
+   {
+    "w": "no",
+    "start": 41.3,
+    "end": 41.54
+   },
+   {
+    "w": "second",
+    "start": 41.54,
+    "end": 41.92
+   },
+   {
+    "w": "core",
+    "start": 41.92,
+    "end": 42.14
+   },
+   {
+    "w": "to",
+    "start": 42.14,
+    "end": 42.36
+   },
+   {
+    "w": "win",
+    "start": 42.36,
+    "end": 42.5
+   },
+   {
+    "w": "on.",
+    "start": 42.5,
+    "end": 42.76
+   },
+   {
+    "w": "With",
+    "start": 43.18,
+    "end": 43.42
+   },
+   {
+    "w": "real",
+    "start": 43.42,
+    "end": 43.68
+   },
+   {
+    "w": "cores",
+    "start": 43.68,
+    "end": 44.0
+   },
+   {
+    "w": "the",
+    "start": 44.14,
+    "end": 44.24
+   },
+   {
+    "w": "result",
+    "start": 44.24,
+    "end": 44.5
+   },
+   {
+    "w": "may",
+    "start": 44.5,
+    "end": 44.7
+   },
+   {
+    "w": "be",
+    "start": 44.7,
+    "end": 44.8
+   },
+   {
+    "w": "the",
+    "start": 44.8,
+    "end": 45.0
+   },
+   {
+    "w": "opposite,",
+    "start": 45.0,
+    "end": 45.26
+   },
+   {
+    "w": "and",
+    "start": 45.46,
+    "end": 45.72
+   },
+   {
+    "w": "I",
+    "start": 45.72,
+    "end": 45.82
+   },
+   {
+    "w": "didn't",
+    "start": 45.82,
+    "end": 46.06
+   },
+   {
+    "w": "measure",
+    "start": 46.06,
+    "end": 46.3
+   },
+   {
+    "w": "that.",
+    "start": 46.3,
+    "end": 46.58
+   },
+   {
+    "w": "On",
+    "start": 46.96,
+    "end": 47.12
+   },
+   {
+    "w": "the",
+    "start": 47.12,
+    "end": 47.3
+   },
+   {
+    "w": "pricing",
+    "start": 47.3,
+    "end": 47.56
+   },
+   {
+    "w": "job,",
+    "start": 47.56,
+    "end": 47.94
+   },
+   {
+    "w": "one",
+    "start": 48.32,
+    "end": 48.48
+   },
+   {
+    "w": "thread",
+    "start": 48.48,
+    "end": 48.7
+   },
+   {
+    "w": "of",
+    "start": 48.7,
+    "end": 48.88
+   },
+   {
+    "w": "the",
+    "start": 48.88,
+    "end": 49.02
+   },
+   {
+    "w": "build",
+    "start": 49.02,
+    "end": 49.22
+   },
+   {
+    "w": "without",
+    "start": 49.22,
+    "end": 49.56
+   },
+   {
+    "w": "the",
+    "start": 49.56,
+    "end": 49.84
+   },
+   {
+    "w": "GIL",
+    "start": 49.84,
+    "end": 50.22
+   },
+   {
+    "w": "was",
+    "start": 50.22,
+    "end": 50.6
+   },
+   {
+    "w": "12",
+    "start": 50.6,
+    "end": 51.02
+   },
+   {
+    "w": "to",
+    "start": 51.02,
+    "end": 51.02
+   },
+   {
+    "w": "17",
+    "start": 51.02,
+    "end": 51.74
+   },
+   {
+    "w": "percent",
+    "start": 51.74,
+    "end": 52.12
+   },
+   {
+    "w": "slower",
+    "start": 52.12,
+    "end": 52.56
+   },
+   {
+    "w": "than",
+    "start": 52.56,
+    "end": 52.8
+   },
+   {
+    "w": "normal",
+    "start": 52.8,
+    "end": 53.16
+   },
+   {
+    "w": "3.14.",
+    "start": 53.16,
+    "end": 54.14
+   }
+  ]
+ },
+ "10": {
+  "audio": "audio/long-10-s10-en.wav",
+  "seconds": 46.32,
+  "frames": 1420,
+  "words": [
+   {
+    "w": "Each",
+    "start": 0.0,
+    "end": 0.32
+   },
+   {
+    "w": "faster",
+    "start": 0.32,
+    "end": 0.78
+   },
+   {
+    "w": "runtime",
+    "start": 0.78,
+    "end": 1.18
+   },
+   {
+    "w": "has",
+    "start": 1.18,
+    "end": 1.54
+   },
+   {
+    "w": "a",
+    "start": 1.54,
+    "end": 1.8
+   },
+   {
+    "w": "price.",
+    "start": 1.8,
+    "end": 2.08
+   },
+   {
+    "w": "I",
+    "start": 2.8,
+    "end": 2.84
+   },
+   {
+    "w": "tried",
+    "start": 2.84,
+    "end": 3.06
+   },
+   {
+    "w": "to",
+    "start": 3.06,
+    "end": 3.26
+   },
+   {
+    "w": "install",
+    "start": 3.26,
+    "end": 3.64
+   },
+   {
+    "w": "eight",
+    "start": 3.64,
+    "end": 3.96
+   },
+   {
+    "w": "common",
+    "start": 3.96,
+    "end": 4.3
+   },
+   {
+    "w": "packages",
+    "start": 4.3,
+    "end": 4.72
+   },
+   {
+    "w": "on",
+    "start": 4.72,
+    "end": 4.98
+   },
+   {
+    "w": "each",
+    "start": 4.98,
+    "end": 5.22
+   },
+   {
+    "w": "one,",
+    "start": 5.22,
+    "end": 5.62
+   },
+   {
+    "w": "from",
+    "start": 5.8,
+    "end": 5.96
+   },
+   {
+    "w": "prebuilt",
+    "start": 5.96,
+    "end": 6.44
+   },
+   {
+    "w": "packages",
+    "start": 6.44,
+    "end": 6.9
+   },
+   {
+    "w": "only,",
+    "start": 6.9,
+    "end": 7.36
+   },
+   {
+    "w": "the",
+    "start": 7.66,
+    "end": 7.76
+   },
+   {
+    "w": "way",
+    "start": 7.76,
+    "end": 7.86
+   },
+   {
+    "w": "a",
+    "start": 7.86,
+    "end": 8.06
+   },
+   {
+    "w": "server",
+    "start": 8.06,
+    "end": 8.32
+   },
+   {
+    "w": "without",
+    "start": 8.32,
+    "end": 8.62
+   },
+   {
+    "w": "build",
+    "start": 8.62,
+    "end": 8.94
+   },
+   {
+    "w": "tools",
+    "start": 8.94,
+    "end": 9.22
+   },
+   {
+    "w": "installs",
+    "start": 9.22,
+    "end": 9.72
+   },
+   {
+    "w": "them.",
+    "start": 9.72,
+    "end": 10.08
+   },
+   {
+    "w": "Standard",
+    "start": 10.6,
+    "end": 10.94
+   },
+   {
+    "w": "Python",
+    "start": 10.94,
+    "end": 11.36
+   },
+   {
+    "w": "installed",
+    "start": 11.36,
+    "end": 11.96
+   },
+   {
+    "w": "all",
+    "start": 11.96,
+    "end": 12.36
+   },
+   {
+    "w": "eight.",
+    "start": 12.36,
+    "end": 12.72
+   },
+   {
+    "w": "The",
+    "start": 13.3,
+    "end": 13.5
+   },
+   {
+    "w": "build",
+    "start": 13.5,
+    "end": 13.7
+   },
+   {
+    "w": "without",
+    "start": 13.7,
+    "end": 14.02
+   },
+   {
+    "w": "the",
+    "start": 14.02,
+    "end": 14.24
+   },
+   {
+    "w": "GIL",
+    "start": 14.24,
+    "end": 14.7
+   },
+   {
+    "w": "installed",
+    "start": 14.7,
+    "end": 15.22
+   },
+   {
+    "w": "six.",
+    "start": 15.22,
+    "end": 15.74
+   },
+   {
+    "w": "PyPy",
+    "start": 16.46,
+    "end": 16.82
+   },
+   {
+    "w": "installed",
+    "start": 16.82,
+    "end": 17.44
+   },
+   {
+    "w": "one.",
+    "start": 17.44,
+    "end": 17.86
+   },
+   {
+    "w": "PyPy",
+    "start": 18.38,
+    "end": 18.76
+   },
+   {
+    "w": "also",
+    "start": 18.76,
+    "end": 19.2
+   },
+   {
+    "w": "used",
+    "start": 19.2,
+    "end": 19.54
+   },
+   {
+    "w": "more",
+    "start": 19.54,
+    "end": 19.74
+   },
+   {
+    "w": "than",
+    "start": 19.74,
+    "end": 19.96
+   },
+   {
+    "w": "twice",
+    "start": 19.96,
+    "end": 20.28
+   },
+   {
+    "w": "the",
+    "start": 20.28,
+    "end": 20.6
+   },
+   {
+    "w": "memory,",
+    "start": 20.6,
+    "end": 20.92
+   },
+   {
+    "w": "and",
+    "start": 21.16,
+    "end": 21.46
+   },
+   {
+    "w": "it",
+    "start": 21.46,
+    "end": 21.6
+   },
+   {
+    "w": "implements",
+    "start": 21.6,
+    "end": 21.98
+   },
+   {
+    "w": "Python",
+    "start": 21.98,
+    "end": 22.4
+   },
+   {
+    "w": "3.11,",
+    "start": 22.4,
+    "end": 23.3
+   },
+   {
+    "w": "so",
+    "start": 23.54,
+    "end": 23.7
+   },
+   {
+    "w": "the",
+    "start": 23.7,
+    "end": 23.9
+   },
+   {
+    "w": "newest",
+    "start": 23.9,
+    "end": 24.1
+   },
+   {
+    "w": "language",
+    "start": 24.1,
+    "end": 24.48
+   },
+   {
+    "w": "features",
+    "start": 24.48,
+    "end": 24.88
+   },
+   {
+    "w": "are",
+    "start": 24.88,
+    "end": 25.08
+   },
+   {
+    "w": "missing.",
+    "start": 25.08,
+    "end": 25.4
+   },
+   {
+    "w": "Three",
+    "start": 25.76,
+    "end": 26.04
+   },
+   {
+    "w": "options",
+    "start": 26.04,
+    "end": 26.44
+   },
+   {
+    "w": "I",
+    "start": 26.44,
+    "end": 26.68
+   },
+   {
+    "w": "didn't",
+    "start": 26.68,
+    "end": 27.06
+   },
+   {
+    "w": "test,",
+    "start": 27.06,
+    "end": 27.42
+   },
+   {
+    "w": "because",
+    "start": 27.66,
+    "end": 27.82
+   },
+   {
+    "w": "each",
+    "start": 27.82,
+    "end": 28.14
+   },
+   {
+    "w": "changes",
+    "start": 28.14,
+    "end": 28.52
+   },
+   {
+    "w": "more",
+    "start": 28.52,
+    "end": 28.9
+   },
+   {
+    "w": "than",
+    "start": 28.9,
+    "end": 29.12
+   },
+   {
+    "w": "the",
+    "start": 29.12,
+    "end": 29.28
+   },
+   {
+    "w": "runtime.",
+    "start": 29.28,
+    "end": 29.68
+   },
+   {
+    "w": "Polars",
+    "start": 30.34,
+    "end": 30.74
+   },
+   {
+    "w": "moves",
+    "start": 30.74,
+    "end": 31.06
+   },
+   {
+    "w": "the",
+    "start": 31.06,
+    "end": 31.26
+   },
+   {
+    "w": "loop",
+    "start": 31.26,
+    "end": 31.44
+   },
+   {
+    "w": "into",
+    "start": 31.44,
+    "end": 31.7
+   },
+   {
+    "w": "compiled",
+    "start": 31.7,
+    "end": 32.24
+   },
+   {
+    "w": "code,",
+    "start": 32.24,
+    "end": 32.68
+   },
+   {
+    "w": "when",
+    "start": 32.82,
+    "end": 33.0
+   },
+   {
+    "w": "the",
+    "start": 33.0,
+    "end": 33.12
+   },
+   {
+    "w": "job",
+    "start": 33.12,
+    "end": 33.28
+   },
+   {
+    "w": "can",
+    "start": 33.28,
+    "end": 33.48
+   },
+   {
+    "w": "be",
+    "start": 33.48,
+    "end": 33.62
+   },
+   {
+    "w": "written",
+    "start": 33.62,
+    "end": 33.82
+   },
+   {
+    "w": "as",
+    "start": 33.82,
+    "end": 34.02
+   },
+   {
+    "w": "operations",
+    "start": 34.02,
+    "end": 34.54
+   },
+   {
+    "w": "on",
+    "start": 34.54,
+    "end": 34.78
+   },
+   {
+    "w": "whole",
+    "start": 34.78,
+    "end": 35.02
+   },
+   {
+    "w": "columns.",
+    "start": 35.02,
+    "end": 35.54
+   },
+   {
+    "w": "Numba",
+    "start": 36.34,
+    "end": 36.42
+   },
+   {
+    "w": "is",
+    "start": 36.42,
+    "end": 36.72
+   },
+   {
+    "w": "a",
+    "start": 36.72,
+    "end": 36.84
+   },
+   {
+    "w": "JIT",
+    "start": 36.84,
+    "end": 37.12
+   },
+   {
+    "w": "for",
+    "start": 37.12,
+    "end": 37.34
+   },
+   {
+    "w": "numeric",
+    "start": 37.34,
+    "end": 37.72
+   },
+   {
+    "w": "functions,",
+    "start": 37.72,
+    "end": 38.26
+   },
+   {
+    "w": "and",
+    "start": 38.64,
+    "end": 38.68
+   },
+   {
+    "w": "it",
+    "start": 38.68,
+    "end": 38.8
+   },
+   {
+    "w": "fits",
+    "start": 38.8,
+    "end": 39.02
+   },
+   {
+    "w": "loops",
+    "start": 39.02,
+    "end": 39.28
+   },
+   {
+    "w": "over",
+    "start": 39.28,
+    "end": 39.56
+   },
+   {
+    "w": "numbers",
+    "start": 39.56,
+    "end": 39.98
+   },
+   {
+    "w": "better",
+    "start": 39.98,
+    "end": 40.4
+   },
+   {
+    "w": "than",
+    "start": 40.4,
+    "end": 40.66
+   },
+   {
+    "w": "loops",
+    "start": 40.66,
+    "end": 40.86
+   },
+   {
+    "w": "over",
+    "start": 40.86,
+    "end": 41.12
+   },
+   {
+    "w": "dictionaries.",
+    "start": 41.12,
+    "end": 41.82
+   },
+   {
+    "w": "More",
+    "start": 42.32,
+    "end": 42.48
+   },
+   {
+    "w": "processes",
+    "start": 42.48,
+    "end": 43.02
+   },
+   {
+    "w": "use",
+    "start": 43.02,
+    "end": 43.34
+   },
+   {
+    "w": "several",
+    "start": 43.34,
+    "end": 43.76
+   },
+   {
+    "w": "cores",
+    "start": 43.76,
+    "end": 44.1
+   },
+   {
+    "w": "today,",
+    "start": 44.1,
+    "end": 44.48
+   },
+   {
+    "w": "and",
+    "start": 44.8,
+    "end": 44.88
+   },
+   {
+    "w": "they",
+    "start": 44.88,
+    "end": 45.0
+   },
+   {
+    "w": "multiply",
+    "start": 45.0,
+    "end": 45.52
+   },
+   {
+    "w": "the",
+    "start": 45.52,
+    "end": 45.76
+   },
+   {
+    "w": "memory.",
+    "start": 45.76,
+    "end": 46.06
+   }
+  ]
+ },
+ "11": {
+  "audio": "audio/long-10-s11-en.wav",
+  "seconds": 75.12,
+  "frames": 2284,
+  "words": [
+   {
+    "w": "So",
+    "start": 0.0,
+    "end": 0.2
+   },
+   {
+    "w": "here",
+    "start": 0.2,
+    "end": 0.5
+   },
+   {
+    "w": "is",
+    "start": 0.5,
+    "end": 0.66
+   },
+   {
+    "w": "the",
+    "start": 0.66,
+    "end": 0.82
+   },
+   {
+    "w": "order",
+    "start": 0.82,
+    "end": 1.0
+   },
+   {
+    "w": "to",
+    "start": 1.0,
+    "end": 1.22
+   },
+   {
+    "w": "try",
+    "start": 1.22,
+    "end": 1.46
+   },
+   {
+    "w": "them,",
+    "start": 1.46,
+    "end": 1.74
+   },
+   {
+    "w": "cheapest",
+    "start": 2.02,
+    "end": 2.32
+   },
+   {
+    "w": "first.",
+    "start": 2.32,
+    "end": 2.84
+   },
+   {
+    "w": "Find",
+    "start": 3.58,
+    "end": 3.72
+   },
+   {
+    "w": "where",
+    "start": 3.72,
+    "end": 3.96
+   },
+   {
+    "w": "the",
+    "start": 3.96,
+    "end": 4.16
+   },
+   {
+    "w": "time",
+    "start": 4.16,
+    "end": 4.38
+   },
+   {
+    "w": "goes.",
+    "start": 4.38,
+    "end": 4.84
+   },
+   {
+    "w": "If",
+    "start": 5.28,
+    "end": 5.38
+   },
+   {
+    "w": "the",
+    "start": 5.38,
+    "end": 5.52
+   },
+   {
+    "w": "request",
+    "start": 5.52,
+    "end": 5.86
+   },
+   {
+    "w": "mostly",
+    "start": 5.86,
+    "end": 6.3
+   },
+   {
+    "w": "waits,",
+    "start": 6.3,
+    "end": 6.7
+   },
+   {
+    "w": "stop",
+    "start": 7.12,
+    "end": 7.24
+   },
+   {
+    "w": "there:",
+    "start": 7.24,
+    "end": 7.62
+   },
+   {
+    "w": "no",
+    "start": 8.02,
+    "end": 8.22
+   },
+   {
+    "w": "runtime",
+    "start": 8.22,
+    "end": 8.6
+   },
+   {
+    "w": "and",
+    "start": 8.6,
+    "end": 9.0
+   },
+   {
+    "w": "no",
+    "start": 9.0,
+    "end": 9.26
+   },
+   {
+    "w": "language",
+    "start": 9.26,
+    "end": 9.64
+   },
+   {
+    "w": "changed",
+    "start": 9.64,
+    "end": 9.98
+   },
+   {
+    "w": "the",
+    "start": 9.98,
+    "end": 10.22
+   },
+   {
+    "w": "response",
+    "start": 10.22,
+    "end": 10.56
+   },
+   {
+    "w": "time.",
+    "start": 10.56,
+    "end": 10.92
+   },
+   {
+    "w": "If",
+    "start": 11.34,
+    "end": 11.44
+   },
+   {
+    "w": "the",
+    "start": 11.44,
+    "end": 11.64
+   },
+   {
+    "w": "time",
+    "start": 11.64,
+    "end": 11.82
+   },
+   {
+    "w": "is",
+    "start": 11.82,
+    "end": 11.94
+   },
+   {
+    "w": "in",
+    "start": 11.94,
+    "end": 12.1
+   },
+   {
+    "w": "your",
+    "start": 12.1,
+    "end": 12.26
+   },
+   {
+    "w": "own",
+    "start": 12.26,
+    "end": 12.52
+   },
+   {
+    "w": "Python,",
+    "start": 12.52,
+    "end": 12.96
+   },
+   {
+    "w": "fix",
+    "start": 13.32,
+    "end": 13.46
+   },
+   {
+    "w": "the",
+    "start": 13.46,
+    "end": 13.7
+   },
+   {
+    "w": "loop.",
+    "start": 13.7,
+    "end": 13.92
+   },
+   {
+    "w": "Then",
+    "start": 14.44,
+    "end": 14.54
+   },
+   {
+    "w": "compile",
+    "start": 14.54,
+    "end": 15.02
+   },
+   {
+    "w": "the",
+    "start": 15.02,
+    "end": 15.22
+   },
+   {
+    "w": "hot",
+    "start": 15.22,
+    "end": 15.34
+   },
+   {
+    "w": "module",
+    "start": 15.34,
+    "end": 15.66
+   },
+   {
+    "w": "with",
+    "start": 15.66,
+    "end": 15.98
+   },
+   {
+    "w": "mypyc,",
+    "start": 15.98,
+    "end": 16.66
+   },
+   {
+    "w": "from",
+    "start": 16.66,
+    "end": 17.08
+   },
+   {
+    "w": "the",
+    "start": 17.08,
+    "end": 17.32
+   },
+   {
+    "w": "type",
+    "start": 17.32,
+    "end": 17.5
+   },
+   {
+    "w": "hints",
+    "start": 17.5,
+    "end": 17.7
+   },
+   {
+    "w": "you",
+    "start": 17.7,
+    "end": 17.88
+   },
+   {
+    "w": "already",
+    "start": 17.88,
+    "end": 18.16
+   },
+   {
+    "w": "have,",
+    "start": 18.16,
+    "end": 18.62
+   },
+   {
+    "w": "and",
+    "start": 18.62,
+    "end": 18.94
+   },
+   {
+    "w": "stay",
+    "start": 18.94,
+    "end": 19.26
+   },
+   {
+    "w": "on",
+    "start": 19.26,
+    "end": 19.48
+   },
+   {
+    "w": "standard",
+    "start": 19.48,
+    "end": 19.86
+   },
+   {
+    "w": "Python.",
+    "start": 19.86,
+    "end": 20.32
+   },
+   {
+    "w": "Use",
+    "start": 20.7,
+    "end": 20.9
+   },
+   {
+    "w": "PyPy",
+    "start": 20.9,
+    "end": 21.42
+   },
+   {
+    "w": "when",
+    "start": 21.42,
+    "end": 21.7
+   },
+   {
+    "w": "the",
+    "start": 21.7,
+    "end": 21.84
+   },
+   {
+    "w": "job",
+    "start": 21.84,
+    "end": 22.0
+   },
+   {
+    "w": "is",
+    "start": 22.0,
+    "end": 22.2
+   },
+   {
+    "w": "pure",
+    "start": 22.2,
+    "end": 22.5
+   },
+   {
+    "w": "Python,",
+    "start": 22.5,
+    "end": 23.04
+   },
+   {
+    "w": "runs",
+    "start": 23.28,
+    "end": 23.48
+   },
+   {
+    "w": "as",
+    "start": 23.48,
+    "end": 23.64
+   },
+   {
+    "w": "its",
+    "start": 23.64,
+    "end": 23.8
+   },
+   {
+    "w": "own",
+    "start": 23.8,
+    "end": 24.0
+   },
+   {
+    "w": "process,",
+    "start": 24.0,
+    "end": 24.46
+   },
+   {
+    "w": "and",
+    "start": 24.46,
+    "end": 24.82
+   },
+   {
+    "w": "its",
+    "start": 24.82,
+    "end": 25.02
+   },
+   {
+    "w": "packages",
+    "start": 25.02,
+    "end": 25.36
+   },
+   {
+    "w": "install.",
+    "start": 25.36,
+    "end": 25.9
+   },
+   {
+    "w": "It",
+    "start": 26.16,
+    "end": 26.34
+   },
+   {
+    "w": "needs",
+    "start": 26.34,
+    "end": 26.56
+   },
+   {
+    "w": "no",
+    "start": 26.56,
+    "end": 26.88
+   },
+   {
+    "w": "code",
+    "start": 26.88,
+    "end": 27.16
+   },
+   {
+    "w": "change.",
+    "start": 27.16,
+    "end": 27.58
+   },
+   {
+    "w": "If",
+    "start": 27.58,
+    "end": 28.04
+   },
+   {
+    "w": "that",
+    "start": 28.04,
+    "end": 28.22
+   },
+   {
+    "w": "is",
+    "start": 28.22,
+    "end": 28.36
+   },
+   {
+    "w": "not",
+    "start": 28.36,
+    "end": 28.52
+   },
+   {
+    "w": "enough,",
+    "start": 28.52,
+    "end": 28.88
+   },
+   {
+    "w": "rewrite",
+    "start": 29.24,
+    "end": 29.54
+   },
+   {
+    "w": "the",
+    "start": 29.54,
+    "end": 29.78
+   },
+   {
+    "w": "hot",
+    "start": 29.78,
+    "end": 29.92
+   },
+   {
+    "w": "function.",
+    "start": 29.92,
+    "end": 30.34
+   },
+   {
+    "w": "Cython",
+    "start": 30.96,
+    "end": 31.2
+   },
+   {
+    "w": "with",
+    "start": 31.2,
+    "end": 31.38
+   },
+   {
+    "w": "its",
+    "start": 31.38,
+    "end": 31.56
+   },
+   {
+    "w": "types",
+    "start": 31.56,
+    "end": 31.84
+   },
+   {
+    "w": "gave",
+    "start": 31.84,
+    "end": 32.12
+   },
+   {
+    "w": "the",
+    "start": 32.12,
+    "end": 32.3
+   },
+   {
+    "w": "most",
+    "start": 32.3,
+    "end": 32.5
+   },
+   {
+    "w": "in",
+    "start": 32.5,
+    "end": 32.74
+   },
+   {
+    "w": "this",
+    "start": 32.74,
+    "end": 32.9
+   },
+   {
+    "w": "test.",
+    "start": 32.9,
+    "end": 33.28
+   },
+   {
+    "w": "The",
+    "start": 33.62,
+    "end": 33.76
+   },
+   {
+    "w": "Rust",
+    "start": 33.76,
+    "end": 33.88
+   },
+   {
+    "w": "function",
+    "start": 33.88,
+    "end": 34.26
+   },
+   {
+    "w": "gave",
+    "start": 34.26,
+    "end": 34.54
+   },
+   {
+    "w": "less,",
+    "start": 34.54,
+    "end": 34.9
+   },
+   {
+    "w": "and",
+    "start": 34.9,
+    "end": 35.32
+   },
+   {
+    "w": "it",
+    "start": 35.32,
+    "end": 35.48
+   },
+   {
+    "w": "adds",
+    "start": 35.48,
+    "end": 35.66
+   },
+   {
+    "w": "a",
+    "start": 35.66,
+    "end": 35.82
+   },
+   {
+    "w": "second",
+    "start": 35.82,
+    "end": 36.06
+   },
+   {
+    "w": "language.",
+    "start": 36.06,
+    "end": 36.52
+   },
+   {
+    "w": "And",
+    "start": 36.96,
+    "end": 37.08
+   },
+   {
+    "w": "consider",
+    "start": 37.08,
+    "end": 37.46
+   },
+   {
+    "w": "the",
+    "start": 37.46,
+    "end": 37.68
+   },
+   {
+    "w": "full",
+    "start": 37.68,
+    "end": 37.92
+   },
+   {
+    "w": "rewrite",
+    "start": 37.92,
+    "end": 38.36
+   },
+   {
+    "w": "only",
+    "start": 38.7,
+    "end": 38.98
+   },
+   {
+    "w": "when",
+    "start": 38.98,
+    "end": 39.18
+   },
+   {
+    "w": "you",
+    "start": 39.18,
+    "end": 39.28
+   },
+   {
+    "w": "can",
+    "start": 39.28,
+    "end": 39.44
+   },
+   {
+    "w": "show",
+    "start": 39.44,
+    "end": 39.66
+   },
+   {
+    "w": "with",
+    "start": 39.66,
+    "end": 39.86
+   },
+   {
+    "w": "numbers",
+    "start": 39.86,
+    "end": 40.2
+   },
+   {
+    "w": "that",
+    "start": 40.2,
+    "end": 40.58
+   },
+   {
+    "w": "the",
+    "start": 40.58,
+    "end": 40.76
+   },
+   {
+    "w": "rest",
+    "start": 40.76,
+    "end": 40.98
+   },
+   {
+    "w": "is",
+    "start": 40.98,
+    "end": 41.18
+   },
+   {
+    "w": "not",
+    "start": 41.18,
+    "end": 41.42
+   },
+   {
+    "w": "enough.",
+    "start": 41.42,
+    "end": 41.9
+   },
+   {
+    "w": "The",
+    "start": 42.3,
+    "end": 42.36
+   },
+   {
+    "w": "trade-off:",
+    "start": 42.36,
+    "end": 43.05
+   },
+   {
+    "w": "mypyc",
+    "start": 43.05,
+    "end": 43.74
+   },
+   {
+    "w": "needs",
+    "start": 43.74,
+    "end": 44.12
+   },
+   {
+    "w": "type",
+    "start": 44.12,
+    "end": 44.46
+   },
+   {
+    "w": "hints",
+    "start": 44.46,
+    "end": 44.68
+   },
+   {
+    "w": "and",
+    "start": 44.68,
+    "end": 44.96
+   },
+   {
+    "w": "a",
+    "start": 44.96,
+    "end": 45.2
+   },
+   {
+    "w": "compile",
+    "start": 45.2,
+    "end": 45.38
+   },
+   {
+    "w": "step.",
+    "start": 45.38,
+    "end": 45.82
+   },
+   {
+    "w": "Cython's",
+    "start": 46.32,
+    "end": 46.72
+   },
+   {
+    "w": "types",
+    "start": 46.72,
+    "end": 46.94
+   },
+   {
+    "w": "gave",
+    "start": 46.94,
+    "end": 47.2
+   },
+   {
+    "w": "the",
+    "start": 47.2,
+    "end": 47.4
+   },
+   {
+    "w": "biggest",
+    "start": 47.4,
+    "end": 47.64
+   },
+   {
+    "w": "gain",
+    "start": 47.64,
+    "end": 47.92
+   },
+   {
+    "w": "from",
+    "start": 47.92,
+    "end": 48.14
+   },
+   {
+    "w": "Python,",
+    "start": 48.14,
+    "end": 48.52
+   },
+   {
+    "w": "and",
+    "start": 48.52,
+    "end": 48.88
+   },
+   {
+    "w": "the",
+    "start": 48.88,
+    "end": 49.04
+   },
+   {
+    "w": "hot",
+    "start": 49.04,
+    "end": 49.16
+   },
+   {
+    "w": "function",
+    "start": 49.16,
+    "end": 49.54
+   },
+   {
+    "w": "is",
+    "start": 49.54,
+    "end": 49.78
+   },
+   {
+    "w": "no",
+    "start": 49.78,
+    "end": 50.04
+   },
+   {
+    "w": "longer",
+    "start": 50.04,
+    "end": 50.34
+   },
+   {
+    "w": "plain",
+    "start": 50.34,
+    "end": 50.64
+   },
+   {
+    "w": "Python.",
+    "start": 50.64,
+    "end": 51.12
+   },
+   {
+    "w": "PyPy",
+    "start": 51.56,
+    "end": 51.88
+   },
+   {
+    "w": "needs",
+    "start": 51.88,
+    "end": 52.22
+   },
+   {
+    "w": "no",
+    "start": 52.22,
+    "end": 52.5
+   },
+   {
+    "w": "code",
+    "start": 52.5,
+    "end": 52.78
+   },
+   {
+    "w": "change,",
+    "start": 52.78,
+    "end": 53.12
+   },
+   {
+    "w": "and",
+    "start": 53.12,
+    "end": 53.4
+   },
+   {
+    "w": "takes",
+    "start": 53.4,
+    "end": 53.62
+   },
+   {
+    "w": "away",
+    "start": 53.62,
+    "end": 53.86
+   },
+   {
+    "w": "most",
+    "start": 53.86,
+    "end": 54.22
+   },
+   {
+    "w": "compiled",
+    "start": 54.22,
+    "end": 54.66
+   },
+   {
+    "w": "packages.",
+    "start": 54.66,
+    "end": 55.16
+   },
+   {
+    "w": "Rust",
+    "start": 55.16,
+    "end": 55.9
+   },
+   {
+    "w": "adds",
+    "start": 55.9,
+    "end": 56.22
+   },
+   {
+    "w": "a",
+    "start": 56.22,
+    "end": 56.42
+   },
+   {
+    "w": "second",
+    "start": 56.42,
+    "end": 56.66
+   },
+   {
+    "w": "language,",
+    "start": 56.66,
+    "end": 57.04
+   },
+   {
+    "w": "and",
+    "start": 57.04,
+    "end": 57.34
+   },
+   {
+    "w": "a",
+    "start": 57.34,
+    "end": 57.5
+   },
+   {
+    "w": "build",
+    "start": 57.5,
+    "end": 57.7
+   },
+   {
+    "w": "for",
+    "start": 57.7,
+    "end": 57.92
+   },
+   {
+    "w": "every",
+    "start": 57.92,
+    "end": 58.26
+   },
+   {
+    "w": "platform.",
+    "start": 58.26,
+    "end": 58.8
+   },
+   {
+    "w": "A",
+    "start": 59.18,
+    "end": 59.3
+   },
+   {
+    "w": "full",
+    "start": 59.3,
+    "end": 59.52
+   },
+   {
+    "w": "rewrite",
+    "start": 59.52,
+    "end": 59.86
+   },
+   {
+    "w": "gives",
+    "start": 59.86,
+    "end": 60.14
+   },
+   {
+    "w": "the",
+    "start": 60.14,
+    "end": 60.3
+   },
+   {
+    "w": "most,",
+    "start": 60.3,
+    "end": 60.64
+   },
+   {
+    "w": "and",
+    "start": 60.64,
+    "end": 60.98
+   },
+   {
+    "w": "it",
+    "start": 60.98,
+    "end": 61.12
+   },
+   {
+    "w": "costs",
+    "start": 61.12,
+    "end": 61.44
+   },
+   {
+    "w": "every",
+    "start": 61.44,
+    "end": 61.88
+   },
+   {
+    "w": "line",
+    "start": 61.88,
+    "end": 62.18
+   },
+   {
+    "w": "of",
+    "start": 62.18,
+    "end": 62.36
+   },
+   {
+    "w": "the",
+    "start": 62.36,
+    "end": 62.52
+   },
+   {
+    "w": "service.",
+    "start": 62.52,
+    "end": 62.92
+   },
+   {
+    "w": "Find",
+    "start": 63.52,
+    "end": 63.62
+   },
+   {
+    "w": "where",
+    "start": 63.62,
+    "end": 63.84
+   },
+   {
+    "w": "the",
+    "start": 63.84,
+    "end": 63.96
+   },
+   {
+    "w": "time",
+    "start": 63.96,
+    "end": 64.24
+   },
+   {
+    "w": "goes",
+    "start": 64.24,
+    "end": 64.7
+   },
+   {
+    "w": "before",
+    "start": 64.7,
+    "end": 65.26
+   },
+   {
+    "w": "you",
+    "start": 65.26,
+    "end": 65.56
+   },
+   {
+    "w": "change",
+    "start": 65.56,
+    "end": 65.76
+   },
+   {
+    "w": "the",
+    "start": 65.76,
+    "end": 65.98
+   },
+   {
+    "w": "runtime.",
+    "start": 65.98,
+    "end": 66.32
+   },
+   {
+    "w": "The",
+    "start": 66.96,
+    "end": 67.0
+   },
+   {
+    "w": "code",
+    "start": 67.0,
+    "end": 67.3
+   },
+   {
+    "w": "and",
+    "start": 67.3,
+    "end": 67.46
+   },
+   {
+    "w": "the",
+    "start": 67.46,
+    "end": 67.54
+   },
+   {
+    "w": "full",
+    "start": 67.54,
+    "end": 67.78
+   },
+   {
+    "w": "results",
+    "start": 67.78,
+    "end": 68.2
+   },
+   {
+    "w": "are",
+    "start": 68.2,
+    "end": 68.4
+   },
+   {
+    "w": "in",
+    "start": 68.4,
+    "end": 68.5
+   },
+   {
+    "w": "the",
+    "start": 68.5,
+    "end": 68.62
+   },
+   {
+    "w": "description.",
+    "start": 68.62,
+    "end": 69.06
+   },
+   {
+    "w": "Where",
+    "start": 69.72,
+    "end": 69.8
+   },
+   {
+    "w": "does",
+    "start": 69.8,
+    "end": 69.98
+   },
+   {
+    "w": "your",
+    "start": 69.98,
+    "end": 70.18
+   },
+   {
+    "w": "slowest",
+    "start": 70.18,
+    "end": 70.68
+   },
+   {
+    "w": "Python",
+    "start": 70.68,
+    "end": 70.98
+   },
+   {
+    "w": "path",
+    "start": 70.98,
+    "end": 71.26
+   },
+   {
+    "w": "spend",
+    "start": 71.26,
+    "end": 71.56
+   },
+   {
+    "w": "its",
+    "start": 71.56,
+    "end": 71.74
+   },
+   {
+    "w": "time:",
+    "start": 71.74,
+    "end": 72.08
+   },
+   {
+    "w": "computing,",
+    "start": 72.4,
+    "end": 72.8
+   },
+   {
+    "w": "or",
+    "start": 72.8,
+    "end": 73.22
+   },
+   {
+    "w": "waiting?",
+    "start": 73.22,
+    "end": 73.52
+   },
+   {
+    "w": "Tell",
+    "start": 74.06,
+    "end": 74.16
+   },
+   {
+    "w": "me",
+    "start": 74.16,
+    "end": 74.3
+   },
+   {
+    "w": "in",
+    "start": 74.3,
+    "end": 74.38
+   },
+   {
+    "w": "the",
+    "start": 74.38,
+    "end": 74.52
+   },
+   {
+    "w": "comments.",
+    "start": 74.52,
+    "end": 74.78
+   }
+  ]
+ }
+}
