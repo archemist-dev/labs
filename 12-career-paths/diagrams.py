@@ -679,7 +679,11 @@ HEAT_SPOTS = (("US", "boards", "us", (39.5, -98.0), (-190, -6, "end")),
               ("UK", "boards", "uk", (53.5, -1.5), (-56, -58, "end")),
               ("Europe", "boards", "europe", (48.0, 17.0), (70, -34, "start")),
               ("Singapore", "singapore", "singapore", (1.3, 103.8), (0, 96, "middle")),
-              ("Latin America", "latam", "latam", (-12.0, -55.0), (0, 96, "middle")))
+              ("Latin America", "latam", "latam", (-12.0, -55.0), (0, 96, "middle")),
+              # no job post states pay in these three: the developer survey's median instead, drawn as a ring
+              ("Middle East", "survey", "middle_east", (26.0, 45.0), (40, 84, "start")),
+              ("CIS", "survey", "cis", (58.0, 76.0), (70, -14, "start")),
+              ("Africa", "survey", "africa", (2.0, 22.0), (-130, 56, "end")))
 COVER_ROLES = (("Staff engineer", "staff"), ("AI engineer", "ai_engineer"), ("Forward deployed", "fde"))
 
 
@@ -723,8 +727,10 @@ def _heat_dots(points, spots, hot):
 def _spot_labels(spots_px, pays):
     halo = f' paint-order="stroke" stroke="{BG}" stroke-width="10" stroke-linejoin="round"'
     out = []
-    for (name, *_rest, (dx, dy, anchor)), (x, y), pay in zip(HEAT_SPOTS, spots_px, pays):
-        out += [dot(x, y, 7, FG, BG), text(x + dx, y + dy, name, 26, LIGHT, MONO, 700, anchor, halo),
+    for (name, source, *_rest, (dx, dy, anchor)), (x, y), pay in zip(HEAT_SPOTS, spots_px, pays):
+        mark = (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{BG}" stroke="{FG}" stroke-width="4"/>' if source == "survey"
+                else dot(x, y, 7, FG, BG))
+        out += [mark, text(x + dx, y + dy, name, 26, LIGHT, MONO, 700, anchor, halo),
                 text(x + dx, y + dy + 46, f"${pay / 1000:.0f}k", 46, FG, MONO, 800, anchor, halo)]
     return out
 
@@ -735,8 +741,8 @@ def _cover_head(data, x_roles):
     paths = data["deeper"]["paths"]
     total = data["sources"]["total"]  # open postings read; "200k+" is this number rounded down
     b = [text(120, 112, f"{total // 1000}k+ job posts analyzed · December 2026", 30, LIGHT, MONO, 700),
-         text(120, 212, "3 roles grew.", 84, FG, SANS, 800), text(120, 310, "The hot AI titles didn’t.", 84, FG, SANS, 800),
-         rect(122, 340, 160, 10, AMBER, rx=5), text(1800, 112, "US posted pay range", 26, MUTED, MONO, 400, "end")]
+         text(120, 208, "Where the jobs are in 2027", 72, FG, SANS, 800), text(120, 298, "and what they pay", 72, FG, SANS, 800),
+         rect(122, 330, 160, 10, AMBER, rx=5), text(1800, 112, "US posted pay range", 26, MUTED, MONO, 400, "end")]
     for i, (label, k) in enumerate(COVER_ROLES):
         y = 132 + i * 72
         b += [f'<polygon points="{x_roles},{y + 46} {x_roles + 24},{y + 46} {x_roles + 12},{y + 24}" fill="{GREEN}"/>',
@@ -752,12 +758,13 @@ def _cover_head(data, x_roles):
 
 def _pays(data):
     src = data["pay_regions"]["sources"]
-    return [src[s][k]["all_tech"]["mid_usd"] for _, s, k, *_ in HEAT_SPOTS]
+    return [src[s][k]["all_developers" if s == "survey" else "all_tech"]["mid_usd"] for _, s, k, *_ in HEAT_SPOTS]
 
 
 def cover_map(hot):
     def draw(data):
-        """Flat dotted world map: the middle of posted pay for all tech jobs in six regions, as heat."""
+        """Flat dotted world map: the middle of posted pay for all tech jobs in six regions, as heat, and the
+        developer survey's median pay in three regions where no job post states a range."""
         pays = _pays(data)
         x0, y0, w, lat_top, lat_bottom = 120, 430, 1680, 76.0, -56.0
         h = w * (lat_top - lat_bottom) / 360
@@ -775,7 +782,8 @@ def cover_map(hot):
         spots_px = [px(*ll) for _, _, _, ll, _ in HEAT_SPOTS]
         spots = [(x, y, pay / max(pays)) for (x, y), pay in zip(spots_px, pays)]
         b = _cover_head(data, 1100) + _heat_dots(points, spots, hot) + _spot_labels(spots_px, pays)
-        b.append(text(1800, 1046, "on the map: middle of posted pay, all tech jobs, USD", 24, MUTED, MONO, 400, "end"))
+        b.append(text(1800, 1046, "● posted pay, all tech jobs · ○ developer survey, no posted pay there · USD",
+                      24, MUTED, MONO, 400, "end"))
         return cover_frame("".join(b))
     return draw
 
