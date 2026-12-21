@@ -744,8 +744,9 @@ def _cover_head(data, x_roles):
               text(1800, y + 50, f"${paths[k]['pay_low'] / 1000:.0f}k – ${paths[k]['pay_high'] / 1000:.0f}k", 34, FG, MONO, 800, "end"),
               line(x_roles, y + 70, 1800, y + 70, GRID, 2)]
     n = round(v["companies"] / v["paths_companies"]["ai_architect"])
-    b += [dot(x_roles + 12, 372, 9, RED), text(x_roles + 44, 384, "AI architect", 34, LIGHT, SANS, 800),
-          text(1800, 384, f"1 company in {n} hiring", 30, LIGHT, MONO, 700, "end")]
+    y = 132 + len(COVER_ROLES) * 72  # the hot title as a fourth row in the same type; only its cue differs
+    b += [dot(x_roles + 12, y + 36, 10, RED), text(x_roles + 44, y + 50, "AI architect", 38, FG, SANS, 800),
+          text(1800, y + 50, f"1 in {n} hiring", 34, FG, MONO, 800, "end")]
     return b
 
 
