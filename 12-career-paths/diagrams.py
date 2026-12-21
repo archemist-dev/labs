@@ -47,12 +47,12 @@ def dot(x, y, r, color, stroke=None):
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{color}"{s}/>'
 
 
-def frame(title, subtitle, body):
-    return (f'<svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">'
-            f'{rect(0, 0, W, H, BG, rx=0)}{text(80, 120, title, 72, weight=800)}'
+def frame(title, subtitle, body, h=H):
+    return (f'<svg viewBox="0 0 {W} {h}" width="{W}" height="{h}" xmlns="http://www.w3.org/2000/svg">'
+            f'{rect(0, 0, W, h, BG, rx=0)}{text(80, 120, title, 72, weight=800)}'
             f'{rect(80, 146, 120, 8, AMBER, rx=4)}{text(80, 210, subtitle, 28, MUTED, MONO, 400)}{body}'
-            f'<svg x="80" y="{H - 78}" width="48" height="48" viewBox="0 0 512 512">{LOGO}</svg>'
-            f'{text(138, H - 40, "ARCHEMIST", 24, MUTED, MONO, 800, extra=SPACED)}</svg>')
+            f'<svg x="80" y="{h - 78}" width="48" height="48" viewBox="0 0 512 512">{LOGO}</svg>'
+            f'{text(138, h - 40, "ARCHEMIST", 24, MUTED, MONO, 800, extra=SPACED)}</svg>')
 
 
 LOGO = """<g transform="translate(0,-13)"><defs><clipPath id="liquid"><rect x="0" y="232" width="512" height="280"/></clipPath></defs>
@@ -89,7 +89,7 @@ def light(fn):
 
 
 def load():
-    return {k: json.loads((HERE / f"{k}.json").read_text()) for k in ("counts", "ats_counts", "by_region", "skills", "sources", "deeper", "pay_regions")}
+    return {k: json.loads((HERE / f"{k}.json").read_text()) for k in ("counts", "ats_counts", "by_region", "skills", "sources", "deeper", "pay_regions", "all_sources")}
 
 
 def pct(n, d):
@@ -130,20 +130,67 @@ def lines_chart(series, years, top, x0, x1, y0, y1, label_x, unit_step):
 
 # The roles on the trend chart: the three that grew (green), the large ones that held or fell (gray).
 # Frontend has its own chart (frontend()), next to the title that took its place.
-TREND = (("Backend", "backend", LIGHT, False), ("Staff / principal", "staff", GREEN, True),
-         ("SRE / platform", "sre_platform", GRAY, False), ("AI engineer", "ai_engineer", GREEN, True),
-         ("Forward deployed", "fde", GREEN, True))
+GROW_H = 1240
+MARK_COLOR = {"up": GREEN, "down": RED, "flat": LIGHT}
+
+
+def spark(values, x, y, w, h, color):
+    top = max(values) or 1
+    pts = [(x + i * w / (len(values) - 1), y + h - v / top * h) for i, v in enumerate(values)]
+    path = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+    return (f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="3.5" stroke-linejoin="round" '
+            f'stroke-linecap="round"/>{dot(pts[-1][0], pts[-1][1], 5.5, color)}')
+
+
+def pair(a, b):
+    d = 2 if max(a, b) < 1 else 1
+    return f"{a:.{d}f} → {b:.{d}f}%"
+
+
+def trend_cell(c, x, y, first):
+    """One role in one trend source: the yearly shares as a small line, then first year → last year."""
+    if c is None:
+        return text(x + 82, y + 26, "–", 22, GRAY, MONO, 700)
+    if c["mark"] == "new":
+        return text(x, y + 26, f"new in ’{c['years'][0][2:]}: {c['shares'][0]:.1f}%", 22, LIGHT, MONO, 700)
+    if c["mark"] == "small":
+        return text(x + 82, y + 26, f"{c['counts'][0]} → {c['counts'][-1]}", 22, GRAY, MONO, 700)
+    color = MARK_COLOR[c["mark"]]
+    lead = (spark(c["shares"], x, y + 9, 64, 20, color) if len(c["shares"]) > 2 and c["years"][0] == first
+            else text(x + 6, y + 25, f"’{c['years'][0][2:]} →", 18, MUTED, MONO, 400))
+    return lead + text(x + 82, y + 26, pair(c["shares"][0], c["shares"][-1]), 22,
+                       FG if c["mark"] == "flat" else color, MONO, 800)
 
 
 def growth(data):
-    """Share of HN "Who is hiring?" posts naming each role, per year."""
-    by = data["counts"]["by_year"]
-    years = sorted(by)
-    series = [(name, [pct(by[y][k], by[y]["posts"]) for y in years], c, bold) for name, k, c, bold in TREND]
-    total = sum(by[y]["posts"] for y in years)
-    b = lines_chart(series, years, 21, 230, 1040, 760, 290, 1100, 3)
-    return frame("Three roles grew in job posts",
-                 f"share of HN “Who is hiring?” posts naming the role · {total:,} posts · {years[0]}–{years[-1]}", "".join(b))
+    """Every role in every source: three trends (yearly share as a small line, first → last year) and the
+    share of hiring companies in two government portals today."""
+    d = data["all_sources"]
+    cols = (("Hacker News posts", "hn", "2019"), ("Sweden job ads", "sweden", "2020"), ("Developer survey", "survey", "2023"))
+    x0, cw, y0, rh = 448, 278, 330, 38
+    b = []
+    for j, (head, _, first) in enumerate(cols):
+        b += [text(x0 + j * cw, y0 - 44, head, 24, FG, SANS, 800), text(x0 + j * cw, y0 - 16, f"{first} → 2026", 20, MUTED, MONO, 400)]
+    tx = x0 + 3 * cw + 20
+    b.append(line(tx - 18, y0 - 70, tx - 18, y0 + len(d["rows"]) * rh, GRID, 3))
+    for j, head in enumerate(("Germany", "Singapore")):
+        cx = tx + 56 + j * 132
+        b += [text(cx, y0 - 44, head, 24, FG, SANS, 800, "middle"), text(cx, y0 - 16, "today", 20, MUTED, MONO, 400, "middle")]
+    for i, r in enumerate(d["rows"]):
+        y = y0 + i * rh
+        if i % 2 == 0:
+            b.append(rect(70, y + 2, 1460, rh - 4, PANEL, rx=10))
+        b.append(text(90, y + 27, r["label"], 24, FG, SANS, 800))
+        for j, (_, k, first) in enumerate(cols):
+            b.append(trend_cell(r[k], x0 + j * cw, y, first))
+        for j, k in enumerate(("germany", "singapore")):
+            v = r[k]["share"]
+            b.append(text(tx + 56 + j * 132, y + 26, f"{v:.1f}%", 22, FG if v >= 1 else GRAY, MONO, 800, "middle"))
+    b.append(text(1520, GROW_H - 40, "green, red: last 2 years against the first 2, a quarter or more · gray: under 50 a year",
+                  20, MUTED, MONO, 400, "end"))
+    return frame("Which roles grew, source by source",
+                 "share of posts, ads or survey answers naming the role · share of hiring companies today",
+                 "".join(b), GROW_H)
 
 
 # Openings on company job boards (view no_hn: the companies not found through HN, so the sources stay apart).
@@ -558,12 +605,61 @@ def cover_c(data):
     return cover_frame("".join(b))
 
 
+def cover_d(data):
+    """The board: six titles, each with its Hacker News line on one scale and how many companies hire it today."""
+    by = data["counts"]["by_year"]
+    years = sorted(by)
+    v = data["ats_counts"]["views"]["no_hn"]
+    rows = (("Forward deployed engineer", "fde", "up"), ("AI engineer", "ai_engineer", "up"), ("Staff engineer", "staff", "up"),
+            ("Frontend", "frontend", "down"), ("AI architect", "ai_architect", "hot"), ("Prompt engineer", "prompt_engineer", "hot"))
+    series = {k: [pct(by[y][k], by[y]["posts"]) for y in years] for _, k, _ in rows}
+    b = [text(120, 120, f"8 years of job posts · open jobs at {v['companies']:,} companies", 32, LIGHT, MONO, 700),
+         text(120, 236, "3 roles grew.", 96, FG, SANS, 800), text(120, 346, "The hot AI titles didn’t.", 96, FG, SANS, 800),
+         rect(122, 378, 160, 10, AMBER, rx=5),
+         text(1010, 446, f"posts ’{years[0][2:]} → ’{years[-1][2:]}, own scale", 26, MUTED, MONO, 400),
+         text(1800, 446, "companies hiring", 26, MUTED, MONO, 400, "end")]
+    sx, sw, sh, rh = 1010, 380, 58, 94
+    for i, (label, k, kind) in enumerate(rows):
+        y = 468 + i * rh
+        cue = GREEN if kind == "up" else RED
+        if kind == "hot":
+            b.append(dot(140, y + 44, 10, cue))
+        else:
+            tip, base = (y + 30, y + 56) if kind == "up" else (y + 58, y + 32)
+            b.append(f'<polygon points="126,{base} 154,{base} 140,{tip}" fill="{cue}"/>')
+        top = max(max(series[k]), 2.0)  # % of posts; under 2% a line stays near the floor
+        pts = [(sx + j * sw / (len(years) - 1), y + 14 + sh - val / top * sh) for j, val in enumerate(series[k])]
+        path = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+        n = v["paths_companies"][k]
+        b += [text(184, y + 60, label, 52, FG if kind != "hot" else LIGHT, SANS, 800),
+              f'<polyline points="{path}" fill="none" stroke="{FG}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>',
+              dot(pts[-1][0], pts[-1][1], 9, cue), text(1800, y + 60, f"1 in {round(v['companies'] / n)}", 52, FG, MONO, 800, "end"),
+              line(120, y + rh - 4, 1800, y + rh - 4, GRID, 2)]
+    return cover_frame("".join(b))
+
+
+def cover_e(data):
+    """Curiosity and one big number: the role most engineers can't explain, next to the title every list names."""
+    by = data["counts"]["by_year"]
+    total = sum(by[y]["ai_architect"] for y in by)
+    b = [text(120, 130, "Hacker News job posts · 2023 → 2026", 34, LIGHT, MONO, 700),
+         text(120, 470, f"{by['2023']['fde']} → {by['2026']['fde']}", 330, FG, MONO, 800), rect(122, 530, 160, 10, AMBER, rx=5),
+         dot(136, 640, 13, GREEN), text(176, 664, "forward deployed engineer", 84, FG, SANS, 800),
+         text(120, 760, "the role most engineers can’t explain", 40, LIGHT, MONO, 700),
+         line(120, 836, 1800, 836, GRID, 3),
+         dot(136, 926, 13, RED), text(176, 946, "AI architect", 64, LIGHT, SANS, 800),
+         text(1800, 946, f"{total} posts in {len(by)} years", 64, LIGHT, MONO, 800, "end")]
+    return cover_frame("".join(b))
+
+
 BASE = {"Career - 1 Growth": growth, "Career - 2 Hype": hype, "Career - 3 Regions": regions,
         "Career - 4 Frontend": frontend, "Career - 5 Where to go": where_to_go, "Career - 6 Skills": skills,
         "Career - 7 Beyond code": beyond, "Career - 8 Sources": sources, "Career - 9 Pay": pay, "Career - 10 Posted pay": posted,
-        "Career - Cover A": cover_a, "Career - Cover B": cover_b, "Career - Cover C": cover_c}
+        "Career - Cover A": cover_a, "Career - Cover B": cover_b, "Career - Cover C": cover_c,
+        "Career - Cover D": cover_d, "Career - Cover E": cover_e}
 DIAGRAMS = {f"{k}{m}": (light(fn) if m else fn) for k, fn in BASE.items() for m in ("", " Light")}
-SIZES = {f"Career - Cover {c}{m}": (CW, CH) for c in "ABC" for m in ("", " Light")}
+SIZES = {f"Career - Cover {c}{m}": (CW, CH, 1) for c in "ABCDE" for m in ("", " Light")}
+SIZES.update({f"Career - 1 Growth{m}": (W, GROW_H, 2) for m in ("", " Light")})
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800'
          '&family=JetBrains+Mono:wght@400;700;800&display=block" rel="stylesheet">')
 
@@ -574,9 +670,9 @@ def render(name, svg, out):
         page.write_text(f'<!doctype html><html><head><meta charset="utf-8">{FONTS}'
                         f'<style>html,body{{margin:0;background:{BG}}}</style></head><body>{svg}</body></html>',
                         encoding="utf-8")
-        w, h = SIZES.get(name, (W, H))
+        w, h, scale = SIZES.get(name, (W, H, 2))
         subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", f"--window-size={w},{h}",
-                        f"--force-device-scale-factor={1 if name in SIZES else 2}", "--virtual-time-budget=8000",
+                        f"--force-device-scale-factor={scale}", "--virtual-time-budget=8000",
                         f"--screenshot={out / (name + '.png')}", page.as_uri()], check=True, capture_output=True)
     print(out / f"{name}.png")
 
