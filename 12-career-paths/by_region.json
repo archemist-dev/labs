@@ -1,0 +1,1955 @@
+{
+ "floors": {
+  "ats": 300,
+  "hn": 100,
+  "so": 300,
+  "pay": 50
+ },
+ "job_boards_pulled": "2026-12-18",
+ "job_boards_regional": {
+  "pulled": "2026-12-21",
+  "boards": 73,
+  "counted_for": [
+   "africa",
+   "cis"
+  ],
+  "main_boards_only": {
+   "africa": {
+    "jobs": 81,
+    "companies": 26
+   },
+   "cis": {
+    "jobs": 12,
+    "companies": 6
+   }
+  }
+ },
+ "job_boards": {
+  "us": {
+   "jobs": 15094,
+   "companies": 1055,
+   "paths_jobs": {
+    "fde": 453,
+    "ai_engineer": 442,
+    "agent_engineer": 143,
+    "staff": 1949,
+    "backend": 414,
+    "frontend": 139,
+    "sre_platform": 1141,
+    "eng_manager": 595,
+    "data_engineer": 296,
+    "security": 568,
+    "ml_engineer": 381,
+    "ai_infra": 172,
+    "research_eng": 177,
+    "architect": 440,
+    "ai_architect": 70,
+    "ai_security": 35,
+    "prompt_engineer": 0,
+    "systems": 210,
+    "mobile": 138,
+    "swe": 2617,
+    "data_science": 305
+   },
+   "paths_companies": {
+    "fde": 194,
+    "ai_engineer": 202,
+    "agent_engineer": 76,
+    "staff": 354,
+    "backend": 162,
+    "frontend": 81,
+    "sre_platform": 364,
+    "eng_manager": 241,
+    "data_engineer": 160,
+    "security": 221,
+    "ml_engineer": 160,
+    "ai_infra": 87,
+    "research_eng": 75,
+    "architect": 153,
+    "ai_architect": 36,
+    "ai_security": 27,
+    "prompt_engineer": 0,
+    "systems": 64,
+    "mobile": 62,
+    "swe": 522,
+    "data_science": 135
+   }
+  },
+  "canada": {
+   "jobs": 1139,
+   "companies": 207,
+   "paths_jobs": {
+    "fde": 22,
+    "ai_engineer": 44,
+    "agent_engineer": 15,
+    "staff": 196,
+    "backend": 100,
+    "frontend": 20,
+    "sre_platform": 94,
+    "eng_manager": 69,
+    "data_engineer": 34,
+    "security": 38,
+    "ml_engineer": 35,
+    "ai_infra": 15,
+    "research_eng": 6,
+    "architect": 36,
+    "ai_architect": 4,
+    "ai_security": 3,
+    "prompt_engineer": 0,
+    "systems": 21,
+    "mobile": 19,
+    "swe": 265,
+    "data_science": 40
+   },
+   "paths_companies": {
+    "fde": 13,
+    "ai_engineer": 25,
+    "agent_engineer": 13,
+    "staff": 68,
+    "backend": 37,
+    "frontend": 13,
+    "sre_platform": 46,
+    "eng_manager": 43,
+    "data_engineer": 22,
+    "security": 25,
+    "ml_engineer": 22,
+    "ai_infra": 11,
+    "research_eng": 4,
+    "architect": 25,
+    "ai_architect": 3,
+    "ai_security": 3,
+    "prompt_engineer": 0,
+    "systems": 13,
+    "mobile": 14,
+    "swe": 95,
+    "data_science": 24
+   }
+  },
+  "uk": {
+   "jobs": 2422,
+   "companies": 465,
+   "paths_jobs": {
+    "fde": 88,
+    "ai_engineer": 108,
+    "agent_engineer": 38,
+    "staff": 242,
+    "backend": 126,
+    "frontend": 22,
+    "sre_platform": 184,
+    "eng_manager": 109,
+    "data_engineer": 81,
+    "security": 87,
+    "ml_engineer": 83,
+    "ai_infra": 34,
+    "research_eng": 42,
+    "architect": 111,
+    "ai_architect": 13,
+    "ai_security": 4,
+    "prompt_engineer": 0,
+    "systems": 27,
+    "mobile": 27,
+    "swe": 304,
+    "data_science": 79
+   },
+   "paths_companies": {
+    "fde": 56,
+    "ai_engineer": 64,
+    "agent_engineer": 18,
+    "staff": 103,
+    "backend": 59,
+    "frontend": 15,
+    "sre_platform": 108,
+    "eng_manager": 71,
+    "data_engineer": 48,
+    "security": 57,
+    "ml_engineer": 36,
+    "ai_infra": 24,
+    "research_eng": 20,
+    "architect": 65,
+    "ai_architect": 5,
+    "ai_security": 4,
+    "prompt_engineer": 0,
+    "systems": 16,
+    "mobile": 13,
+    "swe": 136,
+    "data_science": 38
+   }
+  },
+  "europe": {
+   "jobs": 5505,
+   "companies": 675,
+   "paths_jobs": {
+    "fde": 140,
+    "ai_engineer": 278,
+    "agent_engineer": 71,
+    "staff": 450,
+    "backend": 470,
+    "frontend": 80,
+    "sre_platform": 472,
+    "eng_manager": 272,
+    "data_engineer": 178,
+    "security": 156,
+    "ml_engineer": 177,
+    "ai_infra": 58,
+    "research_eng": 34,
+    "architect": 242,
+    "ai_architect": 41,
+    "ai_security": 2,
+    "prompt_engineer": 5,
+    "systems": 103,
+    "mobile": 76,
+    "swe": 864,
+    "data_science": 146
+   },
+   "paths_companies": {
+    "fde": 63,
+    "ai_engineer": 106,
+    "agent_engineer": 38,
+    "staff": 165,
+    "backend": 173,
+    "frontend": 47,
+    "sre_platform": 207,
+    "eng_manager": 137,
+    "data_engineer": 108,
+    "security": 96,
+    "ml_engineer": 70,
+    "ai_infra": 36,
+    "research_eng": 20,
+    "architect": 78,
+    "ai_architect": 16,
+    "ai_security": 2,
+    "prompt_engineer": 1,
+    "systems": 36,
+    "mobile": 43,
+    "swe": 260,
+    "data_science": 66
+   }
+  },
+  "cis": {
+   "jobs": 62,
+   "companies": 14,
+   "paths_jobs": {
+    "fde": 0,
+    "ai_engineer": 1,
+    "agent_engineer": 0,
+    "staff": 2,
+    "backend": 20,
+    "frontend": 8,
+    "sre_platform": 6,
+    "eng_manager": 1,
+    "data_engineer": 1,
+    "security": 1,
+    "ml_engineer": 1,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 3,
+    "ai_architect": 2,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 1,
+    "mobile": 3,
+    "swe": 10,
+    "data_science": 0
+   },
+   "paths_companies": {
+    "fde": 0,
+    "ai_engineer": 1,
+    "agent_engineer": 0,
+    "staff": 2,
+    "backend": 5,
+    "frontend": 3,
+    "sre_platform": 4,
+    "eng_manager": 1,
+    "data_engineer": 1,
+    "security": 1,
+    "ml_engineer": 1,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 2,
+    "ai_architect": 1,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 1,
+    "mobile": 1,
+    "swe": 5,
+    "data_science": 0
+   }
+  },
+  "middle_east": {
+   "jobs": 307,
+   "companies": 86,
+   "paths_jobs": {
+    "fde": 15,
+    "ai_engineer": 23,
+    "agent_engineer": 5,
+    "staff": 28,
+    "backend": 23,
+    "frontend": 4,
+    "sre_platform": 28,
+    "eng_manager": 17,
+    "data_engineer": 9,
+    "security": 12,
+    "ml_engineer": 12,
+    "ai_infra": 3,
+    "research_eng": 4,
+    "architect": 20,
+    "ai_architect": 2,
+    "ai_security": 6,
+    "prompt_engineer": 1,
+    "systems": 1,
+    "mobile": 6,
+    "swe": 43,
+    "data_science": 9
+   },
+   "paths_companies": {
+    "fde": 7,
+    "ai_engineer": 12,
+    "agent_engineer": 2,
+    "staff": 20,
+    "backend": 14,
+    "frontend": 4,
+    "sre_platform": 15,
+    "eng_manager": 10,
+    "data_engineer": 7,
+    "security": 11,
+    "ml_engineer": 8,
+    "ai_infra": 3,
+    "research_eng": 3,
+    "architect": 13,
+    "ai_architect": 2,
+    "ai_security": 3,
+    "prompt_engineer": 1,
+    "systems": 1,
+    "mobile": 5,
+    "swe": 21,
+    "data_science": 6
+   }
+  },
+  "asia": {
+   "jobs": 3435,
+   "companies": 374,
+   "paths_jobs": {
+    "fde": 85,
+    "ai_engineer": 125,
+    "agent_engineer": 36,
+    "staff": 507,
+    "backend": 195,
+    "frontend": 54,
+    "sre_platform": 296,
+    "eng_manager": 132,
+    "data_engineer": 109,
+    "security": 89,
+    "ml_engineer": 57,
+    "ai_infra": 23,
+    "research_eng": 10,
+    "architect": 215,
+    "ai_architect": 36,
+    "ai_security": 7,
+    "prompt_engineer": 1,
+    "systems": 46,
+    "mobile": 62,
+    "swe": 528,
+    "data_science": 92
+   },
+   "paths_companies": {
+    "fde": 39,
+    "ai_engineer": 59,
+    "agent_engineer": 17,
+    "staff": 112,
+    "backend": 71,
+    "frontend": 35,
+    "sre_platform": 116,
+    "eng_manager": 64,
+    "data_engineer": 59,
+    "security": 49,
+    "ml_engineer": 28,
+    "ai_infra": 15,
+    "research_eng": 8,
+    "architect": 66,
+    "ai_architect": 12,
+    "ai_security": 5,
+    "prompt_engineer": 1,
+    "systems": 19,
+    "mobile": 25,
+    "swe": 142,
+    "data_science": 35
+   }
+  },
+  "oceania": {
+   "jobs": 399,
+   "companies": 109,
+   "paths_jobs": {
+    "fde": 15,
+    "ai_engineer": 9,
+    "agent_engineer": 6,
+    "staff": 31,
+    "backend": 9,
+    "frontend": 2,
+    "sre_platform": 26,
+    "eng_manager": 8,
+    "data_engineer": 7,
+    "security": 18,
+    "ml_engineer": 8,
+    "ai_infra": 1,
+    "research_eng": 0,
+    "architect": 43,
+    "ai_architect": 7,
+    "ai_security": 1,
+    "prompt_engineer": 0,
+    "systems": 5,
+    "mobile": 0,
+    "swe": 51,
+    "data_science": 2
+   },
+   "paths_companies": {
+    "fde": 9,
+    "ai_engineer": 8,
+    "agent_engineer": 5,
+    "staff": 15,
+    "backend": 5,
+    "frontend": 2,
+    "sre_platform": 21,
+    "eng_manager": 6,
+    "data_engineer": 5,
+    "security": 9,
+    "ml_engineer": 6,
+    "ai_infra": 1,
+    "research_eng": 0,
+    "architect": 22,
+    "ai_architect": 3,
+    "ai_security": 1,
+    "prompt_engineer": 0,
+    "systems": 3,
+    "mobile": 0,
+    "swe": 21,
+    "data_science": 1
+   }
+  },
+  "latam": {
+   "jobs": 713,
+   "companies": 130,
+   "paths_jobs": {
+    "fde": 13,
+    "ai_engineer": 25,
+    "agent_engineer": 7,
+    "staff": 47,
+    "backend": 64,
+    "frontend": 14,
+    "sre_platform": 74,
+    "eng_manager": 20,
+    "data_engineer": 50,
+    "security": 37,
+    "ml_engineer": 12,
+    "ai_infra": 1,
+    "research_eng": 0,
+    "architect": 42,
+    "ai_architect": 7,
+    "ai_security": 3,
+    "prompt_engineer": 1,
+    "systems": 0,
+    "mobile": 6,
+    "swe": 145,
+    "data_science": 17
+   },
+   "paths_companies": {
+    "fde": 9,
+    "ai_engineer": 10,
+    "agent_engineer": 3,
+    "staff": 20,
+    "backend": 20,
+    "frontend": 7,
+    "sre_platform": 25,
+    "eng_manager": 14,
+    "data_engineer": 19,
+    "security": 13,
+    "ml_engineer": 6,
+    "ai_infra": 1,
+    "research_eng": 0,
+    "architect": 18,
+    "ai_architect": 4,
+    "ai_security": 3,
+    "prompt_engineer": 1,
+    "systems": 0,
+    "mobile": 4,
+    "swe": 50,
+    "data_science": 9
+   }
+  },
+  "africa": {
+   "jobs": 223,
+   "companies": 53,
+   "paths_jobs": {
+    "fde": 6,
+    "ai_engineer": 7,
+    "agent_engineer": 1,
+    "staff": 9,
+    "backend": 26,
+    "frontend": 8,
+    "sre_platform": 13,
+    "eng_manager": 6,
+    "data_engineer": 25,
+    "security": 6,
+    "ml_engineer": 2,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 6,
+    "ai_architect": 2,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 1,
+    "mobile": 16,
+    "swe": 28,
+    "data_science": 9
+   },
+   "paths_companies": {
+    "fde": 4,
+    "ai_engineer": 5,
+    "agent_engineer": 1,
+    "staff": 5,
+    "backend": 9,
+    "frontend": 6,
+    "sre_platform": 10,
+    "eng_manager": 5,
+    "data_engineer": 15,
+    "security": 6,
+    "ml_engineer": 2,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 5,
+    "ai_architect": 2,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 1,
+    "mobile": 3,
+    "swe": 15,
+    "data_science": 6
+   }
+  },
+  "unknown": {
+   "jobs": 1538,
+   "companies": 324,
+   "paths_jobs": {
+    "fde": 38,
+    "ai_engineer": 39,
+    "agent_engineer": 16,
+    "staff": 85,
+    "backend": 65,
+    "frontend": 16,
+    "sre_platform": 111,
+    "eng_manager": 59,
+    "data_engineer": 37,
+    "security": 41,
+    "ml_engineer": 17,
+    "ai_infra": 11,
+    "research_eng": 38,
+    "architect": 55,
+    "ai_architect": 5,
+    "ai_security": 2,
+    "prompt_engineer": 0,
+    "systems": 20,
+    "mobile": 19,
+    "swe": 204,
+    "data_science": 29
+   },
+   "paths_companies": {
+    "fde": 17,
+    "ai_engineer": 32,
+    "agent_engineer": 12,
+    "staff": 52,
+    "backend": 46,
+    "frontend": 14,
+    "sre_platform": 66,
+    "eng_manager": 34,
+    "data_engineer": 30,
+    "security": 28,
+    "ml_engineer": 14,
+    "ai_infra": 11,
+    "research_eng": 8,
+    "architect": 25,
+    "ai_architect": 5,
+    "ai_security": 2,
+    "prompt_engineer": 0,
+    "systems": 9,
+    "mobile": 9,
+    "swe": 93,
+    "data_science": 21
+   }
+  }
+ },
+ "hn": {
+  "us": {
+   "2023": {
+    "posts": 2427,
+    "fde": 0,
+    "ai_engineer": 50,
+    "agent_engineer": 0,
+    "staff": 211,
+    "backend": 309,
+    "frontend": 206,
+    "sre_platform": 304,
+    "eng_manager": 192,
+    "data_engineer": 105,
+    "security": 88,
+    "ml_engineer": 104,
+    "ai_infra": 14,
+    "research_eng": 9,
+    "architect": 20,
+    "ai_architect": 1,
+    "ai_security": 1,
+    "prompt_engineer": 0,
+    "systems": 36,
+    "mobile": 83,
+    "swe": 812,
+    "data_science": 104
+   },
+   "2026": {
+    "posts": 2095,
+    "fde": 93,
+    "ai_engineer": 147,
+    "agent_engineer": 8,
+    "staff": 265,
+    "backend": 226,
+    "frontend": 68,
+    "sre_platform": 218,
+    "eng_manager": 107,
+    "data_engineer": 63,
+    "security": 65,
+    "ml_engineer": 90,
+    "ai_infra": 43,
+    "research_eng": 32,
+    "architect": 19,
+    "ai_architect": 3,
+    "ai_security": 8,
+    "prompt_engineer": 0,
+    "systems": 41,
+    "mobile": 63,
+    "swe": 760,
+    "data_science": 68
+   }
+  },
+  "canada": {
+   "2023": {
+    "posts": 326,
+    "fde": 0,
+    "ai_engineer": 9,
+    "agent_engineer": 0,
+    "staff": 42,
+    "backend": 39,
+    "frontend": 34,
+    "sre_platform": 45,
+    "eng_manager": 40,
+    "data_engineer": 13,
+    "security": 12,
+    "ml_engineer": 13,
+    "ai_infra": 0,
+    "research_eng": 3,
+    "architect": 4,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 5,
+    "mobile": 24,
+    "swe": 151,
+    "data_science": 18
+   },
+   "2026": {
+    "posts": 230,
+    "fde": 3,
+    "ai_engineer": 26,
+    "agent_engineer": 0,
+    "staff": 38,
+    "backend": 35,
+    "frontend": 11,
+    "sre_platform": 27,
+    "eng_manager": 22,
+    "data_engineer": 17,
+    "security": 7,
+    "ml_engineer": 5,
+    "ai_infra": 2,
+    "research_eng": 0,
+    "architect": 3,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 0,
+    "mobile": 11,
+    "swe": 105,
+    "data_science": 9
+   }
+  },
+  "uk": {
+   "2023": {
+    "posts": 366,
+    "fde": 0,
+    "ai_engineer": 7,
+    "agent_engineer": 0,
+    "staff": 25,
+    "backend": 68,
+    "frontend": 34,
+    "sre_platform": 39,
+    "eng_manager": 34,
+    "data_engineer": 10,
+    "security": 12,
+    "ml_engineer": 20,
+    "ai_infra": 0,
+    "research_eng": 1,
+    "architect": 3,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 9,
+    "mobile": 10,
+    "swe": 133,
+    "data_science": 18
+   },
+   "2026": {
+    "posts": 265,
+    "fde": 11,
+    "ai_engineer": 27,
+    "agent_engineer": 1,
+    "staff": 24,
+    "backend": 26,
+    "frontend": 11,
+    "sre_platform": 27,
+    "eng_manager": 13,
+    "data_engineer": 15,
+    "security": 9,
+    "ml_engineer": 13,
+    "ai_infra": 1,
+    "research_eng": 11,
+    "architect": 0,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 5,
+    "mobile": 1,
+    "swe": 84,
+    "data_science": 10
+   }
+  },
+  "europe": {
+   "2023": {
+    "posts": 859,
+    "fde": 1,
+    "ai_engineer": 5,
+    "agent_engineer": 0,
+    "staff": 39,
+    "backend": 170,
+    "frontend": 101,
+    "sre_platform": 133,
+    "eng_manager": 32,
+    "data_engineer": 44,
+    "security": 21,
+    "ml_engineer": 26,
+    "ai_infra": 2,
+    "research_eng": 1,
+    "architect": 10,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 29,
+    "mobile": 44,
+    "swe": 298,
+    "data_science": 35
+   },
+   "2026": {
+    "posts": 684,
+    "fde": 23,
+    "ai_engineer": 57,
+    "agent_engineer": 2,
+    "staff": 56,
+    "backend": 132,
+    "frontend": 31,
+    "sre_platform": 87,
+    "eng_manager": 33,
+    "data_engineer": 20,
+    "security": 25,
+    "ml_engineer": 36,
+    "ai_infra": 15,
+    "research_eng": 12,
+    "architect": 3,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 16,
+    "mobile": 12,
+    "swe": 192,
+    "data_science": 29
+   }
+  },
+  "cis": {
+   "2023": {
+    "posts": 3,
+    "fde": 0,
+    "ai_engineer": 0,
+    "agent_engineer": 0,
+    "staff": 0,
+    "backend": 0,
+    "frontend": 0,
+    "sre_platform": 0,
+    "eng_manager": 0,
+    "data_engineer": 0,
+    "security": 0,
+    "ml_engineer": 0,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 0,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 0,
+    "mobile": 0,
+    "swe": 0,
+    "data_science": 0
+   },
+   "2026": {
+    "posts": 1,
+    "fde": 0,
+    "ai_engineer": 0,
+    "agent_engineer": 0,
+    "staff": 1,
+    "backend": 0,
+    "frontend": 0,
+    "sre_platform": 0,
+    "eng_manager": 0,
+    "data_engineer": 0,
+    "security": 1,
+    "ml_engineer": 0,
+    "ai_infra": 0,
+    "research_eng": 1,
+    "architect": 0,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 0,
+    "mobile": 0,
+    "swe": 0,
+    "data_science": 0
+   }
+  },
+  "middle_east": {
+   "2023": {
+    "posts": 43,
+    "fde": 0,
+    "ai_engineer": 1,
+    "agent_engineer": 0,
+    "staff": 3,
+    "backend": 6,
+    "frontend": 6,
+    "sre_platform": 3,
+    "eng_manager": 0,
+    "data_engineer": 3,
+    "security": 1,
+    "ml_engineer": 0,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 0,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 0,
+    "mobile": 5,
+    "swe": 26,
+    "data_science": 2
+   },
+   "2026": {
+    "posts": 15,
+    "fde": 1,
+    "ai_engineer": 1,
+    "agent_engineer": 0,
+    "staff": 2,
+    "backend": 1,
+    "frontend": 1,
+    "sre_platform": 1,
+    "eng_manager": 0,
+    "data_engineer": 0,
+    "security": 1,
+    "ml_engineer": 1,
+    "ai_infra": 1,
+    "research_eng": 0,
+    "architect": 0,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 0,
+    "mobile": 0,
+    "swe": 7,
+    "data_science": 0
+   }
+  },
+  "asia": {
+   "2023": {
+    "posts": 175,
+    "fde": 0,
+    "ai_engineer": 1,
+    "agent_engineer": 0,
+    "staff": 19,
+    "backend": 27,
+    "frontend": 20,
+    "sre_platform": 31,
+    "eng_manager": 15,
+    "data_engineer": 9,
+    "security": 6,
+    "ml_engineer": 2,
+    "ai_infra": 2,
+    "research_eng": 2,
+    "architect": 0,
+    "ai_architect": 1,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 2,
+    "mobile": 9,
+    "swe": 53,
+    "data_science": 14
+   },
+   "2026": {
+    "posts": 123,
+    "fde": 2,
+    "ai_engineer": 4,
+    "agent_engineer": 0,
+    "staff": 9,
+    "backend": 18,
+    "frontend": 5,
+    "sre_platform": 17,
+    "eng_manager": 9,
+    "data_engineer": 2,
+    "security": 2,
+    "ml_engineer": 3,
+    "ai_infra": 4,
+    "research_eng": 8,
+    "architect": 3,
+    "ai_architect": 1,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 2,
+    "mobile": 3,
+    "swe": 33,
+    "data_science": 4
+   }
+  },
+  "oceania": {
+   "2023": {
+    "posts": 67,
+    "fde": 0,
+    "ai_engineer": 0,
+    "agent_engineer": 0,
+    "staff": 10,
+    "backend": 4,
+    "frontend": 2,
+    "sre_platform": 8,
+    "eng_manager": 8,
+    "data_engineer": 2,
+    "security": 5,
+    "ml_engineer": 0,
+    "ai_infra": 2,
+    "research_eng": 0,
+    "architect": 0,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 3,
+    "mobile": 0,
+    "swe": 29,
+    "data_science": 4
+   },
+   "2026": {
+    "posts": 13,
+    "fde": 4,
+    "ai_engineer": 2,
+    "agent_engineer": 0,
+    "staff": 1,
+    "backend": 0,
+    "frontend": 0,
+    "sre_platform": 0,
+    "eng_manager": 0,
+    "data_engineer": 1,
+    "security": 0,
+    "ml_engineer": 5,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 0,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 0,
+    "mobile": 0,
+    "swe": 8,
+    "data_science": 0
+   }
+  },
+  "latam": {
+   "2023": {
+    "posts": 62,
+    "fde": 0,
+    "ai_engineer": 0,
+    "agent_engineer": 0,
+    "staff": 8,
+    "backend": 7,
+    "frontend": 12,
+    "sre_platform": 5,
+    "eng_manager": 3,
+    "data_engineer": 4,
+    "security": 0,
+    "ml_engineer": 0,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 4,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 1,
+    "mobile": 10,
+    "swe": 18,
+    "data_science": 1
+   },
+   "2026": {
+    "posts": 64,
+    "fde": 1,
+    "ai_engineer": 13,
+    "agent_engineer": 1,
+    "staff": 11,
+    "backend": 19,
+    "frontend": 5,
+    "sre_platform": 12,
+    "eng_manager": 9,
+    "data_engineer": 4,
+    "security": 4,
+    "ml_engineer": 4,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 2,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 0,
+    "mobile": 2,
+    "swe": 24,
+    "data_science": 6
+   }
+  },
+  "africa": {
+   "2023": {
+    "posts": 29,
+    "fde": 0,
+    "ai_engineer": 1,
+    "agent_engineer": 0,
+    "staff": 2,
+    "backend": 6,
+    "frontend": 7,
+    "sre_platform": 4,
+    "eng_manager": 3,
+    "data_engineer": 2,
+    "security": 0,
+    "ml_engineer": 0,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 0,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 0,
+    "mobile": 5,
+    "swe": 16,
+    "data_science": 0
+   },
+   "2026": {
+    "posts": 13,
+    "fde": 0,
+    "ai_engineer": 0,
+    "agent_engineer": 0,
+    "staff": 0,
+    "backend": 1,
+    "frontend": 2,
+    "sre_platform": 1,
+    "eng_manager": 1,
+    "data_engineer": 0,
+    "security": 1,
+    "ml_engineer": 0,
+    "ai_infra": 0,
+    "research_eng": 0,
+    "architect": 0,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 0,
+    "mobile": 0,
+    "swe": 4,
+    "data_science": 0
+   }
+  },
+  "unknown": {
+   "2023": {
+    "posts": 794,
+    "fde": 0,
+    "ai_engineer": 9,
+    "agent_engineer": 0,
+    "staff": 33,
+    "backend": 93,
+    "frontend": 77,
+    "sre_platform": 81,
+    "eng_manager": 60,
+    "data_engineer": 26,
+    "security": 14,
+    "ml_engineer": 41,
+    "ai_infra": 9,
+    "research_eng": 3,
+    "architect": 12,
+    "ai_architect": 0,
+    "ai_security": 0,
+    "prompt_engineer": 0,
+    "systems": 19,
+    "mobile": 33,
+    "swe": 228,
+    "data_science": 20
+   },
+   "2026": {
+    "posts": 564,
+    "fde": 25,
+    "ai_engineer": 35,
+    "agent_engineer": 8,
+    "staff": 45,
+    "backend": 73,
+    "frontend": 24,
+    "sre_platform": 49,
+    "eng_manager": 44,
+    "data_engineer": 19,
+    "security": 24,
+    "ml_engineer": 19,
+    "ai_infra": 11,
+    "research_eng": 12,
+    "architect": 13,
+    "ai_architect": 0,
+    "ai_security": 2,
+    "prompt_engineer": 0,
+    "systems": 4,
+    "mobile": 18,
+    "swe": 128,
+    "data_science": 9
+   }
+  }
+ },
+ "survey": {
+  "us": {
+   "2023": {
+    "respondents": 15809,
+    "Back-end developer": 2426,
+    "Front-end developer": 813,
+    "Full-stack developer": 5560,
+    "Engineering manager": 606,
+    "Data engineer": 313,
+    "DevOps": 275,
+    "Security": 143,
+    "Senior executive": 361,
+    "Mobile developer": 367,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 3773,
+    "Back-end developer": 451,
+    "Front-end developer": 116,
+    "Full-stack developer": 1220,
+    "Engineering manager": 134,
+    "Data engineer": 89,
+    "DevOps": 66,
+    "Security": 43,
+    "Senior executive": 74,
+    "Mobile developer": 92,
+    "Architect (software/solutions)": 288,
+    "AI/ML engineer (2025+)": 57,
+    "Solutions / implementation / forward-deployed engineer (2026)": 48
+   }
+  },
+  "asia": {
+   "2023": {
+    "respondents": 8026,
+    "Back-end developer": 1544,
+    "Front-end developer": 804,
+    "Full-stack developer": 2821,
+    "Engineering manager": 169,
+    "Data engineer": 139,
+    "DevOps": 105,
+    "Security": 35,
+    "Senior executive": 109,
+    "Mobile developer": 494,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 1700,
+    "Back-end developer": 249,
+    "Front-end developer": 77,
+    "Full-stack developer": 512,
+    "Engineering manager": 39,
+    "Data engineer": 32,
+    "DevOps": 31,
+    "Security": 17,
+    "Senior executive": 23,
+    "Mobile developer": 78,
+    "Architect (software/solutions)": 134,
+    "AI/ML engineer (2025+)": 56,
+    "Solutions / implementation / forward-deployed engineer (2026)": 20
+   }
+  },
+  "uk": {
+   "2023": {
+    "respondents": 4730,
+    "Back-end developer": 898,
+    "Front-end developer": 242,
+    "Full-stack developer": 1661,
+    "Engineering manager": 176,
+    "Data engineer": 95,
+    "DevOps": 91,
+    "Security": 29,
+    "Senior executive": 98,
+    "Mobile developer": 121,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 1139,
+    "Back-end developer": 161,
+    "Front-end developer": 36,
+    "Full-stack developer": 364,
+    "Engineering manager": 59,
+    "Data engineer": 25,
+    "DevOps": 19,
+    "Security": 14,
+    "Senior executive": 25,
+    "Mobile developer": 21,
+    "Architect (software/solutions)": 87,
+    "AI/ML engineer (2025+)": 17,
+    "Solutions / implementation / forward-deployed engineer (2026)": 17
+   }
+  },
+  "europe": {
+   "2023": {
+    "respondents": 29555,
+    "Back-end developer": 5850,
+    "Front-end developer": 1918,
+    "Full-stack developer": 9792,
+    "Engineering manager": 667,
+    "Data engineer": 476,
+    "DevOps": 641,
+    "Security": 172,
+    "Senior executive": 481,
+    "Mobile developer": 980,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 7418,
+    "Back-end developer": 1262,
+    "Front-end developer": 298,
+    "Full-stack developer": 2173,
+    "Engineering manager": 160,
+    "Data engineer": 119,
+    "DevOps": 214,
+    "Security": 50,
+    "Senior executive": 100,
+    "Mobile developer": 218,
+    "Architect (software/solutions)": 688,
+    "AI/ML engineer (2025+)": 101,
+    "Solutions / implementation / forward-deployed engineer (2026)": 69
+   }
+  },
+  "oceania": {
+   "2023": {
+    "respondents": 2311,
+    "Back-end developer": 299,
+    "Front-end developer": 100,
+    "Full-stack developer": 867,
+    "Engineering manager": 88,
+    "Data engineer": 38,
+    "DevOps": 46,
+    "Security": 22,
+    "Senior executive": 50,
+    "Mobile developer": 55,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 532,
+    "Back-end developer": 71,
+    "Front-end developer": 12,
+    "Full-stack developer": 180,
+    "Engineering manager": 9,
+    "Data engineer": 11,
+    "DevOps": 17,
+    "Security": 2,
+    "Senior executive": 13,
+    "Mobile developer": 12,
+    "Architect (software/solutions)": 27,
+    "AI/ML engineer (2025+)": 6,
+    "Solutions / implementation / forward-deployed engineer (2026)": 9
+   }
+  },
+  "africa": {
+   "2023": {
+    "respondents": 1415,
+    "Back-end developer": 177,
+    "Front-end developer": 119,
+    "Full-stack developer": 627,
+    "Engineering manager": 18,
+    "Data engineer": 17,
+    "DevOps": 15,
+    "Security": 5,
+    "Senior executive": 23,
+    "Mobile developer": 65,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 416,
+    "Back-end developer": 43,
+    "Front-end developer": 19,
+    "Full-stack developer": 144,
+    "Engineering manager": 5,
+    "Data engineer": 7,
+    "DevOps": 5,
+    "Security": 4,
+    "Senior executive": 5,
+    "Mobile developer": 15,
+    "Architect (software/solutions)": 32,
+    "AI/ML engineer (2025+)": 13,
+    "Solutions / implementation / forward-deployed engineer (2026)": 2
+   }
+  },
+  "latam": {
+   "2023": {
+    "respondents": 4123,
+    "Back-end developer": 808,
+    "Front-end developer": 327,
+    "Full-stack developer": 1523,
+    "Engineering manager": 102,
+    "Data engineer": 68,
+    "DevOps": 71,
+    "Security": 11,
+    "Senior executive": 62,
+    "Mobile developer": 148,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 803,
+    "Back-end developer": 138,
+    "Front-end developer": 20,
+    "Full-stack developer": 280,
+    "Engineering manager": 16,
+    "Data engineer": 12,
+    "DevOps": 17,
+    "Security": 8,
+    "Senior executive": 13,
+    "Mobile developer": 15,
+    "Architect (software/solutions)": 78,
+    "AI/ML engineer (2025+)": 10,
+    "Solutions / implementation / forward-deployed engineer (2026)": 13
+   }
+  },
+  "canada": {
+   "2023": {
+    "respondents": 2930,
+    "Back-end developer": 489,
+    "Front-end developer": 153,
+    "Full-stack developer": 1062,
+    "Engineering manager": 91,
+    "Data engineer": 33,
+    "DevOps": 62,
+    "Security": 23,
+    "Senior executive": 69,
+    "Mobile developer": 68,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 693,
+    "Back-end developer": 88,
+    "Front-end developer": 22,
+    "Full-stack developer": 214,
+    "Engineering manager": 26,
+    "Data engineer": 13,
+    "DevOps": 23,
+    "Security": 5,
+    "Senior executive": 14,
+    "Mobile developer": 13,
+    "Architect (software/solutions)": 50,
+    "AI/ML engineer (2025+)": 13,
+    "Solutions / implementation / forward-deployed engineer (2026)": 6
+   }
+  },
+  "middle_east": {
+   "2023": {
+    "respondents": 1899,
+    "Back-end developer": 419,
+    "Front-end developer": 144,
+    "Full-stack developer": 582,
+    "Engineering manager": 56,
+    "Data engineer": 22,
+    "DevOps": 32,
+    "Security": 14,
+    "Senior executive": 44,
+    "Mobile developer": 110,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 336,
+    "Back-end developer": 57,
+    "Front-end developer": 8,
+    "Full-stack developer": 94,
+    "Engineering manager": 9,
+    "Data engineer": 2,
+    "DevOps": 13,
+    "Security": 4,
+    "Senior executive": 8,
+    "Mobile developer": 11,
+    "Architect (software/solutions)": 28,
+    "AI/ML engineer (2025+)": 11,
+    "Solutions / implementation / forward-deployed engineer (2026)": 3
+   }
+  },
+  "cis": {
+   "2023": {
+    "respondents": 1210,
+    "Back-end developer": 370,
+    "Front-end developer": 105,
+    "Full-stack developer": 281,
+    "Engineering manager": 26,
+    "Data engineer": 12,
+    "DevOps": 22,
+    "Security": 3,
+    "Senior executive": 17,
+    "Mobile developer": 60,
+    "Architect (software/solutions)": 0,
+    "AI/ML engineer (2025+)": 0,
+    "Solutions / implementation / forward-deployed engineer (2026)": 0
+   },
+   "2026": {
+    "respondents": 196,
+    "Back-end developer": 52,
+    "Front-end developer": 3,
+    "Full-stack developer": 46,
+    "Engineering manager": 3,
+    "Data engineer": 1,
+    "DevOps": 4,
+    "Security": 1,
+    "Senior executive": 7,
+    "Mobile developer": 9,
+    "Architect (software/solutions)": 12,
+    "AI/ML engineer (2025+)": 1,
+    "Solutions / implementation / forward-deployed engineer (2026)": 1
+   }
+  }
+ },
+ "survey_pay_2026": {
+  "europe": {
+   "Back-end developer": {
+    "median_usd": 73923.0,
+    "n": 1011
+   },
+   "Full-stack developer": {
+    "median_usd": 66986.0,
+    "n": 1610
+   },
+   "Front-end developer": {
+    "median_usd": 60276.0,
+    "n": 231
+   },
+   "AI/ML engineer (2025+)": {
+    "median_usd": 92526.0,
+    "n": 83
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 79610.0,
+    "n": 53
+   },
+   "Engineering manager": {
+    "median_usd": 103493.0,
+    "n": 131
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 89069.5,
+    "n": 520
+   },
+   "Mobile developer": {
+    "median_usd": 79610.0,
+    "n": 163
+   },
+   "Data engineer": {
+    "median_usd": 72786.0,
+    "n": 95
+   },
+   "DevOps": {
+    "median_usd": 78502.0,
+    "n": 163
+   },
+   "Security": {
+    "median_usd": 90982.0,
+    "n": 32
+   },
+   "Senior executive": {
+    "median_usd": 113728.0,
+    "n": 66
+   }
+  },
+  "canada": {
+   "Full-stack developer": {
+    "median_usd": 82260.0,
+    "n": 175
+   },
+   "AI/ML engineer (2025+)": {
+    "median_usd": 71623.0,
+    "n": 11
+   },
+   "Front-end developer": {
+    "median_usd": 81196.0,
+    "n": 20
+   },
+   "Back-end developer": {
+    "median_usd": 124099.0,
+    "n": 77
+   },
+   "Data engineer": {
+    "median_usd": 95733.0,
+    "n": 11
+   },
+   "Mobile developer": {
+    "median_usd": 113462.0,
+    "n": 13
+   },
+   "Senior executive": {
+    "median_usd": 152464.0,
+    "n": 9
+   },
+   "DevOps": {
+    "median_usd": 99279.0,
+    "n": 19
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 89351.5,
+    "n": 6
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 106371.0,
+    "n": 37
+   },
+   "Engineering manager": {
+    "median_usd": 109916.0,
+    "n": 19
+   },
+   "Security": {
+    "median_usd": 95733.0,
+    "n": 5
+   }
+  },
+  "us": {
+   "Full-stack developer": {
+    "median_usd": 140000.0,
+    "n": 986
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 187500.0,
+    "n": 220
+   },
+   "Senior executive": {
+    "median_usd": 250000.0,
+    "n": 51
+   },
+   "DevOps": {
+    "median_usd": 157000.0,
+    "n": 55
+   },
+   "Back-end developer": {
+    "median_usd": 180000.0,
+    "n": 366
+   },
+   "Security": {
+    "median_usd": 178000.0,
+    "n": 31
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 149000.0,
+    "n": 41
+   },
+   "Engineering manager": {
+    "median_usd": 212500.0,
+    "n": 118
+   },
+   "Mobile developer": {
+    "median_usd": 176500.0,
+    "n": 74
+   },
+   "Front-end developer": {
+    "median_usd": 150000.0,
+    "n": 94
+   },
+   "Data engineer": {
+    "median_usd": 165000.0,
+    "n": 74
+   },
+   "AI/ML engineer (2025+)": {
+    "median_usd": 200000.0,
+    "n": 43
+   }
+  },
+  "uk": {
+   "Full-stack developer": {
+    "median_usd": 86448.0,
+    "n": 272
+   },
+   "Back-end developer": {
+    "median_usd": 114378.0,
+    "n": 134
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 79798.0,
+    "n": 11
+   },
+   "Mobile developer": {
+    "median_usd": 124352.5,
+    "n": 16
+   },
+   "Senior executive": {
+    "median_usd": 142972.0,
+    "n": 18
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 118368.0,
+    "n": 66
+   },
+   "Security": {
+    "median_usd": 107728.0,
+    "n": 11
+   },
+   "Engineering manager": {
+    "median_usd": 136987.0,
+    "n": 49
+   },
+   "Front-end developer": {
+    "median_usd": 83788.0,
+    "n": 25
+   },
+   "DevOps": {
+    "median_usd": 105068.0,
+    "n": 15
+   },
+   "Data engineer": {
+    "median_usd": 85118.0,
+    "n": 19
+   },
+   "AI/ML engineer (2025+)": {
+    "median_usd": 133662.0,
+    "n": 14
+   }
+  },
+  "latam": {
+   "AI/ML engineer (2025+)": {
+    "median_usd": 40000.0,
+    "n": 7
+   },
+   "Front-end developer": {
+    "median_usd": 22896.0,
+    "n": 16
+   },
+   "Full-stack developer": {
+    "median_usd": 32000.0,
+    "n": 206
+   },
+   "Back-end developer": {
+    "median_usd": 32701.0,
+    "n": 115
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 38901.0,
+    "n": 57
+   },
+   "Data engineer": {
+    "median_usd": 41514.0,
+    "n": 8
+   },
+   "Senior executive": {
+    "median_usd": 40408.5,
+    "n": 4
+   },
+   "Security": {
+    "median_usd": 22100.0,
+    "n": 5
+   },
+   "DevOps": {
+    "median_usd": 35177.0,
+    "n": 14
+   },
+   "Engineering manager": {
+    "median_usd": 79415.5,
+    "n": 16
+   },
+   "Mobile developer": {
+    "median_usd": 60000.0,
+    "n": 13
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 44071.0,
+    "n": 9
+   }
+  },
+  "africa": {
+   "Back-end developer": {
+    "median_usd": 5117.0,
+    "n": 29
+   },
+   "Mobile developer": {
+    "median_usd": 3585.0,
+    "n": 11
+   },
+   "Engineering manager": {
+    "median_usd": 76178.5,
+    "n": 4
+   },
+   "Full-stack developer": {
+    "median_usd": 13605.0,
+    "n": 95
+   },
+   "AI/ML engineer (2025+)": {
+    "median_usd": 3812.0,
+    "n": 6
+   },
+   "Senior executive": {
+    "median_usd": 90607.5,
+    "n": 4
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 19074.0,
+    "n": 21
+   },
+   "Data engineer": {
+    "median_usd": 83647.0,
+    "n": 5
+   },
+   "DevOps": {
+    "median_usd": 44512.0,
+    "n": 5
+   },
+   "Front-end developer": {
+    "median_usd": 1465.0,
+    "n": 15
+   },
+   "Security": {
+    "median_usd": 7722.0,
+    "n": 3
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 51800.0,
+    "n": 2
+   }
+  },
+  "asia": {
+   "Full-stack developer": {
+    "median_usd": 13042.5,
+    "n": 294
+   },
+   "AI/ML engineer (2025+)": {
+    "median_usd": 25070.0,
+    "n": 35
+   },
+   "Back-end developer": {
+    "median_usd": 25353.0,
+    "n": 130
+   },
+   "Senior executive": {
+    "median_usd": 35927.0,
+    "n": 11
+   },
+   "Data engineer": {
+    "median_usd": 18802.0,
+    "n": 18
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 40613.0,
+    "n": 80
+   },
+   "Front-end developer": {
+    "median_usd": 16702.0,
+    "n": 46
+   },
+   "Engineering manager": {
+    "median_usd": 56929.0,
+    "n": 31
+   },
+   "DevOps": {
+    "median_usd": 17377.0,
+    "n": 21
+   },
+   "Mobile developer": {
+    "median_usd": 12535.0,
+    "n": 42
+   },
+   "Security": {
+    "median_usd": 16765.0,
+    "n": 8
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 14797.5,
+    "n": 14
+   }
+  },
+  "cis": {
+   "Mobile developer": {
+    "median_usd": 44939.0,
+    "n": 8
+   },
+   "Back-end developer": {
+    "median_usd": 35549.0,
+    "n": 33
+   },
+   "Full-stack developer": {
+    "median_usd": 19084.0,
+    "n": 33
+   },
+   "Senior executive": {
+    "median_usd": 40712.5,
+    "n": 6
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 46325.0,
+    "n": 10
+   },
+   "Engineering manager": {
+    "median_usd": 76336.0,
+    "n": 3
+   },
+   "Data engineer": {
+    "median_usd": 36466.0,
+    "n": 1
+   },
+   "Front-end developer": {
+    "median_usd": 53529.5,
+    "n": 2
+   },
+   "Security": {
+    "median_usd": 8861.0,
+    "n": 1
+   },
+   "DevOps": {
+    "median_usd": 50891.0,
+    "n": 3
+   },
+   "AI/ML engineer (2025+)": {
+    "median_usd": 25728.0,
+    "n": 1
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 265.0,
+    "n": 1
+   }
+  },
+  "middle_east": {
+   "Full-stack developer": {
+    "median_usd": 37000.0,
+    "n": 58
+   },
+   "Engineering manager": {
+    "median_usd": 185864.0,
+    "n": 8
+   },
+   "Front-end developer": {
+    "median_usd": 100777.0,
+    "n": 7
+   },
+   "Mobile developer": {
+    "median_usd": 83610.5,
+    "n": 8
+   },
+   "Back-end developer": {
+    "median_usd": 31854.5,
+    "n": 30
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 117566.0,
+    "n": 17
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 125735.5,
+    "n": 2
+   },
+   "AI/ML engineer (2025+)": {
+    "median_usd": 98307.0,
+    "n": 4
+   },
+   "DevOps": {
+    "median_usd": 48986.0,
+    "n": 7
+   },
+   "Senior executive": {
+    "median_usd": 83749.0,
+    "n": 6
+   },
+   "Security": {
+    "median_usd": 190606.0,
+    "n": 1
+   },
+   "Data engineer": {
+    "median_usd": 60000.0,
+    "n": 1
+   }
+  },
+  "oceania": {
+   "DevOps": {
+    "median_usd": 113814.0,
+    "n": 12
+   },
+   "Full-stack developer": {
+    "median_usd": 92903.5,
+    "n": 140
+   },
+   "Back-end developer": {
+    "median_usd": 104550.0,
+    "n": 61
+   },
+   "Data engineer": {
+    "median_usd": 104550.0,
+    "n": 10
+   },
+   "Senior executive": {
+    "median_usd": 104255.0,
+    "n": 10
+   },
+   "Solutions / implementation / forward-deployed engineer (2026)": {
+    "median_usd": 90610.0,
+    "n": 6
+   },
+   "Mobile developer": {
+    "median_usd": 111520.0,
+    "n": 11
+   },
+   "Architect (software/solutions)": {
+    "median_usd": 118490.0,
+    "n": 19
+   },
+   "Front-end developer": {
+    "median_usd": 110126.0,
+    "n": 9
+   },
+   "Engineering manager": {
+    "median_usd": 119888.5,
+    "n": 6
+   },
+   "AI/ML engineer (2025+)": {
+    "median_usd": 92352.5,
+    "n": 6
+   },
+   "Security": {
+    "median_usd": 47047.5,
+    "n": 2
+   }
+  }
+ }
+}

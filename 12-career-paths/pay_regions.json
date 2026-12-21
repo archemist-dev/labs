@@ -1,0 +1,701 @@
+{
+ "floor": 20,
+ "fx": {
+  "date": "2026-12-18",
+  "source": "ECB euro foreign exchange reference rates",
+  "per_eur": {
+   "AUD": 1.6548,
+   "BRL": 6.0752,
+   "CAD": 1.5453,
+   "CHF": 0.9293,
+   "CNY": 7.1757,
+   "CZK": 24.5,
+   "DKK": 7.4756,
+   "EUR": 1.0,
+   "GBP": 0.83648,
+   "HKD": 8.3868,
+   "HUF": 365.7,
+   "IDR": 19717.36,
+   "ILS": 3.5508,
+   "INR": 98.813,
+   "ISK": 136.4,
+   "JPY": 172.87,
+   "KRW": 1439.74,
+   "MXN": 21.3959,
+   "MYR": 4.4807,
+   "NOK": 10.7,
+   "NZD": 1.9989,
+   "PHP": 68.66,
+   "PLN": 4.4383,
+   "RON": 5.3497,
+   "SEK": 11.283,
+   "SGD": 1.3933,
+   "THB": 36.608,
+   "TRY": 55.0372,
+   "USD": 1.0704,
+   "ZAR": 18.9676
+  }
+ },
+ "pulled": {
+  "boards": "2026-12-18",
+  "singapore": "2026-12-18",
+  "remote": null,
+  "latam": "2026-12-21"
+ },
+ "sources": {
+  "boards": {
+   "us": {
+    "all_tech": {
+     "n": 7249,
+     "mid_usd": 193300
+    },
+    "backend": {
+     "n": 181,
+     "mid_usd": 206000
+    },
+    "frontend": {
+     "n": 59,
+     "mid_usd": 212650
+    },
+    "mobile": {
+     "n": 97,
+     "mid_usd": 213000
+    },
+    "mobile_ios": {
+     "n": 25,
+     "mid_usd": 228950
+    },
+    "mobile_android": {
+     "n": 33,
+     "mid_usd": 213000
+    },
+    "data_science": {
+     "n": 135,
+     "mid_usd": 200375
+    },
+    "agent_engineer": {
+     "n": 65,
+     "mid_usd": 237262
+    },
+    "ai_architect": {
+     "n": 41,
+     "mid_usd": 266000
+    },
+    "ai_engineer": {
+     "n": 162,
+     "mid_usd": 220000
+    },
+    "ml_engineer": {
+     "n": 174,
+     "mid_usd": 238000
+    },
+    "fde": {
+     "n": 183,
+     "mid_usd": 205000
+    },
+    "ai_security": {
+     "n": 23,
+     "mid_usd": 217500
+    },
+    "security": {
+     "n": 314,
+     "mid_usd": 211000
+    },
+    "ai_infra": {
+     "n": 99,
+     "mid_usd": 217500
+    },
+    "architect": {
+     "n": 247,
+     "mid_usd": 213750
+    },
+    "solutions_architect": {
+     "n": 164,
+     "mid_usd": 213750
+    },
+    "software_architect": {
+     "n": 34,
+     "mid_usd": 198225
+    },
+    "product_engineer": {
+     "n": 51,
+     "mid_usd": 205000
+    },
+    "fullstack": {
+     "n": 153,
+     "mid_usd": 197500
+    },
+    "swe": {
+     "n": 1339,
+     "mid_usd": 205000
+    },
+    "research_eng": {
+     "n": 70,
+     "mid_usd": 340000
+    },
+    "staff": {
+     "n": 1075,
+     "mid_usd": 237776
+    },
+    "eng_manager": {
+     "n": 291,
+     "mid_usd": 255000
+    },
+    "data_engineer": {
+     "n": 137,
+     "mid_usd": 200000
+    },
+    "sre_platform": {
+     "n": 564,
+     "mid_usd": 206925
+    },
+    "systems": {
+     "n": 130,
+     "mid_usd": 203750
+    },
+    "solutions_eng": {
+     "n": 193,
+     "mid_usd": 173500
+    },
+    "frontend_or_product": {
+     "n": 110,
+     "mid_usd": 210000
+    },
+    "fullstack_or_product": {
+     "n": 202,
+     "mid_usd": 197500
+    }
+   },
+   "canada": {
+    "all_tech": {
+     "n": 338,
+     "mid_usd": 115158
+    },
+    "backend": {
+     "n": 30,
+     "mid_usd": 114859
+    },
+    "frontend": {
+     "n": 7,
+     "mid_usd": 134726
+    },
+    "mobile": {
+     "n": 6,
+     "mid_usd": 132908
+    },
+    "mobile_ios": {
+     "n": 2,
+     "mid_usd": 93079
+    },
+    "mobile_android": {
+     "n": 1,
+     "mid_usd": 98707
+    },
+    "data_science": {
+     "n": 8,
+     "mid_usd": 109851
+    },
+    "agent_engineer": {
+     "n": 3,
+     "mid_usd": 127332
+    },
+    "ai_architect": {
+     "n": 2,
+     "mid_usd": 115331
+    },
+    "ai_engineer": {
+     "n": 14,
+     "mid_usd": 123496
+    },
+    "ml_engineer": {
+     "n": 5,
+     "mid_usd": 128146
+    },
+    "fde": {
+     "n": 5,
+     "mid_usd": 130917
+    },
+    "ai_security": {
+     "n": 1,
+     "mid_usd": 167629
+    },
+    "security": {
+     "n": 13,
+     "mid_usd": 121219
+    },
+    "ai_infra": {
+     "n": 4,
+     "mid_usd": 115678
+    },
+    "architect": {
+     "n": 9,
+     "mid_usd": 132856
+    },
+    "solutions_architect": {
+     "n": 7,
+     "mid_usd": 132856
+    },
+    "product_engineer": {
+     "n": 1,
+     "mid_usd": 166971
+    },
+    "fullstack": {
+     "n": 15,
+     "mid_usd": 129720
+    },
+    "swe": {
+     "n": 110,
+     "mid_usd": 115158
+    },
+    "research_eng": {
+     "n": 1,
+     "mid_usd": 114743
+    },
+    "staff": {
+     "n": 76,
+     "mid_usd": 137705
+    },
+    "eng_manager": {
+     "n": 16,
+     "mid_usd": 159379
+    },
+    "data_engineer": {
+     "n": 9,
+     "mid_usd": 102863
+    },
+    "sre_platform": {
+     "n": 29,
+     "mid_usd": 114292
+    },
+    "systems": {
+     "n": 8,
+     "mid_usd": 114859
+    },
+    "solutions_eng": {
+     "n": 8,
+     "mid_usd": 121392
+    },
+    "frontend_or_product": {
+     "n": 8,
+     "mid_usd": 140441
+    },
+    "fullstack_or_product": {
+     "n": 16,
+     "mid_usd": 129720
+    }
+   },
+   "uk": {
+    "all_tech": {
+     "n": 136,
+     "mid_usd": 145880
+    },
+    "backend": {
+     "n": 8,
+     "mid_usd": 156757
+    },
+    "mobile": {
+     "n": 2,
+     "mid_usd": 122526
+    },
+    "mobile_ios": {
+     "n": 1,
+     "mid_usd": 120287
+    },
+    "mobile_android": {
+     "n": 1,
+     "mid_usd": 124766
+    },
+    "data_science": {
+     "n": 11,
+     "mid_usd": 143960
+    },
+    "ai_architect": {
+     "n": 5,
+     "mid_usd": 227138
+    },
+    "ai_engineer": {
+     "n": 4,
+     "mid_usd": 171153
+    },
+    "ml_engineer": {
+     "n": 3,
+     "mid_usd": 203464
+    },
+    "fde": {
+     "n": 6,
+     "mid_usd": 203954
+    },
+    "security": {
+     "n": 5,
+     "mid_usd": 138202
+    },
+    "architect": {
+     "n": 7,
+     "mid_usd": 227138
+    },
+    "product_engineer": {
+     "n": 1,
+     "mid_usd": 127965
+    },
+    "fullstack": {
+     "n": 2,
+     "mid_usd": 167634
+    },
+    "swe": {
+     "n": 17,
+     "mid_usd": 134363
+    },
+    "research_eng": {
+     "n": 7,
+     "mid_usd": 569443
+    },
+    "staff": {
+     "n": 14,
+     "mid_usd": 173072
+    },
+    "eng_manager": {
+     "n": 13,
+     "mid_usd": 212422
+    },
+    "data_engineer": {
+     "n": 1,
+     "mid_usd": 142553
+    },
+    "sre_platform": {
+     "n": 7,
+     "mid_usd": 143960
+    },
+    "systems": {
+     "n": 5,
+     "mid_usd": 115168
+    },
+    "solutions_eng": {
+     "n": 5,
+     "mid_usd": 172113
+    },
+    "frontend_or_product": {
+     "n": 1,
+     "mid_usd": 127965
+    },
+    "fullstack_or_product": {
+     "n": 3,
+     "mid_usd": 150998
+    }
+   },
+   "europe": {
+    "all_tech": {
+     "n": 349,
+     "mid_usd": 92723
+    },
+    "backend": {
+     "n": 30,
+     "mid_usd": 109743
+    },
+    "frontend": {
+     "n": 5,
+     "mid_usd": 80762
+    },
+    "mobile": {
+     "n": 7,
+     "mid_usd": 84026
+    },
+    "mobile_ios": {
+     "n": 1,
+     "mid_usd": 71182
+    },
+    "mobile_android": {
+     "n": 1,
+     "mid_usd": 88308
+    },
+    "data_science": {
+     "n": 10,
+     "mid_usd": 85204
+    },
+    "agent_engineer": {
+     "n": 5,
+     "mid_usd": 92590
+    },
+    "ai_architect": {
+     "n": 1,
+     "mid_usd": 219432
+    },
+    "ai_engineer": {
+     "n": 9,
+     "mid_usd": 96336
+    },
+    "ml_engineer": {
+     "n": 5,
+     "mid_usd": 116622
+    },
+    "fde": {
+     "n": 7,
+     "mid_usd": 128448
+    },
+    "security": {
+     "n": 11,
+     "mid_usd": 125986
+    },
+    "ai_infra": {
+     "n": 1,
+     "mid_usd": 84401
+    },
+    "architect": {
+     "n": 21,
+     "mid_usd": 137145
+    },
+    "solutions_architect": {
+     "n": 6,
+     "mid_usd": 141346
+    },
+    "software_architect": {
+     "n": 4,
+     "mid_usd": 69576
+    },
+    "product_engineer": {
+     "n": 8,
+     "mid_usd": 78407
+    },
+    "fullstack": {
+     "n": 12,
+     "mid_usd": 90449
+    },
+    "swe": {
+     "n": 76,
+     "mid_usd": 84749
+    },
+    "research_eng": {
+     "n": 1,
+     "mid_usd": 92590
+    },
+    "staff": {
+     "n": 64,
+     "mid_usd": 101260
+    },
+    "eng_manager": {
+     "n": 23,
+     "mid_usd": 110305
+    },
+    "data_engineer": {
+     "n": 8,
+     "mid_usd": 84562
+    },
+    "sre_platform": {
+     "n": 35,
+     "mid_usd": 83491
+    },
+    "systems": {
+     "n": 18,
+     "mid_usd": 92054
+    },
+    "solutions_eng": {
+     "n": 13,
+     "mid_usd": 97139
+    },
+    "frontend_or_product": {
+     "n": 13,
+     "mid_usd": 80762
+    },
+    "fullstack_or_product": {
+     "n": 16,
+     "mid_usd": 86970
+    }
+   }
+  },
+  "latam": {
+   "latam": {
+    "all_tech": {
+     "n": 107,
+     "mid_usd": 26400
+    },
+    "backend": {
+     "n": 11,
+     "mid_usd": 27000
+    },
+    "frontend": {
+     "n": 8,
+     "mid_usd": 28500
+    },
+    "mobile": {
+     "n": 2,
+     "mid_usd": 27600
+    },
+    "data_science": {
+     "n": 1,
+     "mid_usd": 26400
+    },
+    "ai_engineer": {
+     "n": 3,
+     "mid_usd": 35400
+    },
+    "security": {
+     "n": 1,
+     "mid_usd": 31800
+    },
+    "product_engineer": {
+     "n": 1,
+     "mid_usd": 27600
+    },
+    "fullstack": {
+     "n": 18,
+     "mid_usd": 27000
+    },
+    "swe": {
+     "n": 31,
+     "mid_usd": 27000
+    },
+    "eng_manager": {
+     "n": 2,
+     "mid_usd": 66600
+    },
+    "data_engineer": {
+     "n": 5,
+     "mid_usd": 24000
+    },
+    "sre_platform": {
+     "n": 3,
+     "mid_usd": 43800
+    },
+    "systems": {
+     "n": 1,
+     "mid_usd": 24000
+    },
+    "solutions_eng": {
+     "n": 1,
+     "mid_usd": 28800
+    },
+    "frontend_or_product": {
+     "n": 9,
+     "mid_usd": 27600
+    },
+    "fullstack_or_product": {
+     "n": 19,
+     "mid_usd": 27600
+    }
+   }
+  },
+  "singapore": {
+   "singapore": {
+    "all_tech": {
+     "n": 4059,
+     "mid_usd": 68220
+    },
+    "backend": {
+     "n": 341,
+     "mid_usd": 73752
+    },
+    "frontend": {
+     "n": 74,
+     "mid_usd": 64533
+    },
+    "mobile": {
+     "n": 38,
+     "mid_usd": 64533
+    },
+    "mobile_ios": {
+     "n": 14,
+     "mid_usd": 65685
+    },
+    "mobile_android": {
+     "n": 9,
+     "mid_usd": 74213
+    },
+    "data_science": {
+     "n": 59,
+     "mid_usd": 76057
+    },
+    "agent_engineer": {
+     "n": 22,
+     "mid_usd": 89885
+    },
+    "ai_architect": {
+     "n": 23,
+     "mid_usd": 106018
+    },
+    "ai_engineer": {
+     "n": 158,
+     "mid_usd": 73752
+    },
+    "ml_engineer": {
+     "n": 89,
+     "mid_usd": 89885
+    },
+    "fde": {
+     "n": 23,
+     "mid_usd": 96799
+    },
+    "ai_security": {
+     "n": 11,
+     "mid_usd": 96799
+    },
+    "security": {
+     "n": 214,
+     "mid_usd": 65224
+    },
+    "ai_infra": {
+     "n": 33,
+     "mid_usd": 89885
+    },
+    "architect": {
+     "n": 184,
+     "mid_usd": 98643
+    },
+    "solutions_architect": {
+     "n": 109,
+     "mid_usd": 96799
+    },
+    "software_architect": {
+     "n": 20,
+     "mid_usd": 115237
+    },
+    "product_engineer": {
+     "n": 7,
+     "mid_usd": 43790
+    },
+    "fullstack": {
+     "n": 221,
+     "mid_usd": 69142
+    },
+    "swe": {
+     "n": 572,
+     "mid_usd": 70525
+    },
+    "research_eng": {
+     "n": 15,
+     "mid_usd": 87580
+    },
+    "staff": {
+     "n": 64,
+     "mid_usd": 97952
+    },
+    "eng_manager": {
+     "n": 31,
+     "mid_usd": 115237
+    },
+    "data_engineer": {
+     "n": 205,
+     "mid_usd": 73752
+    },
+    "sre_platform": {
+     "n": 456,
+     "mid_usd": 71217
+    },
+    "systems": {
+     "n": 74,
+     "mid_usd": 72599
+    },
+    "solutions_eng": {
+     "n": 104,
+     "mid_usd": 55314
+    },
+    "frontend_or_product": {
+     "n": 80,
+     "mid_usd": 64533
+    },
+    "fullstack_or_product": {
+     "n": 226,
+     "mid_usd": 69142
+    }
+   }
+  }
+ }
+}

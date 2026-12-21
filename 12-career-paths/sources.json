@@ -1,0 +1,65 @@
+{
+ "pulled": "2026-12-18",
+ "company_boards": {
+  "jobs": 132194,
+  "boards": 2246,
+  "by_system": {
+   "greenhouse": {
+    "jobs": 54166,
+    "boards": 626
+   },
+   "smartrecruiters": {
+    "jobs": 32450,
+    "boards": 88
+   },
+   "ashby": {
+    "jobs": 22989,
+    "boards": 936
+   },
+   "lever": {
+    "jobs": 15494,
+    "boards": 202
+   },
+   "recruitee": {
+    "jobs": 4638,
+    "boards": 173
+   },
+   "rippling": {
+    "jobs": 791,
+    "boards": 38
+   },
+   "personio": {
+    "jobs": 780,
+    "boards": 71
+   },
+   "workable": {
+    "jobs": 354,
+    "boards": 28
+   },
+   "gem": {
+    "jobs": 278,
+    "boards": 43
+   },
+   "breezy": {
+    "jobs": 254,
+    "boards": 41
+   }
+  }
+ },
+ "feeds": {
+  "himalayas": 48215,
+  "mcf": 8021,
+  "ba": 6378
+ },
+ "smaller_feeds": {
+  "jobs": 5735,
+  "feeds": 6,
+  "by_feed": {
+   "getonbrd": 960,
+   "wwr": 663,
+   "landing": 61,
+   "job_apis": 4051
+  }
+ },
+ "total": 200543
+}

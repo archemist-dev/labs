@@ -1,0 +1,1610 @@
+{
+ "source": "Stack Overflow Developer Survey public results, github.com/StackExchange/Survey (ODbL 1.0)",
+ "min_n_pay": 50,
+ "years": {
+  "2023": {
+   "working": {
+    "total": 72415,
+    "us_pay_n": 11844,
+    "us_median_pay_all": 150000,
+    "groups": {
+     "Full-stack developer": {
+      "count": 24952,
+      "share": 34.46,
+      "labels": [
+       "Developer, full-stack"
+      ],
+      "us_pay_n": 4383,
+      "us_median_pay": 140000
+     },
+     "Back-end developer": {
+      "count": 13333,
+      "share": 18.41,
+      "labels": [
+       "Developer, back-end"
+      ],
+      "us_pay_n": 1985,
+      "us_median_pay": 165000
+     },
+     "Front-end developer": {
+      "count": 4761,
+      "share": 6.57,
+      "labels": [
+       "Developer, front-end"
+      ],
+      "us_pay_n": 655,
+      "us_median_pay": 140000
+     },
+     "Mobile developer": {
+      "count": 2488,
+      "share": 3.44,
+      "labels": [
+       "Developer, mobile"
+      ],
+      "us_pay_n": 287,
+      "us_median_pay": 163000
+     },
+     "Engineering manager": {
+      "count": 2006,
+      "share": 2.77,
+      "labels": [
+       "Engineering manager"
+      ],
+      "us_pay_n": 434,
+      "us_median_pay": 195000
+     },
+     "Architect (software/solutions)": null,
+     "Data engineer": {
+      "count": 1221,
+      "share": 1.69,
+      "labels": [
+       "Engineer, data"
+      ],
+      "us_pay_n": 248,
+      "us_median_pay": 160000
+     },
+     "Data scientist / ML (2023-24 combined option)": {
+      "count": 1515,
+      "share": 2.09,
+      "labels": [
+       "Data scientist or machine learning specialist"
+      ],
+      "us_pay_n": 250,
+      "us_median_pay": 160000
+     },
+     "Data scientist (2025+)": null,
+     "AI/ML engineer (2025+)": null,
+     "AI developer (apps)": null,
+     "DevOps": {
+      "count": 1362,
+      "share": 1.88,
+      "labels": [
+       "DevOps specialist"
+      ],
+      "us_pay_n": 224,
+      "us_median_pay": 160000
+     },
+     "Cloud infrastructure engineer": {
+      "count": 1022,
+      "share": 1.41,
+      "labels": [
+       "Cloud infrastructure engineer"
+      ],
+      "us_pay_n": 258,
+      "us_median_pay": 185000
+     },
+     "SRE": {
+      "count": 422,
+      "share": 0.58,
+      "labels": [
+       "Engineer, site reliability"
+      ],
+      "us_pay_n": 113,
+      "us_median_pay": 180000
+     },
+     "Platform engineer (2026)": null,
+     "Security": {
+      "count": 460,
+      "share": 0.64,
+      "labels": [
+       "Security professional"
+      ],
+      "us_pay_n": 86,
+      "us_median_pay": 173000
+     },
+     "R&D role (2023-24)": {
+      "count": 1328,
+      "share": 1.83,
+      "labels": [
+       "Research & Development role"
+      ],
+      "us_pay_n": 212,
+      "us_median_pay": 160000
+     },
+     "Applied scientist (2025+)": null,
+     "Senior executive": {
+      "count": 1318,
+      "share": 1.82,
+      "labels": [
+       "Senior Executive (C-Suite, VP, etc.)"
+      ],
+      "us_pay_n": 224,
+      "us_median_pay": 220000
+     },
+     "Solutions / implementation / forward-deployed engineer (2026)": null,
+     "Software engineer (generic, 2026)": null,
+     "Developer Experience (2023-24)": {
+      "count": 315,
+      "share": 0.43,
+      "labels": [
+       "Developer Experience"
+      ],
+      "us_pay_n": 77,
+      "us_median_pay": 210000
+     },
+     "QA / test developer": {
+      "count": 569,
+      "share": 0.79,
+      "labels": [
+       "Developer, QA or test"
+      ],
+      "us_pay_n": 89,
+      "us_median_pay": 124000
+     }
+    },
+    "raw": {
+     "Developer, full-stack": 24952,
+     "Developer, back-end": 13333,
+     "Developer, front-end": 4761,
+     "Developer, desktop or enterprise applications": 3826,
+     "Other (please specify):": 2889,
+     "Developer, mobile": 2488,
+     "Engineering manager": 2006,
+     "Developer, embedded applications or devices": 1810,
+     "Data scientist or machine learning specialist": 1515,
+     "DevOps specialist": 1362,
+     "Research & Development role": 1328,
+     "Senior Executive (C-Suite, VP, etc.)": 1318,
+     "Academic researcher": 1308,
+     "Engineer, data": 1221,
+     "Cloud infrastructure engineer": 1022,
+     "Data or business analyst": 799,
+     "Developer, game or graphics": 798,
+     "System administrator": 704,
+     "Project manager": 576,
+     "Developer, QA or test": 569,
+     "Security professional": 460,
+     "Product manager": 441,
+     "Engineer, site reliability": 422,
+     "Educator": 401,
+     "Scientist": 334,
+     "Developer Experience": 315,
+     "Blockchain": 308,
+     "Hardware Engineer": 281,
+     "Designer": 266,
+     "Database administrator": 249,
+     "Developer Advocate": 208,
+     "Marketing or sales professional": 145
+    }
+   },
+   "pro": {
+    "total": 62998,
+    "us_pay_n": 10854,
+    "us_median_pay_all": 150000,
+    "groups": {
+     "Full-stack developer": {
+      "count": 24211,
+      "share": 38.43,
+      "labels": [
+       "Developer, full-stack"
+      ],
+      "us_pay_n": 4369,
+      "us_median_pay": 140000
+     },
+     "Back-end developer": {
+      "count": 13115,
+      "share": 20.82,
+      "labels": [
+       "Developer, back-end"
+      ],
+      "us_pay_n": 1976,
+      "us_median_pay": 165000
+     },
+     "Front-end developer": {
+      "count": 4545,
+      "share": 7.21,
+      "labels": [
+       "Developer, front-end"
+      ],
+      "us_pay_n": 649,
+      "us_median_pay": 140000
+     },
+     "Mobile developer": {
+      "count": 2426,
+      "share": 3.85,
+      "labels": [
+       "Developer, mobile"
+      ],
+      "us_pay_n": 287,
+      "us_median_pay": 163000
+     },
+     "Engineering manager": {
+      "count": 1496,
+      "share": 2.37,
+      "labels": [
+       "Engineering manager"
+      ],
+      "us_pay_n": 371,
+      "us_median_pay": 195000
+     },
+     "Architect (software/solutions)": null,
+     "Data engineer": {
+      "count": 1058,
+      "share": 1.68,
+      "labels": [
+       "Engineer, data"
+      ],
+      "us_pay_n": 228,
+      "us_median_pay": 160000
+     },
+     "Data scientist / ML (2023-24 combined option)": {
+      "count": 1240,
+      "share": 1.97,
+      "labels": [
+       "Data scientist or machine learning specialist"
+      ],
+      "us_pay_n": 211,
+      "us_median_pay": 160000
+     },
+     "Data scientist (2025+)": null,
+     "AI/ML engineer (2025+)": null,
+     "AI developer (apps)": null,
+     "DevOps": {
+      "count": 1045,
+      "share": 1.66,
+      "labels": [
+       "DevOps specialist"
+      ],
+      "us_pay_n": 199,
+      "us_median_pay": 154500
+     },
+     "Cloud infrastructure engineer": {
+      "count": 781,
+      "share": 1.24,
+      "labels": [
+       "Cloud infrastructure engineer"
+      ],
+      "us_pay_n": 221,
+      "us_median_pay": 185000
+     },
+     "SRE": {
+      "count": 314,
+      "share": 0.5,
+      "labels": [
+       "Engineer, site reliability"
+      ],
+      "us_pay_n": 86,
+      "us_median_pay": 190000
+     },
+     "Platform engineer (2026)": null,
+     "Security": {
+      "count": 191,
+      "share": 0.3,
+      "labels": [
+       "Security professional"
+      ],
+      "us_pay_n": 44,
+      "us_median_pay": null
+     },
+     "R&D role (2023-24)": {
+      "count": 1037,
+      "share": 1.65,
+      "labels": [
+       "Research & Development role"
+      ],
+      "us_pay_n": 164,
+      "us_median_pay": 164000
+     },
+     "Applied scientist (2025+)": null,
+     "Senior executive": {
+      "count": 913,
+      "share": 1.45,
+      "labels": [
+       "Senior Executive (C-Suite, VP, etc.)"
+      ],
+      "us_pay_n": 188,
+      "us_median_pay": 221500
+     },
+     "Solutions / implementation / forward-deployed engineer (2026)": null,
+     "Software engineer (generic, 2026)": null,
+     "Developer Experience (2023-24)": {
+      "count": 291,
+      "share": 0.46,
+      "labels": [
+       "Developer Experience"
+      ],
+      "us_pay_n": 71,
+      "us_median_pay": 200000
+     },
+     "QA / test developer": {
+      "count": 381,
+      "share": 0.6,
+      "labels": [
+       "Developer, QA or test"
+      ],
+      "us_pay_n": 70,
+      "us_median_pay": 124500
+     }
+    },
+    "raw": {
+     "Developer, full-stack": 24211,
+     "Developer, back-end": 13115,
+     "Developer, front-end": 4545,
+     "Developer, desktop or enterprise applications": 3645,
+     "Developer, mobile": 2426,
+     "Developer, embedded applications or devices": 1743,
+     "Engineering manager": 1496,
+     "Other (please specify):": 1437,
+     "Data scientist or machine learning specialist": 1240,
+     "Engineer, data": 1058,
+     "DevOps specialist": 1045,
+     "Research & Development role": 1037,
+     "Senior Executive (C-Suite, VP, etc.)": 913,
+     "Cloud infrastructure engineer": 781,
+     "Developer, game or graphics": 713,
+     "Academic researcher": 524,
+     "Developer, QA or test": 381,
+     "Engineer, site reliability": 314,
+     "Data or business analyst": 310,
+     "Developer Experience": 291,
+     "Blockchain": 273,
+     "Project manager": 260,
+     "Security professional": 191,
+     "Product manager": 170,
+     "System administrator": 146,
+     "Hardware Engineer": 144,
+     "Scientist": 138,
+     "Developer Advocate": 136,
+     "Educator": 111,
+     "Database administrator": 97,
+     "Designer": 93,
+     "Marketing or sales professional": 14
+    }
+   }
+  },
+  "2024": {
+   "working": {
+    "total": 49661,
+    "us_pay_n": 4643,
+    "us_median_pay_all": 144000,
+    "groups": {
+     "Full-stack developer": {
+      "count": 17030,
+      "share": 34.29,
+      "labels": [
+       "Developer, full-stack"
+      ],
+      "us_pay_n": 1736,
+      "us_median_pay": 130000
+     },
+     "Back-end developer": {
+      "count": 9263,
+      "share": 18.65,
+      "labels": [
+       "Developer, back-end"
+      ],
+      "us_pay_n": 776,
+      "us_median_pay": 170000
+     },
+     "Front-end developer": {
+      "count": 2985,
+      "share": 6.01,
+      "labels": [
+       "Developer, front-end"
+      ],
+      "us_pay_n": 182,
+      "us_median_pay": 135000
+     },
+     "Mobile developer": {
+      "count": 1832,
+      "share": 3.69,
+      "labels": [
+       "Developer, mobile"
+      ],
+      "us_pay_n": 96,
+      "us_median_pay": 185000
+     },
+     "Engineering manager": {
+      "count": 1246,
+      "share": 2.51,
+      "labels": [
+       "Engineering manager"
+      ],
+      "us_pay_n": 156,
+      "us_median_pay": 192500
+     },
+     "Architect (software/solutions)": null,
+     "Data engineer": {
+      "count": 1076,
+      "share": 2.17,
+      "labels": [
+       "Data engineer"
+      ],
+      "us_pay_n": 145,
+      "us_median_pay": 150000
+     },
+     "Data scientist / ML (2023-24 combined option)": {
+      "count": 927,
+      "share": 1.87,
+      "labels": [
+       "Data scientist or machine learning specialist"
+      ],
+      "us_pay_n": 106,
+      "us_median_pay": 159000
+     },
+     "Data scientist (2025+)": null,
+     "AI/ML engineer (2025+)": null,
+     "AI developer (apps)": {
+      "count": 471,
+      "share": 0.95,
+      "labels": [
+       "Developer, AI"
+      ],
+      "us_pay_n": 42,
+      "us_median_pay": null
+     },
+     "DevOps": {
+      "count": 970,
+      "share": 1.95,
+      "labels": [
+       "DevOps specialist"
+      ],
+      "us_pay_n": 83,
+      "us_median_pay": 145000
+     },
+     "Cloud infrastructure engineer": {
+      "count": 608,
+      "share": 1.22,
+      "labels": [
+       "Cloud infrastructure engineer"
+      ],
+      "us_pay_n": 70,
+      "us_median_pay": 165000
+     },
+     "SRE": {
+      "count": 293,
+      "share": 0.59,
+      "labels": [
+       "Engineer, site reliability"
+      ],
+      "us_pay_n": 44,
+      "us_median_pay": null
+     },
+     "Platform engineer (2026)": null,
+     "Security": {
+      "count": 309,
+      "share": 0.62,
+      "labels": [
+       "Security professional"
+      ],
+      "us_pay_n": 32,
+      "us_median_pay": null
+     },
+     "R&D role (2023-24)": {
+      "count": 881,
+      "share": 1.77,
+      "labels": [
+       "Research & Development role"
+      ],
+      "us_pay_n": 88,
+      "us_median_pay": 150000
+     },
+     "Applied scientist (2025+)": null,
+     "Senior executive": {
+      "count": 809,
+      "share": 1.63,
+      "labels": [
+       "Senior Executive (C-Suite, VP, etc.)"
+      ],
+      "us_pay_n": 81,
+      "us_median_pay": 225000
+     },
+     "Solutions / implementation / forward-deployed engineer (2026)": null,
+     "Software engineer (generic, 2026)": null,
+     "Developer Experience (2023-24)": {
+      "count": 199,
+      "share": 0.4,
+      "labels": [
+       "Developer Experience"
+      ],
+      "us_pay_n": 23,
+      "us_median_pay": null
+     },
+     "QA / test developer": {
+      "count": 491,
+      "share": 0.99,
+      "labels": [
+       "Developer, QA or test"
+      ],
+      "us_pay_n": 42,
+      "us_median_pay": null
+     }
+    },
+    "raw": {
+     "Developer, full-stack": 17030,
+     "Developer, back-end": 9263,
+     "Developer, front-end": 2985,
+     "Developer, desktop or enterprise applications": 2309,
+     "Other (please specify):": 1849,
+     "Developer, mobile": 1832,
+     "Developer, embedded applications or devices": 1530,
+     "Engineering manager": 1246,
+     "Data engineer": 1076,
+     "DevOps specialist": 970,
+     "Academic researcher": 958,
+     "Data scientist or machine learning specialist": 927,
+     "Research & Development role": 881,
+     "Senior Executive (C-Suite, VP, etc.)": 809,
+     "Cloud infrastructure engineer": 608,
+     "Developer, game or graphics": 520,
+     "Developer, QA or test": 491,
+     "System administrator": 488,
+     "Data or business analyst": 475,
+     "Developer, AI": 471,
+     "Project manager": 396,
+     "Educator": 329,
+     "Security professional": 309,
+     "Engineer, site reliability": 293,
+     "Scientist": 286,
+     "Product manager": 274,
+     "Blockchain": 203,
+     "Developer Experience": 199,
+     "Hardware Engineer": 175,
+     "Database administrator": 157,
+     "Designer": 137,
+     "Developer Advocate": 99,
+     "Marketing or sales professional": 86
+    }
+   },
+   "pro": {
+    "total": 43280,
+    "us_pay_n": 4233,
+    "us_median_pay_all": 148000,
+    "groups": {
+     "Full-stack developer": {
+      "count": 16545,
+      "share": 38.23,
+      "labels": [
+       "Developer, full-stack"
+      ],
+      "us_pay_n": 1725,
+      "us_median_pay": 130000
+     },
+     "Back-end developer": {
+      "count": 9078,
+      "share": 20.98,
+      "labels": [
+       "Developer, back-end"
+      ],
+      "us_pay_n": 774,
+      "us_median_pay": 170000
+     },
+     "Front-end developer": {
+      "count": 2867,
+      "share": 6.62,
+      "labels": [
+       "Developer, front-end"
+      ],
+      "us_pay_n": 178,
+      "us_median_pay": 135000
+     },
+     "Mobile developer": {
+      "count": 1769,
+      "share": 4.09,
+      "labels": [
+       "Developer, mobile"
+      ],
+      "us_pay_n": 96,
+      "us_median_pay": 185000
+     },
+     "Engineering manager": {
+      "count": 921,
+      "share": 2.13,
+      "labels": [
+       "Engineering manager"
+      ],
+      "us_pay_n": 139,
+      "us_median_pay": 195000
+     },
+     "Architect (software/solutions)": null,
+     "Data engineer": {
+      "count": 959,
+      "share": 2.22,
+      "labels": [
+       "Data engineer"
+      ],
+      "us_pay_n": 135,
+      "us_median_pay": 150000
+     },
+     "Data scientist / ML (2023-24 combined option)": {
+      "count": 727,
+      "share": 1.68,
+      "labels": [
+       "Data scientist or machine learning specialist"
+      ],
+      "us_pay_n": 90,
+      "us_median_pay": 160000
+     },
+     "Data scientist (2025+)": null,
+     "AI/ML engineer (2025+)": null,
+     "AI developer (apps)": {
+      "count": 432,
+      "share": 1.0,
+      "labels": [
+       "Developer, AI"
+      ],
+      "us_pay_n": 42,
+      "us_median_pay": null
+     },
+     "DevOps": {
+      "count": 731,
+      "share": 1.69,
+      "labels": [
+       "DevOps specialist"
+      ],
+      "us_pay_n": 71,
+      "us_median_pay": 145000
+     },
+     "Cloud infrastructure engineer": {
+      "count": 477,
+      "share": 1.1,
+      "labels": [
+       "Cloud infrastructure engineer"
+      ],
+      "us_pay_n": 57,
+      "us_median_pay": 170000
+     },
+     "SRE": {
+      "count": 203,
+      "share": 0.47,
+      "labels": [
+       "Engineer, site reliability"
+      ],
+      "us_pay_n": 34,
+      "us_median_pay": null
+     },
+     "Platform engineer (2026)": null,
+     "Security": {
+      "count": 133,
+      "share": 0.31,
+      "labels": [
+       "Security professional"
+      ],
+      "us_pay_n": 17,
+      "us_median_pay": null
+     },
+     "R&D role (2023-24)": {
+      "count": 698,
+      "share": 1.61,
+      "labels": [
+       "Research & Development role"
+      ],
+      "us_pay_n": 68,
+      "us_median_pay": 148500
+     },
+     "Applied scientist (2025+)": null,
+     "Senior executive": {
+      "count": 547,
+      "share": 1.26,
+      "labels": [
+       "Senior Executive (C-Suite, VP, etc.)"
+      ],
+      "us_pay_n": 68,
+      "us_median_pay": 227500
+     },
+     "Solutions / implementation / forward-deployed engineer (2026)": null,
+     "Software engineer (generic, 2026)": null,
+     "Developer Experience (2023-24)": {
+      "count": 179,
+      "share": 0.41,
+      "labels": [
+       "Developer Experience"
+      ],
+      "us_pay_n": 22,
+      "us_median_pay": null
+     },
+     "QA / test developer": {
+      "count": 320,
+      "share": 0.74,
+      "labels": [
+       "Developer, QA or test"
+      ],
+      "us_pay_n": 35,
+      "us_median_pay": null
+     }
+    },
+    "raw": {
+     "Developer, full-stack": 16545,
+     "Developer, back-end": 9078,
+     "Developer, front-end": 2867,
+     "Developer, desktop or enterprise applications": 2197,
+     "Developer, mobile": 1769,
+     "Developer, embedded applications or devices": 1482,
+     "Data engineer": 959,
+     "Other (please specify):": 956,
+     "Engineering manager": 921,
+     "DevOps specialist": 731,
+     "Data scientist or machine learning specialist": 727,
+     "Research & Development role": 698,
+     "Senior Executive (C-Suite, VP, etc.)": 547,
+     "Cloud infrastructure engineer": 477,
+     "Developer, game or graphics": 470,
+     "Developer, AI": 432,
+     "Academic researcher": 372,
+     "Developer, QA or test": 320,
+     "Engineer, site reliability": 203,
+     "Data or business analyst": 180,
+     "Developer Experience": 179,
+     "Blockchain": 175,
+     "Project manager": 167,
+     "Security professional": 133,
+     "Product manager": 112,
+     "Scientist": 112,
+     "System administrator": 107,
+     "Hardware Engineer": 99,
+     "Educator": 90,
+     "Developer Advocate": 68,
+     "Database administrator": 59,
+     "Designer": 41,
+     "Marketing or sales professional": 7
+    }
+   }
+  },
+  "2025": {
+   "working": {
+    "total": 36568,
+    "us_pay_n": 4913,
+    "us_median_pay_all": 150000,
+    "groups": {
+     "Full-stack developer": {
+      "count": 11466,
+      "share": 31.36,
+      "labels": [
+       "Developer, full-stack"
+      ],
+      "us_pay_n": 1611,
+      "us_median_pay": 137470
+     },
+     "Back-end developer": {
+      "count": 6025,
+      "share": 16.48,
+      "labels": [
+       "Developer, back-end"
+      ],
+      "us_pay_n": 666,
+      "us_median_pay": 175000
+     },
+     "Front-end developer": {
+      "count": 1744,
+      "share": 4.77,
+      "labels": [
+       "Developer, front-end"
+      ],
+      "us_pay_n": 190,
+      "us_median_pay": 149500
+     },
+     "Mobile developer": {
+      "count": 1275,
+      "share": 3.49,
+      "labels": [
+       "Developer, mobile"
+      ],
+      "us_pay_n": 121,
+      "us_median_pay": 170000
+     },
+     "Engineering manager": {
+      "count": 1030,
+      "share": 2.82,
+      "labels": [
+       "Engineering manager"
+      ],
+      "us_pay_n": 224,
+      "us_median_pay": 200000
+     },
+     "Architect (software/solutions)": {
+      "count": 2570,
+      "share": 7.03,
+      "labels": [
+       "Architect, software or solutions"
+      ],
+      "us_pay_n": 319,
+      "us_median_pay": 185000
+     },
+     "Data engineer": {
+      "count": 714,
+      "share": 1.95,
+      "labels": [
+       "Data engineer"
+      ],
+      "us_pay_n": 116,
+      "us_median_pay": 150000
+     },
+     "Data scientist / ML (2023-24 combined option)": null,
+     "Data scientist (2025+)": {
+      "count": 500,
+      "share": 1.37,
+      "labels": [
+       "Data scientist"
+      ],
+      "us_pay_n": 89,
+      "us_median_pay": 150000
+     },
+     "AI/ML engineer (2025+)": {
+      "count": 580,
+      "share": 1.59,
+      "labels": [
+       "AI/ML engineer"
+      ],
+      "us_pay_n": 77,
+      "us_median_pay": 190000
+     },
+     "AI developer (apps)": {
+      "count": 195,
+      "share": 0.53,
+      "labels": [
+       "Developer, AI apps or physical AI"
+      ],
+      "us_pay_n": 21,
+      "us_median_pay": null
+     },
+     "DevOps": {
+      "count": 1002,
+      "share": 2.74,
+      "labels": [
+       "DevOps engineer or professional"
+      ],
+      "us_pay_n": 147,
+      "us_median_pay": 165000
+     },
+     "Cloud infrastructure engineer": {
+      "count": 404,
+      "share": 1.1,
+      "labels": [
+       "Cloud infrastructure engineer"
+      ],
+      "us_pay_n": 75,
+      "us_median_pay": 195000
+     },
+     "SRE": null,
+     "Platform engineer (2026)": null,
+     "Security": {
+      "count": 324,
+      "share": 0.89,
+      "labels": [
+       "Cybersecurity or InfoSec professional"
+      ],
+      "us_pay_n": 53,
+      "us_median_pay": 160000
+     },
+     "R&D role (2023-24)": null,
+     "Applied scientist (2025+)": {
+      "count": 262,
+      "share": 0.72,
+      "labels": [
+       "Applied scientist"
+      ],
+      "us_pay_n": 53,
+      "us_median_pay": 160000
+     },
+     "Senior executive": {
+      "count": 512,
+      "share": 1.4,
+      "labels": [
+       "Senior executive (C-suite, VP, etc.)"
+      ],
+      "us_pay_n": 79,
+      "us_median_pay": 225000
+     },
+     "Solutions / implementation / forward-deployed engineer (2026)": null,
+     "Software engineer (generic, 2026)": null,
+     "Developer Experience (2023-24)": null,
+     "QA / test developer": {
+      "count": 319,
+      "share": 0.87,
+      "labels": [
+       "Developer, QA or test"
+      ],
+      "us_pay_n": 41,
+      "us_median_pay": null
+     }
+    },
+    "raw": {
+     "Developer, full-stack": 11466,
+     "Developer, back-end": 6025,
+     "Architect, software or solutions": 2570,
+     "Developer, desktop or enterprise applications": 1780,
+     "Developer, front-end": 1744,
+     "Other (please specify):": 1378,
+     "Developer, mobile": 1275,
+     "Developer, embedded applications or devices": 1195,
+     "Engineering manager": 1030,
+     "DevOps engineer or professional": 1002,
+     "Academic researcher": 813,
+     "Data engineer": 714,
+     "AI/ML engineer": 580,
+     "Senior executive (C-suite, VP, etc.)": 512,
+     "Data scientist": 500,
+     "System administrator": 409,
+     "Founder, technology or otherwise": 405,
+     "Cloud infrastructure engineer": 404,
+     "Developer, game or graphics": 353,
+     "Cybersecurity or InfoSec professional": 324,
+     "Developer, QA or test": 319,
+     "Data or business analyst": 302,
+     "Project manager": 277,
+     "Applied scientist": 262,
+     "Support engineer or analyst": 207,
+     "Developer, AI apps or physical AI": 195,
+     "Product manager": 187,
+     "Database administrator or engineer": 157,
+     "UX, Research Ops or UI design professional": 98,
+     "Financial analyst or engineer": 85
+    }
+   },
+   "pro": {
+    "total": 31197,
+    "us_pay_n": 4212,
+    "us_median_pay_all": 150000,
+    "groups": {
+     "Full-stack developer": {
+      "count": 11190,
+      "share": 35.87,
+      "labels": [
+       "Developer, full-stack"
+      ],
+      "us_pay_n": 1591,
+      "us_median_pay": 138000
+     },
+     "Back-end developer": {
+      "count": 5935,
+      "share": 19.02,
+      "labels": [
+       "Developer, back-end"
+      ],
+      "us_pay_n": 659,
+      "us_median_pay": 176000
+     },
+     "Front-end developer": {
+      "count": 1657,
+      "share": 5.31,
+      "labels": [
+       "Developer, front-end"
+      ],
+      "us_pay_n": 184,
+      "us_median_pay": 150000
+     },
+     "Mobile developer": {
+      "count": 1234,
+      "share": 3.96,
+      "labels": [
+       "Developer, mobile"
+      ],
+      "us_pay_n": 117,
+      "us_median_pay": 175000
+     },
+     "Engineering manager": {
+      "count": 724,
+      "share": 2.32,
+      "labels": [
+       "Engineering manager"
+      ],
+      "us_pay_n": 164,
+      "us_median_pay": 200000
+     },
+     "Architect (software/solutions)": {
+      "count": 2195,
+      "share": 7.04,
+      "labels": [
+       "Architect, software or solutions"
+      ],
+      "us_pay_n": 277,
+      "us_median_pay": 180000
+     },
+     "Data engineer": {
+      "count": 613,
+      "share": 1.96,
+      "labels": [
+       "Data engineer"
+      ],
+      "us_pay_n": 100,
+      "us_median_pay": 160000
+     },
+     "Data scientist / ML (2023-24 combined option)": null,
+     "Data scientist (2025+)": {
+      "count": 330,
+      "share": 1.06,
+      "labels": [
+       "Data scientist"
+      ],
+      "us_pay_n": 57,
+      "us_median_pay": 140000
+     },
+     "AI/ML engineer (2025+)": {
+      "count": 531,
+      "share": 1.7,
+      "labels": [
+       "AI/ML engineer"
+      ],
+      "us_pay_n": 73,
+      "us_median_pay": 189000
+     },
+     "AI developer (apps)": {
+      "count": 174,
+      "share": 0.56,
+      "labels": [
+       "Developer, AI apps or physical AI"
+      ],
+      "us_pay_n": 20,
+      "us_median_pay": null
+     },
+     "DevOps": {
+      "count": 716,
+      "share": 2.3,
+      "labels": [
+       "DevOps engineer or professional"
+      ],
+      "us_pay_n": 118,
+      "us_median_pay": 165000
+     },
+     "Cloud infrastructure engineer": {
+      "count": 297,
+      "share": 0.95,
+      "labels": [
+       "Cloud infrastructure engineer"
+      ],
+      "us_pay_n": 63,
+      "us_median_pay": 195000
+     },
+     "SRE": null,
+     "Platform engineer (2026)": null,
+     "Security": {
+      "count": 136,
+      "share": 0.44,
+      "labels": [
+       "Cybersecurity or InfoSec professional"
+      ],
+      "us_pay_n": 24,
+      "us_median_pay": null
+     },
+     "R&D role (2023-24)": null,
+     "Applied scientist (2025+)": {
+      "count": 129,
+      "share": 0.41,
+      "labels": [
+       "Applied scientist"
+      ],
+      "us_pay_n": 28,
+      "us_median_pay": null
+     },
+     "Senior executive": {
+      "count": 329,
+      "share": 1.05,
+      "labels": [
+       "Senior executive (C-suite, VP, etc.)"
+      ],
+      "us_pay_n": 48,
+      "us_median_pay": null
+     },
+     "Solutions / implementation / forward-deployed engineer (2026)": null,
+     "Software engineer (generic, 2026)": null,
+     "Developer Experience (2023-24)": null,
+     "QA / test developer": {
+      "count": 184,
+      "share": 0.59,
+      "labels": [
+       "Developer, QA or test"
+      ],
+      "us_pay_n": 32,
+      "us_median_pay": null
+     }
+    },
+    "raw": {
+     "Developer, full-stack": 11190,
+     "Developer, back-end": 5935,
+     "Architect, software or solutions": 2195,
+     "Developer, desktop or enterprise applications": 1691,
+     "Developer, front-end": 1657,
+     "Developer, mobile": 1234,
+     "Developer, embedded applications or devices": 1129,
+     "Engineering manager": 724,
+     "DevOps engineer or professional": 716,
+     "Data engineer": 613,
+     "Other (please specify):": 560,
+     "AI/ML engineer": 531,
+     "Data scientist": 330,
+     "Senior executive (C-suite, VP, etc.)": 329,
+     "Developer, game or graphics": 323,
+     "Academic researcher": 316,
+     "Cloud infrastructure engineer": 297,
+     "Founder, technology or otherwise": 285,
+     "Developer, QA or test": 184,
+     "Developer, AI apps or physical AI": 174,
+     "Cybersecurity or InfoSec professional": 136,
+     "Applied scientist": 129,
+     "Project manager": 103,
+     "Data or business analyst": 102,
+     "Database administrator or engineer": 83,
+     "System administrator": 63,
+     "Support engineer or analyst": 59,
+     "Product manager": 53,
+     "UX, Research Ops or UI design professional": 29,
+     "Financial analyst or engineer": 27
+    }
+   }
+  },
+  "2026": {
+   "working": {
+    "total": 20952,
+    "us_pay_n": 2937,
+    "us_median_pay_all": 153000,
+    "groups": {
+     "Full-stack developer": {
+      "count": 6428,
+      "share": 30.68,
+      "labels": [
+       "Developer, full-stack"
+      ],
+      "us_pay_n": 986,
+      "us_median_pay": 140000
+     },
+     "Back-end developer": {
+      "count": 3171,
+      "share": 15.13,
+      "labels": [
+       "Developer, back-end"
+      ],
+      "us_pay_n": 366,
+      "us_median_pay": 180000
+     },
+     "Front-end developer": {
+      "count": 799,
+      "share": 3.81,
+      "labels": [
+       "Developer, front-end"
+      ],
+      "us_pay_n": 94,
+      "us_median_pay": 150000
+     },
+     "Mobile developer": {
+      "count": 606,
+      "share": 2.89,
+      "labels": [
+       "Developer, mobile"
+      ],
+      "us_pay_n": 74,
+      "us_median_pay": 176500
+     },
+     "Engineering manager": {
+      "count": 567,
+      "share": 2.71,
+      "labels": [
+       "Engineering manager"
+      ],
+      "us_pay_n": 118,
+      "us_median_pay": 212500
+     },
+     "Architect (software/solutions)": {
+      "count": 1712,
+      "share": 8.17,
+      "labels": [
+       "Architect, software or solutions"
+      ],
+      "us_pay_n": 220,
+      "us_median_pay": 187500
+     },
+     "Data engineer": {
+      "count": 389,
+      "share": 1.86,
+      "labels": [
+       "Data engineer"
+      ],
+      "us_pay_n": 74,
+      "us_median_pay": 165000
+     },
+     "Data scientist / ML (2023-24 combined option)": null,
+     "Data scientist (2025+)": {
+      "count": 266,
+      "share": 1.27,
+      "labels": [
+       "Data scientist"
+      ],
+      "us_pay_n": 47,
+      "us_median_pay": null
+     },
+     "AI/ML engineer (2025+)": {
+      "count": 377,
+      "share": 1.8,
+      "labels": [
+       "AI/ML engineer"
+      ],
+      "us_pay_n": 43,
+      "us_median_pay": null
+     },
+     "AI developer (apps)": {
+      "count": 169,
+      "share": 0.81,
+      "labels": [
+       "Developer, AI apps or physical AI"
+      ],
+      "us_pay_n": 19,
+      "us_median_pay": null
+     },
+     "DevOps": {
+      "count": 481,
+      "share": 2.3,
+      "labels": [
+       "DevOps engineer or professional"
+      ],
+      "us_pay_n": 55,
+      "us_median_pay": 157000
+     },
+     "Cloud infrastructure engineer": {
+      "count": 204,
+      "share": 0.97,
+      "labels": [
+       "Cloud infrastructure engineer"
+      ],
+      "us_pay_n": 29,
+      "us_median_pay": null
+     },
+     "SRE": {
+      "count": 114,
+      "share": 0.54,
+      "labels": [
+       "Site reliability engineer"
+      ],
+      "us_pay_n": 29,
+      "us_median_pay": null
+     },
+     "Platform engineer (2026)": {
+      "count": 31,
+      "share": 0.15,
+      "labels": [
+       "Platform engineer"
+      ],
+      "us_pay_n": 5,
+      "us_median_pay": null
+     },
+     "Security": {
+      "count": 189,
+      "share": 0.9,
+      "labels": [
+       "Cybersecurity or InfoSec professional"
+      ],
+      "us_pay_n": 31,
+      "us_median_pay": null
+     },
+     "R&D role (2023-24)": null,
+     "Applied scientist (2025+)": {
+      "count": 156,
+      "share": 0.74,
+      "labels": [
+       "Applied scientist"
+      ],
+      "us_pay_n": 31,
+      "us_median_pay": null
+     },
+     "Senior executive": {
+      "count": 351,
+      "share": 1.68,
+      "labels": [
+       "Senior executive (C-suite, VP, etc.)"
+      ],
+      "us_pay_n": 51,
+      "us_median_pay": 250000
+     },
+     "Solutions / implementation / forward-deployed engineer (2026)": {
+      "count": 231,
+      "share": 1.1,
+      "labels": [
+       "Solutions engineer, implementation engineer, or forward-deployed engineer"
+      ],
+      "us_pay_n": 41,
+      "us_median_pay": null
+     },
+     "Software engineer (generic, 2026)": {
+      "count": 199,
+      "share": 0.95,
+      "labels": [
+       "Software engineer"
+      ],
+      "us_pay_n": 36,
+      "us_median_pay": null
+     },
+     "Developer Experience (2023-24)": null,
+     "QA / test developer": {
+      "count": 180,
+      "share": 0.86,
+      "labels": [
+       "Developer, QA or test"
+      ],
+      "us_pay_n": 15,
+      "us_median_pay": null
+     }
+    },
+    "raw": {
+     "Developer, full-stack": 6428,
+     "Developer, back-end": 3171,
+     "Architect, software or solutions": 1712,
+     "Developer, desktop or enterprise applications": 942,
+     "Developer, front-end": 799,
+     "Developer, embedded applications or devices": 665,
+     "Developer, mobile": 606,
+     "Engineering manager": 567,
+     "Academic researcher": 496,
+     "DevOps engineer or professional": 481,
+     "Data engineer": 389,
+     "AI/ML engineer": 377,
+     "Senior executive (C-suite, VP, etc.)": 351,
+     "Founder or entrepreneur": 315,
+     "Other": 279,
+     "Data scientist": 266,
+     "System administrator": 233,
+     "Solutions engineer, implementation engineer, or forward-deployed engineer": 231,
+     "Developer, game or graphics": 225,
+     "Data or business analyst": 221,
+     "Cloud infrastructure engineer": 204,
+     "Software engineer": 199,
+     "Cybersecurity or InfoSec professional": 189,
+     "Developer, QA or test": 180,
+     "Developer, AI apps or physical AI": 169,
+     "Applied scientist": 156,
+     "Project manager": 143,
+     "Product manager": 140,
+     "Educator or instructor": 138,
+     "Hardware engineer": 123,
+     "Site reliability engineer": 114,
+     "Support engineer or analyst": 104,
+     "Database administrator or engineer": 84,
+     "UX, research, or UI design professional": 80,
+     "Developer advocate or developer relations professional": 54,
+     "Financial analyst or engineer": 39,
+     "Platform engineer": 31,
+     "Technical writer or documentation professional": 28,
+     "Marketing/Sales professional": 23
+    }
+   },
+   "pro": {
+    "total": 18148,
+    "us_pay_n": 2595,
+    "us_median_pay_all": 155000,
+    "groups": {
+     "Full-stack developer": {
+      "count": 6189,
+      "share": 34.1,
+      "labels": [
+       "Developer, full-stack"
+      ],
+      "us_pay_n": 962,
+      "us_median_pay": 140000
+     },
+     "Back-end developer": {
+      "count": 3040,
+      "share": 16.75,
+      "labels": [
+       "Developer, back-end"
+      ],
+      "us_pay_n": 351,
+      "us_median_pay": 180000
+     },
+     "Front-end developer": {
+      "count": 764,
+      "share": 4.21,
+      "labels": [
+       "Developer, front-end"
+      ],
+      "us_pay_n": 89,
+      "us_median_pay": 150000
+     },
+     "Mobile developer": {
+      "count": 575,
+      "share": 3.17,
+      "labels": [
+       "Developer, mobile"
+      ],
+      "us_pay_n": 69,
+      "us_median_pay": 180000
+     },
+     "Engineering manager": {
+      "count": 450,
+      "share": 2.48,
+      "labels": [
+       "Engineering manager"
+      ],
+      "us_pay_n": 100,
+      "us_median_pay": 215000
+     },
+     "Architect (software/solutions)": {
+      "count": 1433,
+      "share": 7.9,
+      "labels": [
+       "Architect, software or solutions"
+      ],
+      "us_pay_n": 177,
+      "us_median_pay": 185000
+     },
+     "Data engineer": {
+      "count": 344,
+      "share": 1.9,
+      "labels": [
+       "Data engineer"
+      ],
+      "us_pay_n": 66,
+      "us_median_pay": 169000
+     },
+     "Data scientist / ML (2023-24 combined option)": null,
+     "Data scientist (2025+)": {
+      "count": 225,
+      "share": 1.24,
+      "labels": [
+       "Data scientist"
+      ],
+      "us_pay_n": 41,
+      "us_median_pay": null
+     },
+     "AI/ML engineer (2025+)": {
+      "count": 328,
+      "share": 1.81,
+      "labels": [
+       "AI/ML engineer"
+      ],
+      "us_pay_n": 40,
+      "us_median_pay": null
+     },
+     "AI developer (apps)": {
+      "count": 147,
+      "share": 0.81,
+      "labels": [
+       "Developer, AI apps or physical AI"
+      ],
+      "us_pay_n": 18,
+      "us_median_pay": null
+     },
+     "DevOps": {
+      "count": 347,
+      "share": 1.91,
+      "labels": [
+       "DevOps engineer or professional"
+      ],
+      "us_pay_n": 40,
+      "us_median_pay": null
+     },
+     "Cloud infrastructure engineer": {
+      "count": 155,
+      "share": 0.85,
+      "labels": [
+       "Cloud infrastructure engineer"
+      ],
+      "us_pay_n": 25,
+      "us_median_pay": null
+     },
+     "SRE": {
+      "count": 83,
+      "share": 0.46,
+      "labels": [
+       "Site reliability engineer"
+      ],
+      "us_pay_n": 22,
+      "us_median_pay": null
+     },
+     "Platform engineer (2026)": {
+      "count": 19,
+      "share": 0.1,
+      "labels": [
+       "Platform engineer"
+      ],
+      "us_pay_n": 1,
+      "us_median_pay": null
+     },
+     "Security": {
+      "count": 103,
+      "share": 0.57,
+      "labels": [
+       "Cybersecurity or InfoSec professional"
+      ],
+      "us_pay_n": 21,
+      "us_median_pay": null
+     },
+     "R&D role (2023-24)": null,
+     "Applied scientist (2025+)": {
+      "count": 120,
+      "share": 0.66,
+      "labels": [
+       "Applied scientist"
+      ],
+      "us_pay_n": 26,
+      "us_median_pay": null
+     },
+     "Senior executive": {
+      "count": 265,
+      "share": 1.46,
+      "labels": [
+       "Senior executive (C-suite, VP, etc.)"
+      ],
+      "us_pay_n": 41,
+      "us_median_pay": null
+     },
+     "Solutions / implementation / forward-deployed engineer (2026)": {
+      "count": 157,
+      "share": 0.87,
+      "labels": [
+       "Solutions engineer, implementation engineer, or forward-deployed engineer"
+      ],
+      "us_pay_n": 23,
+      "us_median_pay": null
+     },
+     "Software engineer (generic, 2026)": {
+      "count": 161,
+      "share": 0.89,
+      "labels": [
+       "Software engineer"
+      ],
+      "us_pay_n": 31,
+      "us_median_pay": null
+     },
+     "Developer Experience (2023-24)": null,
+     "QA / test developer": {
+      "count": 128,
+      "share": 0.71,
+      "labels": [
+       "Developer, QA or test"
+      ],
+      "us_pay_n": 13,
+      "us_median_pay": null
+     }
+    },
+    "raw": {
+     "Developer, full-stack": 6189,
+     "Developer, back-end": 3040,
+     "Architect, software or solutions": 1433,
+     "Developer, desktop or enterprise applications": 883,
+     "Developer, front-end": 764,
+     "Developer, embedded applications or devices": 623,
+     "Developer, mobile": 575,
+     "Engineering manager": 450,
+     "DevOps engineer or professional": 347,
+     "Data engineer": 344,
+     "AI/ML engineer": 328,
+     "Academic researcher": 328,
+     "Senior executive (C-suite, VP, etc.)": 265,
+     "Founder or entrepreneur": 247,
+     "Data scientist": 225,
+     "Developer, game or graphics": 207,
+     "Software engineer": 161,
+     "Solutions engineer, implementation engineer, or forward-deployed engineer": 157,
+     "Cloud infrastructure engineer": 155,
+     "Developer, AI apps or physical AI": 147,
+     "Developer, QA or test": 128,
+     "Data or business analyst": 121,
+     "Applied scientist": 120,
+     "Other": 110,
+     "Cybersecurity or InfoSec professional": 103,
+     "Product manager": 84,
+     "Site reliability engineer": 83,
+     "System administrator": 80,
+     "Project manager": 77,
+     "Hardware engineer": 76,
+     "Database administrator or engineer": 56,
+     "Educator or instructor": 52,
+     "Support engineer or analyst": 48,
+     "UX, research, or UI design professional": 41,
+     "Developer advocate or developer relations professional": 40,
+     "Financial analyst or engineer": 24,
+     "Platform engineer": 19,
+     "Technical writer or documentation professional": 13,
+     "Marketing/Sales professional": 5
+    }
+   }
+  }
+ }
+}
