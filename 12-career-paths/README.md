@@ -18,7 +18,7 @@ python3 by_region.py                          # every path by region: HN, job bo
 python3 deeper.py                             # per path: posted US pay, years asked, remote, level -> deeper.json
 python3 sources.py                            # open postings read per source and per hiring system -> sources.json
 python3 pay_regions.py --pull && python3 pay_regions.py  # posted pay by region and path, USD at ECB rates -> fx.json, pay_regions.json
-python3 diagrams.py OUT_DIR                   # the article diagrams and five cover concepts, dark + light (needs Google Chrome)
+python3 diagrams.py OUT_DIR                   # the article diagrams and six cover concepts, dark + light (needs Google Chrome)
 python3 count.py --sample fde                 # check any pattern by eye (ats_count.py --titles fde)
 python3 title_variants.py                     # titles each pattern misses (e.g. "Solutions Architect, AI/ML"), to judge by eye
 ```
@@ -585,3 +585,4 @@ Extra job feeds, counted like the job boards (tech titles, `roles.py`), plus lon
 
 Method, results, category changes between survey years and limits: [more-sources.md](more-sources.md).
 
+Cover F draws the land as dots from `ne_110m_land.geojson`: Natural Earth 1:110m land, public domain (naturalearthdata.com).

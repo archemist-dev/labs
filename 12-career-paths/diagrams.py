@@ -670,13 +670,127 @@ def cover_e(data):
     return cover_frame("".join(b))
 
 
+# ---------- cover F: where the pay is, as heat on a dotted world map ----------
+# Land outlines: Natural Earth 1:110m land (public domain, naturalearthdata.com), drawn as dots.
+LAND = HERE / "ne_110m_land.geojson"
+# region, pay_regions.json source and key, where the label sits (lat, lon), label offset in px (dx, dy, anchor)
+HEAT_SPOTS = (("US", "boards", "us", (39.5, -98.0), (-190, -6, "end")),
+              ("Canada", "boards", "canada", (58.0, -108.0), (-180, -40, "end")),
+              ("UK", "boards", "uk", (53.5, -1.5), (-56, -58, "end")),
+              ("Europe", "boards", "europe", (48.0, 17.0), (70, -34, "start")),
+              ("Singapore", "singapore", "singapore", (1.3, 103.8), (0, 96, "middle")),
+              ("Latin America", "latam", "latam", (-12.0, -55.0), (0, 96, "middle")))
+COVER_ROLES = (("Staff engineer", "staff"), ("AI engineer", "ai_engineer"), ("Forward deployed", "fde"))
+
+
+def _land_test():
+    rings = []
+    for feat in json.loads(LAND.read_text())["features"]:
+        ring = feat["geometry"]["coordinates"][0]
+        xs, ys = [q[0] for q in ring], [q[1] for q in ring]
+        rings.append((min(xs), max(xs), min(ys), max(ys), ring))
+
+    def inside(lat, lon):
+        for x0, x1, y0, y1, ring in rings:
+            if not (x0 <= lon <= x1 and y0 <= lat <= y1):
+                continue
+            hit, j = False, len(ring) - 1
+            for i in range(len(ring)):
+                (xi, yi), (xj, yj) = ring[i][:2], ring[j][:2]
+                if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
+                    hit = not hit
+                j = i
+            if hit:
+                return True
+        return False
+    return inside
+
+
+def _heat_dots(points, spots, hot):
+    """points = [(x, y, size)] of land dots; spots = [(x, y, strength 0..1)]. Every dot is drawn gray; near a
+    spot a second, bigger dot in the heat colour goes on top, as strong as the spot's pay. Only palette colours
+    are used, so the light version maps them like any other diagram."""
+    out = []
+    for x, y, size in points:
+        h = max((st * math.exp(-((x - sx) ** 2 + (y - sy) ** 2) / (2 * (30 + 62 * st) ** 2)) for sx, sy, st in spots),
+                default=0)
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size:.2f}" fill="{GRAY}" opacity="0.5"/>')
+        if h > 0.04:
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size * (1 + 0.7 * h):.2f}" fill="{hot}" opacity="{h:.2f}"/>')
+    return out
+
+
+def _spot_labels(spots_px, pays):
+    halo = f' paint-order="stroke" stroke="{BG}" stroke-width="10" stroke-linejoin="round"'
+    out = []
+    for (name, *_rest, (dx, dy, anchor)), (x, y), pay in zip(HEAT_SPOTS, spots_px, pays):
+        out += [dot(x, y, 7, FG, BG), text(x + dx, y + dy, name, 26, LIGHT, MONO, 700, anchor, halo),
+                text(x + dx, y + dy + 46, f"${pay / 1000:.0f}k", 46, FG, MONO, 800, anchor, halo)]
+    return out
+
+
+def _cover_head(data, x_roles):
+    """Headline on the left; on the right the three roles with the US posted pay range, and the hot title under them."""
+    v = data["ats_counts"]["views"]["no_hn"]
+    paths = data["deeper"]["paths"]
+    total = data["sources"]["total"]  # open postings read; "200k+" is this number rounded down
+    b = [text(120, 112, f"{total // 1000}k+ job posts analyzed · December 2026", 30, LIGHT, MONO, 700),
+         text(120, 212, "3 roles grew.", 84, FG, SANS, 800), text(120, 310, "The hot AI titles didn’t.", 84, FG, SANS, 800),
+         rect(122, 340, 160, 10, AMBER, rx=5), text(1800, 112, "US posted pay range", 26, MUTED, MONO, 400, "end")]
+    for i, (label, k) in enumerate(COVER_ROLES):
+        y = 132 + i * 72
+        b += [f'<polygon points="{x_roles},{y + 46} {x_roles + 24},{y + 46} {x_roles + 12},{y + 24}" fill="{GREEN}"/>',
+              text(x_roles + 44, y + 50, label, 38, FG, SANS, 800),
+              text(1800, y + 50, f"${paths[k]['pay_low'] / 1000:.0f}k – ${paths[k]['pay_high'] / 1000:.0f}k", 34, FG, MONO, 800, "end"),
+              line(x_roles, y + 70, 1800, y + 70, GRID, 2)]
+    n = round(v["companies"] / v["paths_companies"]["ai_architect"])
+    b += [dot(x_roles + 12, 372, 9, RED), text(x_roles + 44, 384, "AI architect", 34, LIGHT, SANS, 800),
+          text(1800, 384, f"1 company in {n} hiring", 30, LIGHT, MONO, 700, "end")]
+    return b
+
+
+def _pays(data):
+    src = data["pay_regions"]["sources"]
+    return [src[s][k]["all_tech"]["mid_usd"] for _, s, k, *_ in HEAT_SPOTS]
+
+
+def cover_map(hot):
+    def draw(data):
+        """Flat dotted world map: the middle of posted pay for all tech jobs in six regions, as heat."""
+        pays = _pays(data)
+        x0, y0, w, lat_top, lat_bottom = 120, 430, 1680, 76.0, -56.0
+        h = w * (lat_top - lat_bottom) / 360
+
+        def px(lat, lon):
+            return x0 + (lon + 180) / 360 * w, y0 + (lat_top - lat) / (lat_top - lat_bottom) * h
+        inside = _land_test()
+        points, step = [], 2.0
+        for r in range(int((lat_top - lat_bottom) / step)):
+            lat = lat_top - (r + 0.5) * step
+            for c in range(int(360 / step)):
+                lon = -180 + (c + (0.5 if r % 2 else 0.0)) * step + 0.5
+                if lon < 180 and inside(lat, lon):
+                    points.append((*px(lat, lon), 2.7))
+        spots_px = [px(*ll) for _, _, _, ll, _ in HEAT_SPOTS]
+        spots = [(x, y, pay / max(pays)) for (x, y), pay in zip(spots_px, pays)]
+        b = _cover_head(data, 1100) + _heat_dots(points, spots, hot) + _spot_labels(spots_px, pays)
+        b.append(text(1800, 1046, "on the map: middle of posted pay, all tech jobs, USD", 24, MUTED, MONO, 400, "end"))
+        return cover_frame("".join(b))
+    return draw
+
+
+WARM = "#f0a23a"  # a heat hue for the warm variants only; not the brand gold, and not used in any in-text diagram
+
+
 BASE = {"Career - 1 Growth": growth, "Career - 2 Hype": hype, "Career - 3 Regions": regions,
         "Career - 4 Frontend": frontend, "Career - 5 Where to go": where_to_go, "Career - 6 Skills": skills,
         "Career - 7 Beyond code": beyond, "Career - 8 Sources": sources, "Career - 9 Pay": pay, "Career - 10 Posted pay": posted,
         "Career - 11 All sources": all_sources, "Career - Cover A": cover_a, "Career - Cover B": cover_b, "Career - Cover C": cover_c,
-        "Career - Cover D": cover_d, "Career - Cover E": cover_e}
+        "Career - Cover D": cover_d, "Career - Cover E": cover_e,
+        "Career - Cover F": cover_map(FG), "Career - Cover F warm": cover_map(WARM)}
 DIAGRAMS = {f"{k}{m}": (light(fn) if m else fn) for k, fn in BASE.items() for m in ("", " Light")}
-SIZES = {f"Career - Cover {c}{m}": (CW, CH, 1) for c in "ABCDE" for m in ("", " Light")}
+SIZES = {f"Career - Cover {c}{m}": (CW, CH, 1)
+         for c in ("A", "B", "C", "D", "E", "F", "F warm") for m in ("", " Light")}
 SIZES.update({f"Career - 11 All sources{m}": (W, GROW_H, 2) for m in ("", " Light")})
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800'
          '&family=JetBrains+Mono:wght@400;700;800&display=block" rel="stylesheet">')
