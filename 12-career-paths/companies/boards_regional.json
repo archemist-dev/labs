@@ -1,0 +1,444 @@
+{
+ "found": "2026-12-21",
+ "note": "Boards of employers with jobs located in Africa or the CIS, from a targeted search (web searches for job-board links with African and CIS city names, plus known employers), checked 2026-12-21. Read only by by_region.py, for the africa and cis regions. Left out: boards already in boards.json, three recruitment-agency boards (they post for other employers) and one board with 3,000+ postings and 4 in-region jobs.",
+ "boards": [
+  {
+   "name": "Chatbase",
+   "seed": "regional",
+   "ats": "ashby",
+   "slug": "chatbase"
+  },
+  {
+   "name": "IDinsight",
+   "seed": "regional",
+   "ats": "ashby",
+   "slug": "idinsight"
+  },
+  {
+   "name": "Kraken",
+   "seed": "regional",
+   "ats": "ashby",
+   "slug": "kraken.com"
+  },
+  {
+   "name": "M-KOPA",
+   "seed": "regional",
+   "ats": "ashby",
+   "slug": "m-kopa"
+  },
+  {
+   "name": "Oyster",
+   "seed": "regional",
+   "ats": "ashby",
+   "slug": "oyster"
+  },
+  {
+   "name": "Paymentology",
+   "seed": "regional",
+   "ats": "ashby",
+   "slug": "paymentology"
+  },
+  {
+   "name": "Preply",
+   "seed": "regional",
+   "ats": "ashby",
+   "slug": "preply"
+  },
+  {
+   "name": "ServiceTitan",
+   "seed": "regional",
+   "ats": "ashby",
+   "slug": "servicetitan"
+  },
+  {
+   "name": "Gozem",
+   "seed": "regional",
+   "ats": "breezy",
+   "slug": "gozem"
+  },
+  {
+   "name": "Lula",
+   "seed": "regional",
+   "ats": "breezy",
+   "slug": "lulalend"
+  },
+  {
+   "name": "Mukuru",
+   "seed": "regional",
+   "ats": "breezy",
+   "slug": "mukuru"
+  },
+  {
+   "name": "SD Solutions",
+   "seed": "regional",
+   "ats": "breezy",
+   "slug": "sd-solutions"
+  },
+  {
+   "name": "ALX Africa",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "alxafrica"
+  },
+  {
+   "name": "Beacon Power Services",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "beaconpowerservices"
+  },
+  {
+   "name": "Binance",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "binance"
+  },
+  {
+   "name": "Coherent Solutions",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "coherentsolutions"
+  },
+  {
+   "name": "Educate!",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "educate"
+  },
+  {
+   "name": "Entersekt",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "entersekt"
+  },
+  {
+   "name": "Zipline",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "flyzipline"
+  },
+  {
+   "name": "FxPro",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "fxpro"
+  },
+  {
+   "name": "impact.com",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "impact"
+  },
+  {
+   "name": "Infuse",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "infuse"
+  },
+  {
+   "name": "Jumia",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "jumia"
+  },
+  {
+   "name": "KnowBe4",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "knowbe4"
+  },
+  {
+   "name": "Lineate",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "lineate"
+  },
+  {
+   "name": "Luno",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "luno"
+  },
+  {
+   "name": "Moniepoint",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "moniepoint"
+  },
+  {
+   "name": "NewGlobe",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "newglobesandbox"
+  },
+  {
+   "name": "N-iX",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "nix"
+  },
+  {
+   "name": "NMI",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "nmi"
+  },
+  {
+   "name": "One Acre Fund",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "oafkenya"
+  },
+  {
+   "name": "OfferZen",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "offerzen"
+  },
+  {
+   "name": "One Acre Fund",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "oneacrefund"
+  },
+  {
+   "name": "One Acre Fund",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "oneacrefundglobal"
+  },
+  {
+   "name": "Ogilvy Africa (Scangroup)",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "scangroup"
+  },
+  {
+   "name": "Takealot",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "takealotgroup"
+  },
+  {
+   "name": "Exness",
+   "seed": "regional",
+   "ats": "greenhouse",
+   "slug": "xntltd"
+  },
+  {
+   "name": "Civitta",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "Civitta"
+  },
+  {
+   "name": "Yassir",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "Yassir"
+  },
+  {
+   "name": "adjarabet",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "adjarabet"
+  },
+  {
+   "name": "Ajax Systems",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "ajax"
+  },
+  {
+   "name": "e.construct",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "econstruct"
+  },
+  {
+   "name": "IDT",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "idt"
+  },
+  {
+   "name": "Klivvr",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "klivvr"
+  },
+  {
+   "name": "Toptal",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "toptal"
+  },
+  {
+   "name": "Viseven",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "viseven"
+  },
+  {
+   "name": "Xsolla",
+   "seed": "regional",
+   "ats": "lever",
+   "slug": "xsolla"
+  },
+  {
+   "name": "Flatrock",
+   "seed": "regional",
+   "ats": "personio",
+   "slug": "flatrock"
+  },
+  {
+   "name": "AI Digital",
+   "seed": "regional",
+   "ats": "recruitee",
+   "slug": "aidigital"
+  },
+  {
+   "name": "DVT",
+   "seed": "regional",
+   "ats": "recruitee",
+   "slug": "dvt"
+  },
+  {
+   "name": "Parent",
+   "seed": "regional",
+   "ats": "recruitee",
+   "slug": "parent"
+  },
+  {
+   "name": "ShortPoint",
+   "seed": "regional",
+   "ats": "recruitee",
+   "slug": "shortpoint"
+  },
+  {
+   "name": "Si-Ware Systems",
+   "seed": "regional",
+   "ats": "recruitee",
+   "slug": "siwaresystems"
+  },
+  {
+   "name": "Unifonic",
+   "seed": "regional",
+   "ats": "recruitee",
+   "slug": "unifonic"
+  },
+  {
+   "name": "BCX",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "BCX"
+  },
+  {
+   "name": "Experian",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "Experian"
+  },
+  {
+   "name": "IHSTowers",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "IHSTowers"
+  },
+  {
+   "name": "ajua",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "ajua"
+  },
+  {
+   "name": "AmaliTech",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "amalitech"
+  },
+  {
+   "name": "Bank of Georgia",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "bankofgeorgia"
+  },
+  {
+   "name": "Brimore",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "brimore"
+  },
+  {
+   "name": "Joom",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "joom"
+  },
+  {
+   "name": "PalmPay",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "palmpay"
+  },
+  {
+   "name": "Raenest",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "raenest"
+  },
+  {
+   "name": "TBC",
+   "seed": "regional",
+   "ats": "smartrecruiters",
+   "slug": "tbcbank"
+  },
+  {
+   "name": "FairMoney",
+   "seed": "regional",
+   "ats": "workable",
+   "slug": "fairmoney"
+  },
+  {
+   "name": "FlapKap",
+   "seed": "regional",
+   "ats": "workable",
+   "slug": "flapkap"
+  },
+  {
+   "name": "Houst",
+   "seed": "regional",
+   "ats": "workable",
+   "slug": "houst"
+  },
+  {
+   "name": "Inkomoko",
+   "seed": "regional",
+   "ats": "workable",
+   "slug": "inkomoko"
+  },
+  {
+   "name": "Integrant",
+   "seed": "regional",
+   "ats": "workable",
+   "slug": "integrant"
+  },
+  {
+   "name": "Nawy",
+   "seed": "regional",
+   "ats": "workable",
+   "slug": "nawy-real-estate"
+  },
+  {
+   "name": "OpenFn",
+   "seed": "regional",
+   "ats": "workable",
+   "slug": "openfn"
+  },
+  {
+   "name": "SupportYourApp",
+   "seed": "regional",
+   "ats": "workable",
+   "slug": "supportyourapp"
+  }
+ ]
+}
