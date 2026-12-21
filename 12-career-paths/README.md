@@ -536,9 +536,9 @@ A trend is marked **up** or **down** when the pooled last two years differ from 
 
 | Role | Hacker News posts, 2019 → 2026 | Sweden IT ads, 2020 → 2026 | Stack Overflow survey, 2023 → 2026 | Germany, companies | Singapore, companies |
 |---|---|---|---|---|---|
-| Forward deployed engineer | 0.15% → 3.74% (13 → 125) **up** | 0 → 18 (small) | new in 2026: 1.1% (231) | 0.2% (2) | 1.9% (18) |
-| AI engineer | 0.32% → 7.05% (27 → 236) **up** | 0.01% → 0.44% (4 → 127) **up** | - | 8.8% (77) | 10.5% (98) |
 | Staff / principal | 2.13% → 10.31% (180 → 345) **up** | 12 → 18 (small) | - | 0.2% (2) | 4.5% (42) |
+| AI engineer | 0.32% → 7.05% (27 → 236) **up** | 0.01% → 0.44% (4 → 127) **up** | - | 8.8% (77) | 10.5% (98) |
+| Forward deployed engineer | 0.15% → 3.74% (13 → 125) **up** | 0 → 18 (small) | new in 2026: 1.1% (231) | 0.2% (2) | 1.9% (18) |
 | Product engineer | 0.88% → 7.38% (74 → 247) **up** | - | - | 0.1% (1) | 0.7% (7) |
 | Software engineer (general) | 33.67% → 32.10% (2,840 → 1,074) **flat** | - | 34.46% → 30.68% (24,952 → 6,428) **flat** | 18.6% (164) | 28.1% (263) |
 | Backend | 17.57% → 11.89% (1,482 → 398) **down** | 7.12% → 6.78% (2,382 → 1,979) **flat** | 18.41% → 15.13% (13,333 → 3,171) **flat** | 5.5% (48) | 15.1% (141) |
