@@ -13,11 +13,12 @@ python3 so_survey.py                          # 3. Stack Overflow survey 2023-20
 python3 job_apis.py                           # 4. Arbeitnow (Europe) today -> job_apis.json
 python3 indeed_index.py                       # 5. Indeed software postings index -> indeed_index.json
 python3 skills.py                             # skills per path (job descriptions) + HN skill trend -> skills.json
+python3 all_sources.py                        # every role in every source (reads the result files, no network) -> all_sources.json
 python3 by_region.py                          # every path by region: HN, job boards, survey -> by_region.json
 python3 deeper.py                             # per path: posted US pay, years asked, remote, level -> deeper.json
 python3 sources.py                            # open postings read per source and per hiring system -> sources.json
 python3 pay_regions.py --pull && python3 pay_regions.py  # posted pay by region and path, USD at ECB rates -> fx.json, pay_regions.json
-python3 diagrams.py OUT_DIR                   # the article diagrams and three cover concepts, dark + light (needs Google Chrome)
+python3 diagrams.py OUT_DIR                   # the article diagrams and five cover concepts, dark + light (needs Google Chrome)
 python3 count.py --sample fde                 # check any pattern by eye (ats_count.py --titles fde)
 python3 title_variants.py                     # titles each pattern misses (e.g. "Solutions Architect, AI/ML"), to judge by eye
 ```
@@ -526,6 +527,44 @@ Median pay for back-end developers, 2026, in USD: US 180,000 (366 answers), Cana
 - Location text is matched by name: jobs that say only "Remote" or "Hybrid" have no region.
 - HN regions come from the post's first line; a post that names its location later is counted as "unknown".
 - Himalayas is remote jobs only: its CIS and Africa numbers say nothing about local hiring. The regional boards add local employers, but both regions stay under the floor (Africa 223 tech jobs, the CIS 62). hh.ru, the main board in the CIS, needs an app token (`HH_APP_TOKEN`).
+
+## Every role in every source (`all_sources.py`)
+
+Hacker News is one board, read mostly by US startups, so each role is put next to every other source that has it. Three sources have a trend: Hacker News posts (2019 to 2026), the IT job ads of Sweden's public employment service (2020 to 2026; the 2018 and 2019 ads have no usable text in the API) and the Stack Overflow survey (2023 to 2026, working respondents). Two show today: the share of hiring companies in Germany's and Singapore's government portals with an opening for the role. The script reads the result files of the other scripts and writes `all_sources.json` with the share and count for every year. Two runs, identical output. Diagram 1 is drawn from it.
+
+A trend is marked **up** or **down** when the pooled last two years differ from the pooled first two by a quarter or more (the two ends when a source has fewer than four years), so one noisy year does not decide it. It needs at least 50 posts, ads or answers a year in one of the two windows; under that the cell is "small" and shows counts. The cells below show the first and the last year.
+
+| Role | Hacker News posts, 2019 → 2026 | Sweden IT ads, 2020 → 2026 | Stack Overflow survey, 2023 → 2026 | Germany, companies | Singapore, companies |
+|---|---|---|---|---|---|
+| Forward deployed engineer | 0.15% → 3.74% (13 → 125) **up** | 0 → 18 (small) | new in 2026: 1.1% (231) | 0.2% (2) | 1.9% (18) |
+| AI engineer | 0.32% → 7.05% (27 → 236) **up** | 0.01% → 0.44% (4 → 127) **up** | - | 8.8% (77) | 10.5% (98) |
+| Staff / principal | 2.13% → 10.31% (180 → 345) **up** | 12 → 18 (small) | - | 0.2% (2) | 4.5% (42) |
+| Product engineer | 0.88% → 7.38% (74 → 247) **up** | - | - | 0.1% (1) | 0.7% (7) |
+| Software engineer (general) | 33.67% → 32.10% (2,840 → 1,074) **flat** | - | 34.46% → 30.68% (24,952 → 6,428) **flat** | 18.6% (164) | 28.1% (263) |
+| Backend | 17.57% → 11.89% (1,482 → 398) **down** | 7.12% → 6.78% (2,382 → 1,979) **flat** | 18.41% → 15.13% (13,333 → 3,171) **flat** | 5.5% (48) | 15.1% (141) |
+| Frontend | 17.14% → 3.56% (1,446 → 119) **down** | 5.89% → 4.60% (1,970 → 1,341) **down** | 6.57% → 3.81% (4,761 → 799) **down** | 5.1% (45) | 6.0% (56) |
+| Mobile | 7.59% → 2.81% (640 → 94) **down** | - | 3.44% → 2.89% (2,488 → 606) **flat** | 0.0% (0) | 2.4% (22) |
+| SRE / platform | 13.15% → 9.92% (1,109 → 332) **down** | 0.76% → 1.02% (255 → 297) **flat** | 3.87% → 3.96% (2,806 → 830) **flat** | 9.2% (81) | 20.2% (189) |
+| Engineering manager | 7.45% → 5.41% (628 → 181) **down** | 0.21% → 0.32% (71 → 94) **up** | 2.77% → 2.71% (2,006 → 567) **flat** | 0.5% (4) | 2.8% (26) |
+| Data engineer | 6.16% → 3.17% (520 → 106) **down** | 0.61% → 1.32% (203 → 385) **up** | 1.69% → 1.86% (1,221 → 389) **flat** | 13.4% (118) | 11.6% (109) |
+| Data scientist | 6.94% → 2.57% (585 → 86) **down** | - | - | 8.4% (74) | 4.8% (45) |
+| ML engineer | 3.43% → 4.09% (289 → 137) **up** | 0.09% → 0.33% (29 → 96) **up** | - | 2.0% (18) | 3.4% (32) |
+| ML / AI infra | 0.13% → 1.79% (11 → 60) **up** | - | - | 0.7% (6) | 1.7% (16) |
+| Research engineer | 30 → 55 (small) | - | - | 0.0% (0) | 0.9% (8) |
+| Systems programming | 2.07% → 1.82% (175 → 61) **flat** | - | - | 3.6% (32) | 3.7% (35) |
+| Security engineer | 2.37% → 3.23% (200 → 108) **flat** | 0.21% → 0.36% (69 → 106) **up** | 0.64% → 0.90% (460 → 189) **up** | 5.0% (44) | 12.1% (113) |
+| Architect (any) | 1.84% → 1.02% (155 → 34) **down** | 0.23% → 0.21% (78 → 60) **flat** | 7.03% → 8.17% (2,570 → 1,712) **flat** | 12.2% (107) | 13.6% (127) |
+| AI agent engineer | 2 → 16 (small) | 0 → 2 (small) | - | 1.4% (12) | 1.4% (13) |
+| AI security | 0 → 10 (small) | 1 → 9 (small) | - | 0.0% (0) | 1.0% (9) |
+| AI architect | 0 → 4 (small) | 2 → 10 (small) | - | 2.3% (20) | 2.0% (19) |
+
+What it shows:
+
+- AI engineer is up in both sources that have a trend for it, and at about one hiring company in ten in both portals.
+- Forward deployed engineer and staff / principal are up on Hacker News only. Sweden's ads and Germany's portal barely have either title; the 2026 survey added forward deployed engineer as an answer (1.1%, together with solutions and implementation engineers).
+- Hacker News shows backend, SRE / platform, engineering manager, data engineer and architect falling, and no other source agrees: the survey has all five flat, and in Sweden's ads data engineer and engineering manager are up. Frontend is down in all three.
+- Security engineer (Sweden, survey) and ML engineer (Hacker News, Sweden) are up in two sources each, by much less than the three roles above. Security is flat on Hacker News: the 2019 to 2026 ends look like a rise, the pooled windows do not.
+- Limits: Sweden's ads are counted with the English title rules, so roles that Swedish employers name in Swedish are undercounted, and the shares are small. The survey row for the general software engineer is its "full-stack developer" answer; SRE / platform is DevOps, cloud infrastructure, SRE and (2026) platform engineer added up; the architect answer exists since 2025; data scientist and ML engineer have no survey trend because the answer options changed in 2025. Product engineer, staff, ML / AI infra, research engineer, systems programming and data scientist have one trend source each.
 
 ## More feeds (`feeds.py`, `hiringlab.py`, `jobbank.py`)
 
