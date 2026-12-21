@@ -12,6 +12,11 @@ Four sources, each with its own columns (a number never mixes sources):
                25 minutes, so the pull was stopped and this source is not in the published numbers. A pull
                that is cut short now keeps what it has (marked partial).
   latam      - Get on Board (cache/pay/): the monthly range in USD the posting states, times 12.
+  survey     - not posted pay: the Stack Overflow survey 2026 (cache/so/2026.csv), the median yearly pay that
+               working developers who live in a region report (ConvertedCompYearly, already in USD), all roles
+               together. It is here for the regions where no job post states a range (the Middle East, the CIS,
+               Africa): a different measure, kept in its own source and never mixed into a posted-pay cell.
+               A region needs 50 answers (the survey floor of by_region.py).
 
 Every range becomes its midpoint in USD, at the ECB euro reference rates of the boards' pull date (fx.json).
 A cell is the median midpoint; it needs 20 postings (the floor of deeper.py). Tech titles only, paths from roles.py.
@@ -19,6 +24,7 @@ A cell is the median midpoint; it needs 20 postings (the floor of deeper.py). Te
     python3 pay_regions.py --pull    # fx.json and the Get on Board salary pull into cache/pay/ (add --remote for Himalayas)
     python3 pay_regions.py           # table + pay_regions.json (cache only)
 """
+import csv
 import json
 import re
 import statistics
@@ -30,13 +36,15 @@ from pathlib import Path
 from ats_count import JOBS, VIEWS, is_tech, load, title_text
 from deeper import HOURLY, pay as usd_range
 from feeds import english_title, get
-from region import ORDER, regions
+from region import ORDER, country_region, regions
 from roles import PATHS, match
+from so_survey import NOT_A_ROLE, working
 
 HERE = Path(__file__).parent
 CACHE = HERE / "cache" / "pay"
 FX = HERE / "fx.json"
 FLOOR = 20
+SURVEY_FLOOR = 50
 ECB = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
 
 NUM = r"(\d{2,3}(?:[,.  ]\d{3})+|\d{2,3}(?:[.,]\d)?\s?[kK])"
@@ -157,6 +165,24 @@ def paths_of(title):
     return ["all_tech"] + sorted(match(t) - {"mentions_ai"}) if is_tech(t) else []
 
 
+def survey_pay(year="2026"):
+    """region -> yearly pay in USD of every working respondent with a role who lives there and states pay."""
+    path = HERE / "cache" / "so" / f"{year}.csv"
+    if not path.exists():
+        sys.exit(f"{path} missing: run so_survey.py first")
+    csv.field_size_limit(1 << 30)
+    out = {}
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        for row in csv.DictReader(fh):
+            comp = row["ConvertedCompYearly"]
+            if row["Role"] in NOT_A_ROLE or not working(row["Employment"]) or comp in ("", "NA"):
+                continue
+            r = country_region(row["Country"])
+            if r:
+                out.setdefault(r, []).append(float(comp))
+    return out
+
+
 def main():
     if "--pull" in sys.argv:
         return pull()
@@ -211,15 +237,22 @@ def main():
         if lo and hi and 300 <= lo <= hi <= 30_000 and hi <= 3 * lo and "latam" in regions(j.get("location") or ""):
             add("latam", "latam", paths_of(j["title"]), (lo + hi) / 2 * 12)
 
-    keys = ["all_tech"] + [k for k in PATHS if k != "mentions_ai"]
+    for r, pays in survey_pay().items():
+        acc[("survey", r)] = {"all_developers": pays}
+
+    keys = ["all_tech", "all_developers"] + [k for k in PATHS if k != "mentions_ai"]
     out = {"floor": FLOOR, "fx": fx, "pulled": {"boards": pulled, "singapore": mcf_day, "remote": him_day, "latam": gob_day},
            "sources": {}}
     order = {r: i for i, r in enumerate(ORDER + ["singapore"])}
     for (src, r), by in sorted(acc.items(), key=lambda x: (x[0][0], order.get(x[0][1], 99))):
         out["sources"].setdefault(src, {})[r] = {k: {"n": len(by[k]), "mid_usd": round(statistics.median(by[k]))}
                                                  for k in keys if k in by}
+    out["survey_floor"] = SURVEY_FLOOR
     (HERE / "pay_regions.json").write_text(json.dumps(out, indent=1) + "\n")
 
+    print(f"Survey, median yearly pay of working developers in USD (answers); a region needs {SURVEY_FLOOR}: "
+          + ", ".join(f"{r} {c['all_developers']['mid_usd'] / 1000:.0f}k ({c['all_developers']['n']})"
+                      for r, c in out["sources"]["survey"].items()))
     cols = [(s, r) for s, rs in out["sources"].items() for r in rs if rs[r].get("all_tech", {}).get("n", 0) >= FLOOR]
     print(f"Posted pay, median midpoint in USD (postings); cells under {FLOOR} postings hidden; "
           f"FX: ECB {fx['date']}")

@@ -696,6 +696,69 @@
      "mid_usd": 69142
     }
    }
+  },
+  "survey": {
+   "us": {
+    "all_developers": {
+     "n": 2937,
+     "mid_usd": 153000
+    }
+   },
+   "canada": {
+    "all_developers": {
+     "n": 550,
+     "mid_usd": 92542
+    }
+   },
+   "uk": {
+    "all_developers": {
+     "n": 869,
+     "mid_usd": 95758
+    }
+   },
+   "europe": {
+    "all_developers": {
+     "n": 5521,
+     "mid_usd": 72786
+    }
+   },
+   "cis": {
+    "all_developers": {
+     "n": 130,
+     "mid_usd": 26223
+    }
+   },
+   "middle_east": {
+    "all_developers": {
+     "n": 198,
+     "mid_usd": 60466
+    }
+   },
+   "asia": {
+    "all_developers": {
+     "n": 953,
+     "mid_usd": 19532
+    }
+   },
+   "oceania": {
+    "all_developers": {
+     "n": 415,
+     "mid_usd": 97580
+    }
+   },
+   "latam": {
+    "all_developers": {
+     "n": 595,
+     "mid_usd": 34795
+    }
+   },
+   "africa": {
+    "all_developers": {
+     "n": 290,
+     "mid_usd": 9114
+    }
+   }
   }
- }
+ },
+ "survey_floor": 50
 }
