@@ -784,7 +784,8 @@ def _cover_head(data, x_roles):
     paths = data["deeper"]["paths"]
     total = data["sources"]["total"]  # open postings read; "200k+" is this number rounded down
     b = [text(120, 112, f"{total // 1000}k+ job posts analyzed · December 2026", 30, LIGHT, MONO, 700),
-         text(120, 226, "Where the jobs are in 2027", 72, FG, SANS, 800), rect(122, 258, 160, 10, AMBER, rx=5),
+         # "for 2027": the counts are open jobs in December 2026, read for next year's decisions
+         text(120, 232, "The job map for 2027", 88, FG, SANS, 800), rect(122, 262, 160, 10, AMBER, rx=5),
          text(120, 322, "the roles that grew · what they pay · by region", 30, LIGHT, MONO, 700), text(1800, 112, "US posted pay range", 26, MUTED, MONO, 400, "end")]
     for i, (label, k) in enumerate(COVER_ROLES):
         y = 132 + i * 72
