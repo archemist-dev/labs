@@ -17,9 +17,9 @@ MIN_COUNT, STEP = 50, 0.25
 
 # label, key in counts.json / feeds.json, survey options summed (first year they exist in), survey start year
 ROWS = (
-    ("Forward deployed engineer", "fde", ("Solutions / implementation / forward-deployed engineer (2026)",), "2026"),
-    ("AI engineer", "ai_engineer", None, None),
     ("Staff / principal", "staff", None, None),
+    ("AI engineer", "ai_engineer", None, None),
+    ("Forward deployed engineer", "fde", ("Solutions / implementation / forward-deployed engineer (2026)",), "2026"),
     ("Product engineer", "product_engineer", None, None),
     ("Software engineer (general)", "swe", ("Full-stack developer",), "2023"),
     ("Backend", "backend", ("Back-end developer",), "2023"),

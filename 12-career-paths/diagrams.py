@@ -130,6 +130,23 @@ def lines_chart(series, years, top, x0, x1, y0, y1, label_x, unit_step):
 
 # The roles on the trend chart: the three that grew (green), the large ones that held or fell (gray).
 # Frontend has its own chart (frontend()), next to the title that took its place.
+TREND = (("Backend", "backend", LIGHT, False), ("Staff / principal", "staff", GREEN, True),
+         ("SRE / platform", "sre_platform", GRAY, False), ("AI engineer", "ai_engineer", GREEN, True),
+         ("Forward deployed", "fde", GREEN, True))
+
+
+def growth(data):
+    """Share of HN "Who is hiring?" posts naming each role, per year. Hacker News is the one source here with
+    eight years of history (a job portal shows only the jobs open today), so the title names it."""
+    by = data["counts"]["by_year"]
+    years = sorted(by)
+    series = [(name, [pct(by[y][k], by[y]["posts"]) for y in years], c, bold) for name, k, c, bold in TREND]
+    total = sum(by[y]["posts"] for y in years)
+    b = lines_chart(series, years, 21, 230, 1040, 760, 290, 1100, 3)
+    return frame("Three roles grew on Hacker News",
+                 f"share of “Who is hiring?” posts naming the role · {total:,} posts · {years[0]}–{years[-1]}", "".join(b))
+
+
 GROW_H = 1240
 MARK_COLOR = {"up": GREEN, "down": RED, "flat": LIGHT}
 
@@ -162,7 +179,7 @@ def trend_cell(c, x, y, first):
                        FG if c["mark"] == "flat" else color, MONO, 800)
 
 
-def growth(data):
+def all_sources(data):
     """Every role in every source: three trends (yearly share as a small line, first → last year) and the
     share of hiring companies in two government portals today."""
     d = data["all_sources"]
@@ -196,9 +213,9 @@ def growth(data):
 # Openings on company job boards (view no_hn: the companies not found through HN, so the sources stay apart).
 # Grouped by meaning: where the openings are, then the titles the internet calls hot.
 HYPE = ((("Where the openings are", None),
-         ("Forward deployed engineer", "fde", GREEN), ("Staff / principal", "staff", GREEN),
-         ("Engineering manager", "eng_manager", GRAY), ("SRE / platform", "sre_platform", GRAY),
-         ("Backend", "backend", GRAY), ("AI engineer", "ai_engineer", GREEN),
+         ("Staff / principal", "staff", GREEN), ("AI engineer", "ai_engineer", GREEN),
+         ("Forward deployed engineer", "fde", GREEN), ("SRE / platform", "sre_platform", GRAY),
+         ("Engineering manager", "eng_manager", GRAY), ("Backend", "backend", GRAY),
          ("Solutions architect", "solutions_architect", GRAY), ("Software architect", "software_architect", GRAY)),
         (("The titles called hot", None),
          ("AI agent engineer", "agent_engineer", GRAY), ("AI security", "ai_security", RED),
@@ -234,7 +251,7 @@ def hype(data):
 
 REGIONS = (("US", "us"), ("Canada", "canada"), ("UK", "uk"), ("Europe", "europe"), ("Middle\nEast", "middle_east"),
            ("Asia", "asia"), ("Oceania", "oceania"), ("Latin\nAmerica", "latam"), ("CIS", "cis"), ("Africa", "africa"))
-REGION_ROWS = (("Forward deployed", "fde"), ("AI engineer", "ai_engineer"), ("Staff / principal", "staff"),
+REGION_ROWS = (("Staff / principal", "staff"), ("AI engineer", "ai_engineer"), ("Forward deployed", "fde"),
                ("SRE / platform", "sre_platform"), ("Eng. manager", "eng_manager"), ("Backend", "backend"),
                ("Frontend", "frontend"))
 
@@ -291,8 +308,8 @@ def frontend(data):
 
 # Grades from the master note (Javlon, 2026-12-16): outlook, then how far the move is from each start.
 # Ease: A about 3 months, B 6-12 months, C 1-2 years, D a hard gate.
-GRADES = (("Forward deployed engineer", "A", "B", "B", "B"), ("AI engineer", "A", "A", "B", "A"),
-          ("Staff / principal", "A", "C", "C", "C"), ("Product engineer", "B", "B", "B", "B"),
+GRADES = (("Staff / principal", "A", "C", "C", "C"), ("AI engineer", "A", "A", "B", "A"),
+          ("Forward deployed engineer", "A", "B", "B", "B"), ("Product engineer", "B", "B", "B", "B"),
           ("SRE / platform", "B", "B", "C", "B"),
           ("AI agent engineer", "B", "A", "B", "A"), ("Engineering manager", "B", "B", "B", "B"),
           ("ML / AI infra", "B", "C", "D", "B"), ("Systems programming", "C", "C", "D", "C"),
@@ -349,9 +366,10 @@ def skills(data):
     scale = full / 30
     b += [line(1040, 250, 1040, 800, GRID, 3), text(1080, 280, "job posts asking for AI coding", 24, MUTED, MONO, 400),
           text(1080, 308, "tools today, by role", 24, MUTED, MONO, 400)]
-    for i, (label, k) in enumerate(SKILL_PATHS):
+    share = {k: pct(pp[k]["ai_coding_tools"], pp[k]["jobs"]) for _, k in SKILL_PATHS}
+    for i, (label, k) in enumerate(sorted(SKILL_PATHS, key=lambda r: -share[r[1]])):  # highest first
         y = 350 + i * rh
-        p = pct(pp[k]["ai_coding_tools"], pp[k]["jobs"])
+        p = share[k]
         w = p * scale
         b += [text(px, y + 20, label, 24, FG, SANS, 800), rect(px, y + 30, w, 22, GREEN, rx=5),
               text(px + w + 14, y + 50, f"{p:.0f}%", 24, FG, MONO, 800)]
@@ -449,7 +467,7 @@ def sources(data):
 # Posted pay by region (pay_regions.json): rows are the article's roles, columns are (header, source line, source key,
 # region key). A column says where its numbers come from, because the sources differ: company job boards in the
 # region's own currency, Singapore's job portal, and the Get on Board job board for Latin America.
-PAY_ROWS = (("Forward deployed", "fde"), ("AI engineer", "ai_engineer"), ("Staff / principal", "staff"),
+PAY_ROWS = (("Staff / principal", "staff"), ("AI engineer", "ai_engineer"), ("Forward deployed", "fde"),
             ("Software engineer", "swe"), ("Backend", "backend"), ("Frontend", "frontend"),
             ("Product engineer", "product_engineer"), ("SRE / platform", "sre_platform"),
             ("Solutions architect", "solutions_architect"), ("Software architect", "software_architect"),
@@ -574,9 +592,9 @@ def cover_b(data):
     """Big numbers: the three roles that grew on Hacker News, 2023 to 2026, and the hot title under them."""
     by = data["counts"]["by_year"]
     share = lambda k, y: f"{pct(by[y][k], by[y]['posts']):.1f}%"
-    rows = (("Forward deployed engineer", f"{by['2023']['fde']} → {by['2026']['fde']} posts"),
+    rows = (("Staff engineer", f"{share('staff', '2023')} → {share('staff', '2026')}"),
             ("AI engineer", f"{share('ai_engineer', '2023')} → {share('ai_engineer', '2026')}"),
-            ("Staff engineer", f"{share('staff', '2023')} → {share('staff', '2026')}"))
+            ("Forward deployed engineer", f"{by['2023']['fde']} → {by['2026']['fde']} posts"))
     b = [text(120, 140, "Hacker News hiring posts · 2023 → 2026", 34, LIGHT, MONO, 700),
          text(120, 290, "3 roles that grew", 120, FG, SANS, 800), rect(122, 330, 160, 10, AMBER, rx=5)]
     for i, (label, value) in enumerate(rows):
@@ -610,7 +628,7 @@ def cover_d(data):
     by = data["counts"]["by_year"]
     years = sorted(by)
     v = data["ats_counts"]["views"]["no_hn"]
-    rows = (("Forward deployed engineer", "fde", "up"), ("AI engineer", "ai_engineer", "up"), ("Staff engineer", "staff", "up"),
+    rows = (("Staff engineer", "staff", "up"), ("AI engineer", "ai_engineer", "up"), ("Forward deployed engineer", "fde", "up"),
             ("Frontend", "frontend", "down"), ("AI architect", "ai_architect", "hot"), ("Prompt engineer", "prompt_engineer", "hot"))
     series = {k: [pct(by[y][k], by[y]["posts"]) for y in years] for _, k, _ in rows}
     b = [text(120, 120, f"8 years of job posts · open jobs at {v['companies']:,} companies", 32, LIGHT, MONO, 700),
@@ -655,11 +673,11 @@ def cover_e(data):
 BASE = {"Career - 1 Growth": growth, "Career - 2 Hype": hype, "Career - 3 Regions": regions,
         "Career - 4 Frontend": frontend, "Career - 5 Where to go": where_to_go, "Career - 6 Skills": skills,
         "Career - 7 Beyond code": beyond, "Career - 8 Sources": sources, "Career - 9 Pay": pay, "Career - 10 Posted pay": posted,
-        "Career - Cover A": cover_a, "Career - Cover B": cover_b, "Career - Cover C": cover_c,
+        "Career - 11 All sources": all_sources, "Career - Cover A": cover_a, "Career - Cover B": cover_b, "Career - Cover C": cover_c,
         "Career - Cover D": cover_d, "Career - Cover E": cover_e}
 DIAGRAMS = {f"{k}{m}": (light(fn) if m else fn) for k, fn in BASE.items() for m in ("", " Light")}
 SIZES = {f"Career - Cover {c}{m}": (CW, CH, 1) for c in "ABCDE" for m in ("", " Light")}
-SIZES.update({f"Career - 1 Growth{m}": (W, GROW_H, 2) for m in ("", " Light")})
+SIZES.update({f"Career - 11 All sources{m}": (W, GROW_H, 2) for m in ("", " Light")})
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800'
          '&family=JetBrains+Mono:wght@400;700;800&display=block" rel="stylesheet">')
 
