@@ -137,14 +137,14 @@ TREND = (("Backend", "backend", LIGHT, False), ("Staff / principal", "staff", GR
 
 def growth(data):
     """Share of HN "Who is hiring?" posts naming each role, per year. Hacker News is the one source here with
-    eight years of history (a job portal shows only the jobs open today), so the title names it."""
+    eight years of history (a job portal shows only the jobs open today); the subtitle names it."""
     by = data["counts"]["by_year"]
     years = sorted(by)
     series = [(name, [pct(by[y][k], by[y]["posts"]) for y in years], c, bold) for name, k, c, bold in TREND]
     total = sum(by[y]["posts"] for y in years)
     b = lines_chart(series, years, 21, 230, 1040, 760, 290, 1100, 3)
-    return frame("Three roles grew on Hacker News",
-                 f"share of “Who is hiring?” posts naming the role · {total:,} posts · {years[0]}–{years[-1]}", "".join(b))
+    return frame("Three roles grew in job posts",
+                 f"share of posts naming the role · HN “Who is hiring?” · {total:,} posts · {years[0]}–{years[-1]}", "".join(b))
 
 
 GROW_H = 1240
@@ -258,7 +258,7 @@ REGION_ROWS = (("Staff / principal", "staff"), ("AI engineer", "ai_engineer"), (
 
 def regions(data):
     """A grid: share of each region's hiring companies with an opening for the role. The region that leads a role
-    is green; the frontend row is red (lowest everywhere). Regions under the floor of 300 jobs are left out."""
+    is green. Regions under the floor of 300 jobs are left out."""
     jb, floor = data["by_region"]["job_boards"], data["by_region"]["floors"]["ats"]
     cols = [(name, key) for name, key in REGIONS if jb[key]["jobs"] >= floor]
     left = [name.replace("\n", " ") for name, key in REGIONS if jb[key]["jobs"] < floor]
@@ -273,16 +273,14 @@ def regions(data):
         y = y0 + i * rh
         vals = [pct(jb[key]["paths_companies"][k], jb[key]["companies"]) for _, key in cols]
         top = max(vals)
-        front = k == "frontend"
-        b.append(text(80, y + 42, label, 30, RED if front else FG, SANS, 800))
+        b.append(text(80, y + 42, label, 30, FG, SANS, 800))
         for j, p in enumerate(vals):
             x = x0 + j * cw + 6
-            lead = p == top and not front
+            lead = p == top
             fill_op = 0.15 + 0.75 * p / 30
             b += [rect(x, y + 6, cw - 12, rh - 12, GRAY, GREEN if lead else "none", rx=10, sw=4,
                        extra=f' fill-opacity="{fill_op:.2f}"'),
-                  text(x + (cw - 12) / 2, y + 42, f"{p:.1f}%", 26, GREEN if lead else (RED if front else FG),
-                       MONO, 800, "middle")]
+                  text(x + (cw - 12) / 2, y + 42, f"{p:.1f}%", 26, GREEN if lead else FG, MONO, 800, "middle")]
     b.append(text(80, y0 + len(REGION_ROWS) * rh + 40,
                   "green = the region that leads the role" + (f" · {', '.join(left)}: too few jobs" if left else ""),
                   22, MUTED, MONO, 400))
@@ -293,7 +291,7 @@ def regions(data):
 # The frontend title next to the two titles that cover the screen and the service behind it. Three separate lines
 # (Javlon, 2026-12-21: no combined "full-stack or product" label; full-stack belongs to the general path).
 TITLES = (("Full-stack", "fullstack", LIGHT, False), ("Product engineer", "product_engineer", GREEN, True),
-          ("Frontend", "frontend", RED, True))
+          ("Frontend", "frontend", FG, True))
 
 
 def frontend(data):
@@ -473,21 +471,23 @@ PAY_ROWS = (("Staff / principal", "staff"), ("AI engineer", "ai_engineer"), ("Fo
             ("Solutions architect", "solutions_architect"), ("Software architect", "software_architect"),
             ("Engineering manager", "eng_manager"), ("ML engineer", "ml_engineer"), ("Data engineer", "data_engineer"),
             ("All tech jobs", "all_tech"))
+PAY_FEW = 5  # postings: under the floor of 20 a cell is direction only, under this it is left empty
 PAY_COLS = (("US", "job boards", "boards", "us"), ("Canada", "job boards", "boards", "canada"),
             ("UK", "job boards", "boards", "uk"), ("Europe", "job boards", "boards", "europe"),
             ("Singapore", "job portal", "singapore", "singapore"), ("Latin\nAmerica", "Get on Board", "latam", "latam"))
 
 
 def pay(data):
-    """A grid: the median midpoint of the posted yearly pay range, in USD, per role and region. A cell needs 20
-    postings (the floor of pay_regions.py); a column needs that many tech postings, a row two cells. Darker cell = lower pay; no green or
-    red, because pay is not a result of the test."""
+    """A grid: the median midpoint of the posted yearly pay range, in USD, per role and region. A full cell has
+    20 postings or more (the floor of pay_regions.py); a column needs that many tech postings, a row two full
+    cells. A cell with PAY_FEW to 19 postings is shown in gray with no box, as direction only. Darker cell =
+    lower pay; no green or red, because pay is not a result of the test."""
     pr = data["pay_regions"]
     floor, src = pr["floor"], pr["sources"]
 
-    def cell(s, r, k):
+    def cell(s, r, k, least=None):
         c = src.get(s, {}).get(r, {}).get(k)
-        return c["mid_usd"] if c and c["n"] >= floor else None
+        return c["mid_usd"] if c and c["n"] >= (least or floor) else None
 
     cols = [c for c in PAY_COLS if cell(c[2], c[3], "all_tech") is not None]
     rows = [(label, k) for label, k in PAY_ROWS if sum(cell(c[2], c[3], k) is not None for c in cols) >= 2]
@@ -508,11 +508,14 @@ def pay(data):
         for j, (_, _, s, r) in enumerate(cols):
             x, v = x0 + j * cw + 5, cell(s, r, k)
             if v is None:
-                b.append(text(x + (cw - 10) / 2, y + rh / 2 + 9, "–", 24, GRAY, MONO, 700, "middle"))
+                few = cell(s, r, k, PAY_FEW)
+                b.append(text(x + (cw - 10) / 2, y + rh / 2 + 9, f"${few / 1000:.0f}k" if few else "–", 24,
+                              MUTED if few else GRAY, MONO, 700, "middle"))
                 continue
             b += [rect(x, y + 4, cw - 10, rh - 8, GRAY, rx=9, extra=f' fill-opacity="{0.12 + 0.78 * v / top:.2f}"'),
                   text(x + (cw - 10) / 2, y + rh / 2 + 9, f"${v / 1000:.0f}k", 24, FG, MONO, 800, "middle")]
-    b.append(text(1520, H - 40, f"– = under {floor} postings with a pay range", 22, MUTED, MONO, 400, "end"))
+    b.append(text(1520, H - 40, f"gray number = {PAY_FEW} to {floor - 1} postings with a pay range · – = under {PAY_FEW}",
+                  22, MUTED, MONO, 400, "end"))
     return frame("Posted pay by region and role",
                  f"middle of the posted yearly range, USD · job posts · Dec 2026 · ECB rates of {pr['fx']['date']}",
                  "".join(b))
@@ -639,7 +642,7 @@ def cover_d(data):
     sx, sw, sh, rh = 1010, 380, 58, 94
     for i, (label, k, kind) in enumerate(rows):
         y = 468 + i * rh
-        cue = GREEN if kind == "up" else RED
+        cue = GREEN if kind == "up" else RED if kind == "hot" else LIGHT  # a falling title is not a bad result
         if kind == "hot":
             b.append(dot(140, y + 44, 10, cue))
         else:
