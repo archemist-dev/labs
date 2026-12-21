@@ -673,17 +673,85 @@ def cover_e(data):
 # ---------- cover F: where the pay is, as heat on a dotted world map ----------
 # Land outlines: Natural Earth 1:110m land (public domain, naturalearthdata.com), drawn as dots.
 LAND = HERE / "ne_110m_land.geojson"
-# region, pay_regions.json source and key, where the label sits (lat, lon), label offset in px (dx, dy, anchor)
-HEAT_SPOTS = (("US", "boards", "us", (39.5, -98.0), (-190, -6, "end")),
-              ("Canada", "boards", "canada", (58.0, -108.0), (-180, -40, "end")),
-              ("UK", "boards", "uk", (53.5, -1.5), (-56, -58, "end")),
-              ("Europe", "boards", "europe", (48.0, 17.0), (70, -34, "start")),
-              ("Singapore", "singapore", "singapore", (1.3, 103.8), (0, 96, "middle")),
-              ("Latin America", "latam", "latam", (-12.0, -55.0), (0, 96, "middle")),
-              # no job post states pay in these three: the developer survey's median instead, drawn as a ring
-              ("Middle East", "survey", "middle_east", (26.0, 45.0), (40, 84, "start")),
-              ("CIS", "survey", "cis", (58.0, 76.0), (70, -14, "start")),
-              ("Africa", "survey", "africa", (2.0, 22.0), (-130, 56, "end")))
+# region -> (label, pay_regions.json source and key, where the label sits (lat, lon), leader target or None).
+# A label sits on its own region; the two regions too small for that (UK, Singapore) get a line to their place.
+MAP_REGIONS = {
+    "us": ("US", "boards", "us", (40.0, -99.0), None),
+    "canada": ("Canada", "boards", "canada", (60.0, -108.0), None),
+    "uk": ("UK", "boards", "uk", (58.5, -30.0), (54.0, -2.5)),
+    "europe": ("Europe", "boards", "europe", (48.5, 17.0), None),
+    "singapore": ("Singapore", "singapore", "singapore", (-17.0, 103.8), (1.3, 103.8)),
+    "latam": ("Latin America", "latam", "latam", (-9.0, -57.0), None),
+    # no job post states pay in these three: the developer survey's median instead, drawn as open dots
+    "middle_east": ("Middle East", "survey", "middle_east", (25.5, 46.5), None),
+    "cis": ("CIS", "survey", "cis", (61.0, 88.0), None),
+    "africa": ("Africa", "survey", "africa", (5.0, 21.0), None),
+}
+US_OUTLINE = ((-124.7, 48.5), (-95.0, 49.0), (-83.0, 46.0), (-82.5, 42.0), (-75.0, 45.0), (-67.0, 47.3), (-67.0, 44.5),
+              (-70.0, 41.5), (-75.5, 35.5), (-81.0, 31.0), (-80.0, 25.2), (-82.0, 25.0), (-84.0, 30.0), (-89.5, 29.0),
+              (-94.0, 29.3), (-97.3, 26.0), (-99.5, 27.5), (-101.5, 29.8), (-104.5, 29.5), (-106.5, 31.8),
+              (-111.0, 31.3), (-114.8, 32.5), (-117.2, 32.5), (-124.5, 40.5))  # (lon, lat), the contiguous states
+
+
+def _in_ring(lat, lon, ring):
+    hit, j = False, len(ring) - 1
+    for i in range(len(ring)):
+        (xi, yi), (xj, yj) = ring[i], ring[j]
+        if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
+            hit = not hit
+        j = i
+    return hit
+
+
+def map_region(lat, lon):
+    """The lab's region (region.py) of a land dot, from rough borders: good for dots two degrees apart, not for
+    a border town. None for land with no pay figure on the cover (the rest of Asia, Oceania, Greenland)."""
+    if -73 < lon < -11 and lat > 59.5 and (lon > -57 or (lat > 76.5 and lon > -67)):
+        return "europe" if lon > -25 and lat < 67 else None  # Iceland counts for Europe; Greenland has no figure
+    if lon < -141 and lat > 54:
+        return "us"  # Alaska
+    if lon < -30:  # the Americas
+        if _in_ring(lat, lon, US_OUTLINE):
+            return "us"
+        if lat >= 41.5 and -141 <= lon <= -52:
+            return "canada"
+        return "latam" if lat < 33 else None
+    if 49.9 <= lat <= 60.9 and -8.2 <= lon <= 1.8 and not (lon < -5.4 and lat < 54.0) and not (lat < 50.6 and lon > -1.9):
+        return "uk"
+    if -18 <= lon <= 52 and lat > -35.5:  # Africa, with Egypt in the Middle East as in the survey
+        red_sea = 32.5 + (30 - lat) * 0.617
+        if ((lon < -1.5 and lat < 35.95) or (-1.5 <= lon < 11.5 and lat < 37.5) or (11.5 <= lon < 25 and lat < 33.5)
+                or (25 <= lon < 35 and lat < 22)
+                or (lon >= 35 and lat < 22 and (lon < red_sea or (lat < 12.5 and lon <= 51.5)))):
+            return "africa"
+        if 25 <= lon < 35 and 22 <= lat < 31.7:
+            return "middle_east"
+    if 34.3 <= lon <= 61.5 and 12 <= lat < 38.5:  # the Levant, Arabia, Iraq, Iran
+        if not (lon < 44.5 and lat >= 37.2) and not (lon > 48.5 and lat >= 37.5):
+            return "middle_east"
+    if 35 <= lat <= 72 and -25 <= lon <= 46.5:  # Europe with Turkey, Ukraine and Georgia; Belarus and Russia are CIS
+        edge = (31 if lat >= 60 else 28 if lat >= 56 else 26 if lat >= 54 else 23.7 if lat >= 51.5 else 40 if lat >= 44
+                else 46.5 if lat >= 41 else 44.5)
+        if lon <= edge and not (lat < 41.2 and lon > 43.5):
+            return "europe"
+    if lon < -168:
+        return "cis" if lat > 62 else None  # the far east of Russia, past the date line
+    if lon >= 23.7:  # the CIS: Belarus, Russia, the Caucasus republics, Central Asia
+        south = (41.2 if lon < 43.5 else 38.4 if lon < 50.4 else 37.2 if lon < 73.5 else 40 if lon < 80 else 45.5 if lon < 87.3
+                 else 50 if lon < 98 else 51 if lon < 116 else 50 if lon < 120 else 53.5 if lon < 126 else 50 if lon < 131
+                 else 45.5 if lon < 140 else 46)
+        if lat >= south:
+            return "cis"
+    return None
+
+
+def _map_pay(data):
+    """region -> (pay in USD, True when it is the survey's figure)."""
+    src = data["pay_regions"]["sources"]
+    return {r: (src[s][k]["all_developers" if s == "survey" else "all_tech"]["mid_usd"], s == "survey")
+            for r, (_, s, k, _, _) in MAP_REGIONS.items()}
+
+
 COVER_ROLES = (("Staff engineer", "staff"), ("AI engineer", "ai_engineer"), ("Forward deployed", "fde"))
 
 
@@ -710,39 +778,14 @@ def _land_test():
     return inside
 
 
-def _heat_dots(points, spots, hot):
-    """points = [(x, y, size)] of land dots; spots = [(x, y, strength 0..1)]. Every dot is drawn gray; near a
-    spot a second, bigger dot in the heat colour goes on top, as strong as the spot's pay. Only palette colours
-    are used, so the light version maps them like any other diagram."""
-    out = []
-    for x, y, size in points:
-        h = max((st * math.exp(-((x - sx) ** 2 + (y - sy) ** 2) / (2 * (30 + 62 * st) ** 2)) for sx, sy, st in spots),
-                default=0)
-        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size:.2f}" fill="{GRAY}" opacity="0.5"/>')
-        if h > 0.04:
-            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size * (1 + 0.7 * h):.2f}" fill="{hot}" opacity="{h:.2f}"/>')
-    return out
-
-
-def _spot_labels(spots_px, pays):
-    halo = f' paint-order="stroke" stroke="{BG}" stroke-width="10" stroke-linejoin="round"'
-    out = []
-    for (name, source, *_rest, (dx, dy, anchor)), (x, y), pay in zip(HEAT_SPOTS, spots_px, pays):
-        mark = (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{BG}" stroke="{FG}" stroke-width="4"/>' if source == "survey"
-                else dot(x, y, 7, FG, BG))
-        out += [mark, text(x + dx, y + dy, name, 26, LIGHT, MONO, 700, anchor, halo),
-                text(x + dx, y + dy + 46, f"${pay / 1000:.0f}k", 46, FG, MONO, 800, anchor, halo)]
-    return out
-
-
 def _cover_head(data, x_roles):
     """Headline on the left; on the right the three roles with the US posted pay range, and the hot title under them."""
     v = data["ats_counts"]["views"]["no_hn"]
     paths = data["deeper"]["paths"]
     total = data["sources"]["total"]  # open postings read; "200k+" is this number rounded down
     b = [text(120, 112, f"{total // 1000}k+ job posts analyzed · December 2026", 30, LIGHT, MONO, 700),
-         text(120, 208, "Where the jobs are in 2027", 72, FG, SANS, 800), text(120, 298, "and what they pay", 72, FG, SANS, 800),
-         rect(122, 330, 160, 10, AMBER, rx=5), text(1800, 112, "US posted pay range", 26, MUTED, MONO, 400, "end")]
+         text(120, 226, "Where the jobs are in 2027", 72, FG, SANS, 800), rect(122, 258, 160, 10, AMBER, rx=5),
+         text(120, 322, "the roles that grew · what they pay · by region", 30, LIGHT, MONO, 700), text(1800, 112, "US posted pay range", 26, MUTED, MONO, 400, "end")]
     for i, (label, k) in enumerate(COVER_ROLES):
         y = 132 + i * 72
         b += [f'<polygon points="{x_roles},{y + 46} {x_roles + 24},{y + 46} {x_roles + 12},{y + 24}" fill="{GREEN}"/>',
@@ -756,33 +799,50 @@ def _cover_head(data, x_roles):
     return b
 
 
-def _pays(data):
-    src = data["pay_regions"]["sources"]
-    return [src[s][k]["all_developers" if s == "survey" else "all_tech"]["mid_usd"] for _, s, k, *_ in HEAT_SPOTS]
-
-
 def cover_map(hot):
     def draw(data):
-        """Flat dotted world map: the middle of posted pay for all tech jobs in six regions, as heat, and the
-        developer survey's median pay in three regions where no job post states a range."""
-        pays = _pays(data)
+        """Flat dotted world map: every land dot takes the strength of its region's pay. Filled dots are the
+        middle of posted pay for all tech jobs; open dots are the developer survey's median, for the three
+        regions where no job post states a range."""
+        pay = _map_pay(data)
+        top = max(v for v, _ in pay.values())
         x0, y0, w, lat_top, lat_bottom = 120, 430, 1680, 76.0, -56.0
         h = w * (lat_top - lat_bottom) / 360
 
         def px(lat, lon):
             return x0 + (lon + 180) / 360 * w, y0 + (lat_top - lat) / (lat_top - lat_bottom) * h
-        inside = _land_test()
-        points, step = [], 2.0
+        inside, step, dots = _land_test(), 2.0, []
         for r in range(int((lat_top - lat_bottom) / step)):
             lat = lat_top - (r + 0.5) * step
             for c in range(int(360 / step)):
                 lon = -180 + (c + (0.5 if r % 2 else 0.0)) * step + 0.5
-                if lon < 180 and inside(lat, lon):
-                    points.append((*px(lat, lon), 2.7))
-        spots_px = [px(*ll) for _, _, _, ll, _ in HEAT_SPOTS]
-        spots = [(x, y, pay / max(pays)) for (x, y), pay in zip(spots_px, pays)]
-        b = _cover_head(data, 1100) + _heat_dots(points, spots, hot) + _spot_labels(spots_px, pays)
-        b.append(text(1800, 1046, "● posted pay, all tech jobs · ○ developer survey, no posted pay there · USD",
+                if lon >= 180 or not inside(lat, lon):
+                    continue
+                x, y = px(lat, lon)
+                region = map_region(lat, lon)
+                if region is None:
+                    dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{GRAY}" opacity="0.45"/>')
+                    continue
+                value, from_survey = pay[region]
+                strength = 0.3 + 0.7 * value / top
+                dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.7" fill="none" stroke="{hot}" stroke-width="1.7" '
+                            f'opacity="{strength + 0.15:.2f}"/>' if from_survey else
+                            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{hot}" opacity="{strength:.2f}"/>')
+        halo = f' paint-order="stroke" stroke="{BG}" stroke-width="11" stroke-linejoin="round"'
+        labels = []
+        for region, (name, _, _, at, target) in MAP_REGIONS.items():
+            x, y = px(*at)
+            value, from_survey = pay[region]
+            amount = f"${value / 1000:.0f}k" + ("*" if from_survey else "")
+            if target:  # a line from the edge of the label to the place it names
+                tx, ty = px(*target)
+                half = max(len(name) * 15, len(amount) * 26.4) / 2 + 16
+                sx, sy = (x, y - 44 if ty < y else y + 48) if abs(tx - x) < half else (x + (half if tx > x else -half), y + 12)
+                labels += [line(sx, sy, tx, ty, FG, 3), dot(tx, ty, 7, FG, BG)]
+            labels += [text(x, y - 12, name, 25, LIGHT, MONO, 700, "middle", halo),
+                       text(x, y + 32, amount, 44, FG, MONO, 800, "middle", halo)]
+        b = _cover_head(data, 1100) + dots + labels
+        b.append(text(1800, 1046, "● posted pay, all tech jobs · ○ * developer survey (no posted pay) · USD",
                       24, MUTED, MONO, 400, "end"))
         return cover_frame("".join(b))
     return draw
