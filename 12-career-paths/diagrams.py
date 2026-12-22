@@ -280,7 +280,7 @@ def regions(data):
         for j, p in enumerate(vals):
             x = x0 + j * cw + 6
             lead = p == top
-            fill_op = 0.15 + 0.75 * p / 30
+            fill_op = 0.16 + 0.44 * min(p, 35) / 35  # at most 60%, so the number keeps 7:1 on its cell
             b += [rect(x, y + 6, cw - 12, rh - 12, GREEN, rx=10) if lead else
                   rect(x, y + 6, cw - 12, rh - 12, GRAY, rx=10, extra=f' fill-opacity="{fill_op:.2f}"'),
                   text(x + (cw - 12) / 2, y + 42, f"{p:.1f}%", 26, BG if lead else FG, MONO, 800, "middle")]
@@ -311,24 +311,26 @@ def frontend(data):
 # Ease: A about 3 months, B 6-12 months, C 1-2 years, D a hard gate.
 GRADES = (("Staff / principal", "A", "C", "C", "C"), ("AI engineer", "A", "A", "B", "A"),
           ("Forward deployed engineer", "A", "B", "B", "B"), ("Product engineer", "B", "B", "B", "B"),
-          ("SRE / platform", "B", "B", "C", "B"),
+          ("SRE / platform", "B", "B", "C", "B"), ("Data engineer", "B", "B", "C", "B"),
           ("AI agent engineer", "B", "A", "B", "A"), ("Engineering manager", "B", "B", "B", "B"),
           ("ML / AI infra", "B", "C", "D", "B"), ("Systems programming", "C", "C", "D", "C"),
           ("Mobile", "C", "B", "B", "B"), ("ML engineer", "B", "C", "D", "C"), ("Data scientist", "C", "C", "D", "C"),
           ("Solutions architect", "B", "B", "C", "B"), ("Software architect", "C", "C", "C", "C"),
-          ("AI security", "C", "D", "D", "D"),
+          ("Security engineer", "B", "C", "C", "C"), ("AI security", "C", "D", "D", "D"),
           ("AI architect", "C", "D", "D", "D"))
 # 2026-12-21 (Javlon): staff ease is C from every start (65% of staff postings ask 8+ years); the prompt engineer
 # row is dropped (a trend title to avoid, in the text). Reconsidered the same day: product engineer outlook is B
 # (it grows in one source, HN, and is a US startup title), so the three A rows are the three roles of the title;
 # software architect is C from every start, as staff is (64% and 65% of their postings ask 8+ years).
+# 2026-12-22 (Javlon: two more roles, for variety): data engineer and security engineer, with the letters they
+# already had in the master note's grades table.
 # (fill, outline, ink): the two ends are solid (A green, D red), the middle is an outline (B green, C gray), so the
 # scale reads in order in both modes; a light-gray B pill was louder than the green A, and near black in light mode.
 GRADE_STYLE = {"A": (GREEN, "none", BG), "B": ("none", GREEN, GREEN), "C": ("none", GRAY, LIGHT), "D": (RED, "none", BG)}
 
 
 def where_to_go(data):
-    x0, cw, y0, rh = 640, 220, 280, 33
+    x0, cw, y0, rh = 640, 220, 270, 30
     b = []
     heads = ("Outlook", "from any SWE", "from frontend", "from backend")
     for j, h in enumerate(heads):
@@ -340,11 +342,11 @@ def where_to_go(data):
         y = y0 + i * rh
         if i % 2 == 0:
             b.append(rect(70, y + 2, 1460, rh - 4, PANEL, rx=10))
-        b.append(text(90, y + 25, label, 24, FG, SANS, 800))
+        b.append(text(90, y + 23, label, 23, FG, SANS, 800))
         for j, g in enumerate(gs):
             fill, edge, ink = GRADE_STYLE[g]
             cx = x0 + j * cw + cw / 2 + (0 if j == 0 else 40)
-            b += [rect(cx - 30, y + 5, 60, rh - 10, fill, edge, rx=8, sw=3), text(cx, y + 25, g, 23, ink, MONO, 800, "middle")]
+            b += [rect(cx - 30, y + 4, 60, rh - 8, fill, edge, rx=8, sw=3), text(cx, y + 22.5, g, 21, ink, MONO, 800, "middle")]
     b.append(text(1520, H - 40, "move: A ≈ 3 months · B 6–12 months · C 1–2 years · D hard gate", 22, MUTED, MONO,
                   400, "end"))
     return frame("Where to go from where you are",
@@ -485,8 +487,9 @@ PAY_COLS = (("US", "job boards", "boards", "us"), ("Canada", "job boards", "boar
 def pay(data):
     """A grid: the median midpoint of the posted yearly pay range, in USD, per role and region. A full cell has
     20 postings or more (the floor of pay_regions.py); a column needs that many tech postings, a row two full
-    cells. A cell with PAY_FEW to 19 postings is shown in gray with no box, as direction only. Darker cell =
-    lower pay; no green or red, because pay is not a result of the test."""
+cells. A cell with PAY_FEW to 19 postings is a dashed outline with no fill, as direction only. Stronger fill =
+    higher pay, at most 60% so the number keeps 7:1 on it; no green or red, because pay is not a result of the
+    test."""
     pr = data["pay_regions"]
     floor, src = pr["floor"], pr["sources"]
 
@@ -506,7 +509,7 @@ def pay(data):
         parts = name.split("\n")
         for n_line, part in enumerate(reversed(parts)):
             b.append(text(cx, y0 - 44 - n_line * 28, part, 24, FG, SANS, 800, "middle"))
-        b.append(text(cx, y0 - 16, source, 18, MUTED, MONO, 400, "middle"))
+        b.append(text(cx, y0 - 16, source, 20, MUTED, MONO, 400, "middle"))
     for i, (label, k) in enumerate(rows):
         y = y0 + i * rh
         b.append(text(80, y + rh / 2 + 10, label, 27, LIGHT if k == "all_tech" else FG, SANS, 800))
@@ -514,12 +517,14 @@ def pay(data):
             x, v = x0 + j * cw + 5, cell(s, r, k)
             if v is None:
                 few = cell(s, r, k, PAY_FEW)
-                b.append(text(x + (cw - 10) / 2, y + rh / 2 + 9, f"${few / 1000:.0f}k" if few else "–", 24,
-                              MUTED if few else GRAY, MONO, 700, "middle"))
+                if few:
+                    b.append(rect(x + 1.5, y + 5.5, cw - 13, rh - 11, "none", GRAY, rx=8, dash="7 5", sw=2.5))  # dashed: thin data
+                b.append(text(x + (cw - 10) / 2, y + rh / 2 + 9.5, f"${few / 1000:.0f}k" if few else "–", 26,
+                              FG if few else MUTED, MONO, 800 if few else 700, "middle"))
                 continue
-            b += [rect(x, y + 4, cw - 10, rh - 8, GRAY, rx=9, extra=f' fill-opacity="{0.12 + 0.78 * v / top:.2f}"'),
-                  text(x + (cw - 10) / 2, y + rh / 2 + 9, f"${v / 1000:.0f}k", 24, FG, MONO, 800, "middle")]
-    b.append(text(1520, H - 40, f"gray number = {PAY_FEW} to {floor - 1} postings with a pay range · – = under {PAY_FEW}",
+            b += [rect(x, y + 4, cw - 10, rh - 8, GRAY, rx=9, extra=f' fill-opacity="{0.16 + 0.44 * v / top:.2f}"'),
+                  text(x + (cw - 10) / 2, y + rh / 2 + 9.5, f"${v / 1000:.0f}k", 26, FG, MONO, 800, "middle")]
+    b.append(text(1520, H - 40, f"filled = {floor}+ postings with a pay range · dashed = {PAY_FEW} to {floor - 1} · – = under {PAY_FEW}",
                   22, MUTED, MONO, 400, "end"))
     return frame("Posted pay by region and role",
                  f"middle of the posted yearly range, USD · job posts · Dec 2026 · ECB rates of {pr['fx']['date']}",
