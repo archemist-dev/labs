@@ -244,7 +244,7 @@ def hype(data):
             y += rh
         y += 36
     b.append(text(1520, 274, "companies", 20, MUTED, MONO, 400, "end"))
-    return frame("The hot titles have almost no jobs",
+    return frame("The jobs are under other titles",
                  f"share of {n:,} companies with at least one opening · 10 job-board systems · Dec 2026",
                  "".join(b))
 
@@ -683,12 +683,14 @@ MAP_REGIONS = {
     "canada": ("Canada", "boards", "canada", (60.0, -108.0), None),
     "uk": ("UK", "boards", "uk", (58.5, -30.0), (54.0, -2.5)),
     "europe": ("Europe", "boards", "europe", (48.5, 17.0), None),
-    "singapore": ("Singapore", "singapore", "singapore", (-17.0, 103.8), (1.3, 103.8)),
+    "singapore": ("Singapore", "singapore", "singapore", (-17.0, 97.0), (1.3, 103.8)),
     "latam": ("Latin America", "latam", "latam", (-9.0, -57.0), None),
-    # no job post states pay in these three: the developer survey's median instead, drawn as open dots
+    # too few job posts state pay in these five: the developer survey's median instead, drawn as open dots
     "middle_east": ("Middle East", "survey", "middle_east", (25.5, 46.5), None),
     "cis": ("CIS", "survey", "cis", (61.0, 88.0), None),
     "africa": ("Africa", "survey", "africa", (5.0, 21.0), None),
+    "asia": ("Asia", "survey", "asia", (30.0, 100.0), None),
+    "oceania": ("Oceania", "survey", "oceania", (-25.0, 135.0), None),
 }
 US_OUTLINE = ((-124.7, 48.5), (-95.0, 49.0), (-83.0, 46.0), (-82.5, 42.0), (-75.0, 45.0), (-67.0, 47.3), (-67.0, 44.5),
               (-70.0, 41.5), (-75.5, 35.5), (-81.0, 31.0), (-80.0, 25.2), (-82.0, 25.0), (-84.0, 30.0), (-89.5, 29.0),
@@ -708,17 +710,19 @@ def _in_ring(lat, lon, ring):
 
 def map_region(lat, lon):
     """The lab's region (region.py) of a land dot, from rough borders: good for dots two degrees apart, not for
-    a border town. None for land with no pay figure on the cover (the rest of Asia, Oceania, Greenland)."""
+    a border town. None for land with no pay figure on the cover (Greenland)."""
     if -73 < lon < -11 and lat > 59.5 and (lon > -57 or (lat > 76.5 and lon > -67)):
         return "europe" if lon > -25 and lat < 67 else None  # Iceland counts for Europe; Greenland has no figure
+    if lon < -169 and lat > 64:
+        return "cis"  # the far east of Russia, past the date line
     if lon < -141 and lat > 54:
         return "us"  # Alaska
     if lon < -30:  # the Americas
-        if _in_ring(lat, lon, US_OUTLINE):
+        if _in_ring(lat, lon, US_OUTLINE) or (lon < -150 and lat < 30):  # Hawaii
             return "us"
         if lat >= 41.5 and -141 <= lon <= -52:
             return "canada"
-        return "latam" if lat < 33 else None
+        return "latam" if lat < 33 else "us"  # coast dots just outside the rough outline
     if 49.9 <= lat <= 60.9 and -8.2 <= lon <= 1.8 and not (lon < -5.4 and lat < 54.0) and not (lat < 50.6 and lon > -1.9):
         return "uk"
     if -18 <= lon <= 52 and lat > -35.5:  # Africa, with Egypt in the Middle East as in the survey
@@ -737,15 +741,15 @@ def map_region(lat, lon):
                 else 46.5 if lat >= 41 else 44.5)
         if lon <= edge and not (lat < 41.2 and lon > 43.5):
             return "europe"
-    if lon < -168:
-        return "cis" if lat > 62 else None  # the far east of Russia, past the date line
     if lon >= 23.7:  # the CIS: Belarus, Russia, the Caucasus republics, Central Asia
         south = (41.2 if lon < 43.5 else 38.4 if lon < 50.4 else 37.2 if lon < 73.5 else 40 if lon < 80 else 45.5 if lon < 87.3
                  else 50 if lon < 98 else 51 if lon < 116 else 50 if lon < 120 else 53.5 if lon < 126 else 50 if lon < 131
                  else 45.5 if lon < 140 else 46)
         if lat >= south:
             return "cis"
-    return None
+    if lon >= 60:  # the survey's Asia (South, East and Southeast) and Oceania
+        return "oceania" if (lon >= 110 and lat <= -10) or (lon >= 141 and lat < 0) else "asia"
+    return "middle_east" if lon >= 34 else None
 
 
 def _map_pay(data):
@@ -806,8 +810,8 @@ def _cover_head(data, x_roles):
 def cover_map(hot):
     def draw(data):
         """Flat dotted world map: every land dot takes the strength of its region's pay. Filled dots are the
-        middle of posted pay for all tech jobs; open dots are the developer survey's median, for the three
-        regions where no job post states a range."""
+        middle of posted pay for all tech jobs; open dots are the developer survey's median, for the five
+        regions where too few job posts state a range."""
         pay = _map_pay(data)
         top = max(v for v, _ in pay.values())
         x0, y0, w, lat_top, lat_bottom = 120, 430, 1680, 76.0, -56.0
