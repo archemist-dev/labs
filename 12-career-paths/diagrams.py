@@ -311,48 +311,54 @@ def frontend(data):
 
 # Grades from the master note (Javlon, 2026-12-16): outlook, then how far the move is from each start.
 # Ease: A about 3 months, B 6-12 months, C 1-2 years, D a hard gate.
-GRADES = (("Staff / principal", "A", "C", "C", "C"), ("AI engineer", "A", "A", "B", "A"),
-          ("Forward deployed engineer", "A", "B", "B", "B"), ("Product engineer", "B", "B", "B", "B"),
-          ("SRE / platform", "B", "B", "C", "B"), ("Data engineer", "B", "B", "C", "B"),
-          ("AI agent engineer", "B", "A", "B", "A"), ("Engineering manager", "B", "B", "B", "B"),
-          ("ML / AI infra", "B", "C", "D", "B"), ("Systems programming", "C", "C", "D", "C"),
-          ("Mobile", "C", "B", "B", "B"), ("ML engineer", "B", "C", "D", "C"), ("Data scientist", "C", "C", "D", "C"),
-          ("Solutions architect", "B", "B", "C", "B"), ("Software architect", "C", "C", "C", "C"),
-          ("Security engineer", "B", "C", "C", "C"), ("AI security", "C", "D", "D", "D"),
-          ("AI architect", "C", "D", "D", "D"))
+GRADES = (("Staff / principal", "A", "C", "C", "C", "C", "C"), ("AI engineer", "A", "A", "B", "A", "C", "B"),
+          ("Forward deployed engineer", "A", "B", "B", "B", "C", "B"), ("Product engineer", "B", "B", "B", "B", "B", "C"),
+          ("SRE / platform", "B", "B", "C", "B", "C", "-"), ("AI agent engineer", "B", "A", "B", "A", "C", "B"),
+          ("Engineering manager", "B", "B", "B", "B", "B", "B"), ("ML / AI infra", "B", "C", "D", "B", "D", "A"),
+          ("Systems programming", "C", "C", "D", "C", "C", "C"), ("Mobile", "C", "B", "B", "B", "-", "C"),
+          ("ML engineer", "B", "C", "D", "C", "D", "C"), ("Data scientist", "C", "C", "D", "C", "D", "C"),
+          ("Solutions architect", "B", "B", "C", "B", "C", "B"), ("Software architect", "C", "C", "C", "C", "C", "C"),
+          ("AI security", "C", "D", "D", "D", "D", "D"), ("AI architect", "C", "D", "D", "D", "D", "D"))
+STARTS = ("any SWE", "frontend", "backend", "mobile", "DevOps/SRE")
 # 2026-12-21 (Javlon): staff ease is C from every start (65% of staff postings ask 8+ years); the prompt engineer
 # row is dropped (a trend title to avoid, in the text). Reconsidered the same day: product engineer outlook is B
 # (it grows in one source, HN, and is a US startup title), so the three A rows are the three roles of the title;
 # software architect is C from every start, as staff is (64% and 65% of their postings ask 8+ years).
-# 2026-12-22 (Javlon: two more roles, for variety): data engineer and security engineer, with the letters they
-# already had in the master note's grades table.
+# 2026-12-22 (Javlon: "add 2 various roles ... for variability", then "I meant adding roles as columns not rows"):
+# two more starts, mobile and DevOps/SRE, as columns; the data engineer and security engineer rows, added by
+# misreading that note, are out again (16 rows). The new letters are Claude's draft from the must-have overlap in
+# skills.json (mobile: Kotlin, Swift, SDKs, React in 24% of jobs; SRE / platform / DevOps: Python, Kubernetes,
+# cloud, observability, IaC); Javlon decides. "-" = the start itself.
 # (fill, outline, ink): the two ends are solid (A green, D red), the middle is an outline (B green, C gray), so the
 # scale reads in order in both modes; a light-gray B pill was louder than the green A, and near black in light mode.
 GRADE_STYLE = {"A": (GREEN, "none", BG), "B": ("none", GREEN, GREEN), "C": ("none", GRAY, LIGHT), "D": (RED, "none", BG)}
 
 
+def _grade(g, cx, y, w, h, size, sw):
+    """One letter in its pill; "-" (the start itself) is a dash without a pill."""
+    if g == "-":
+        return [text(cx, y + h / 2 + size * 0.34, "–", size, MUTED, MONO, 400, "middle")]
+    fill, edge, ink = GRADE_STYLE[g]
+    return [rect(cx - w / 2, y, w, h, fill, edge, rx=h / 3.5, sw=sw), text(cx, y + h / 2 + size * 0.34, g, size, ink, MONO, 800, "middle")]
+
+
 def where_to_go(data):
-    x0, cw, y0, rh = 640, 220, 270, 30
-    b = []
-    heads = ("Outlook", "from any SWE", "from frontend", "from backend")
-    for j, h in enumerate(heads):
-        cx = x0 + j * cw + cw / 2 + (0 if j == 0 else 40)
-        b.append(text(cx, y0 - 20, h, 26 if j == 0 else 24, FG if j == 0 else LIGHT, SANS if j == 0 else MONO,
-                      800 if j == 0 else 700, "middle"))
-    b.append(line(x0 + cw + 20, y0 - 56, x0 + cw + 20, y0 + len(GRADES) * rh, GRID, 3))
+    y0, rh, xo, xs, cw = 310, 30, 560, 742, 166
+    b = [text(xo, y0 - 20, "Outlook", 26, FG, SANS, 800, "middle"),
+         text(xs + 2 * cw, y0 - 58, "how far the move is, from", 22, MUTED, MONO, 400, "middle"),
+         line(xo + 90, y0 - 80, xo + 90, y0 + len(GRADES) * rh, GRID, 3)]
+    b += [text(xs + j * cw, y0 - 20, h, 24, LIGHT, MONO, 700, "middle") for j, h in enumerate(STARTS)]
     for i, (label, *gs) in enumerate(GRADES):
         y = y0 + i * rh
         if i % 2 == 0:
             b.append(rect(70, y + 2, 1460, rh - 4, PANEL, rx=10))
         b.append(text(90, y + 23, label, 23, FG, SANS, 800))
         for j, g in enumerate(gs):
-            fill, edge, ink = GRADE_STYLE[g]
-            cx = x0 + j * cw + cw / 2 + (0 if j == 0 else 40)
-            b += [rect(cx - 30, y + 4, 60, rh - 8, fill, edge, rx=8, sw=3), text(cx, y + 22.5, g, 21, ink, MONO, 800, "middle")]
-    b.append(text(1520, H - 40, "move: A ≈ 3 months · B 6–12 months · C 1–2 years · D hard gate", 22, MUTED, MONO,
-                  400, "end"))
+            b += _grade(g, xo if j == 0 else xs + (j - 1) * cw, y + 4, 60, rh - 8, 21, 3)
+    b.append(text(1520, H - 40, "move: A ≈ 3 months · B 6–12 months · C 1–2 years · D hard gate · – you are here", 22,
+                  MUTED, MONO, 400, "end"))
     return frame("Where to go from where you are",
-                 "outlook from the job data · how far the move is from your stack · A best, D worst", "".join(b))
+                 "outlook from the job data · how far the move is from five starts · A best, D worst", "".join(b))
 
 
 SKILLS = (("Agents", "agents", GREEN, True), ("AI coding tools", "ai_coding_tools", GREEN, True),
@@ -641,23 +647,21 @@ def regions_phone(data):
 
 
 def where_to_go_phone(data):
-    titles, subs = ["Where to go from where you are"], ["outlook from the job data", "how far the move is from your stack · A best, D worst"]
-    x0, cw, rh, y = 540, 150, 62, head_p(titles, subs)
-    b = [text(x0 + cw / 2, y + 62, "Outlook", 28, FG, SANS, 800, "middle"),
-         text(x0 + 2.5 * cw, y + 22, "the move, from", 24, MUTED, MONO, 400, "middle"),
-         line(x0 + cw + 6, y, x0 + cw + 6, y + 84 + len(GRADES) * rh, GRID, 3)]
-    b += [text(x0 + (j + 1.5) * cw, y + 62, h, 26, LIGHT, MONO, 700, "middle") for j, h in enumerate(("any SWE", "frontend", "backend"))]
+    titles, subs = ["Where to go from where you are"], ["outlook from the job data", "how far the move is from five starts · A best, D worst"]
+    xo, xs, cw, rh, y = 486, 612, 124, 62, head_p(titles, subs)
+    b = [text(xo, y + 62, "Outlook", 24, FG, SANS, 800, "middle"),
+         text(xs + 2 * cw, y + 22, "the move, from", 24, MUTED, MONO, 400, "middle"),
+         line(xo + 60, y, xo + 60, y + 84 + len(GRADES) * rh, GRID, 3)]
+    b += [text(xs + j * cw, y + 62, h.replace("DevOps/SRE", "DevOps"), 24, LIGHT, MONO, 700, "middle") for j, h in enumerate(STARTS)]
     y += 84
     for i, (label, *gs) in enumerate(GRADES):
         if i % 2 == 0:
             b.append(rect(46, y + 3, PW - 92, rh - 6, PANEL, rx=12))
-        b.append(text(60, y + 43, label.replace("Forward deployed engineer", "Forward deployed"), 34, FG, SANS, 800))
+        b.append(text(60, y + 43, label.replace("Forward deployed engineer", "Forward deployed"), 32, FG, SANS, 800))
         for j, g in enumerate(gs):
-            fill, edge, ink = GRADE_STYLE[g]
-            cx = x0 + j * cw + cw / 2
-            b += [rect(cx - 46, y + 9, 92, rh - 18, fill, edge, rx=12, sw=4), text(cx, y + 43, g, 34, ink, MONO, 800, "middle")]
+            b += _grade(g, xo if j == 0 else xs + (j - 1) * cw, y + 9, 76, rh - 18, 32, 4)
         y += rh
-    b += notes_p(["move: A ≈ 3 months · B 6–12 months", "C 1–2 years · D hard gate"], y + 56)
+    b += notes_p(["move: A ≈ 3 months · B 6–12 months · C 1–2 years", "D hard gate · – you are here · DevOps = DevOps, SRE, platform"], y + 56)
     return frame_p(titles, subs, "".join(b), y + 220)
 
 
