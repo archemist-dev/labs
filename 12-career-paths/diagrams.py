@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 W, H = 1600, 900
-BG, FG, MUTED, GRAY, LIGHT = "#1b1d21", "#f2efe9", "#8a8f98", "#5c6370", "#9aa1ab"
+BG, FG, MUTED, GRAY, LIGHT = "#1b1d21", "#f2efe9", "#8a8f98", "#6f7785", "#9aa1ab"
 GREEN, RED, AMBER = "#34c77b", "#e5484d", "#d4a017"
 PANEL, GRID = "#24272c", "#2c3036"
 SANS, MONO = "Inter", "JetBrains Mono"
@@ -67,8 +67,11 @@ LOGO = """<g transform="translate(0,-13)"><defs><clipPath id="liquid"><rect x="0
 </g>"""
 
 # Light mode (Javlon 2026-11-23): one color map over the finished SVG, so every diagram matches.
+# Readability pass (Javlon, 2026-12-22): GRAY is #6f7785 (was #5c6370), so gray bars and outlines reach 3:1 on the
+# page; the light green is #178048 (was #1f9d5c), so green numbers reach 4.5:1 on white. No text is drawn in GRAY
+# except the "–" of an empty cell; no text sits on a mid-gray fill in green.
 LIGHT_MAP = {"#1b1d21": "#ffffff", "#f2efe9": "#1b1d21", "#9aa1ab": "#3f444d", "#8a8f98": "#6b717b",
-             "#5c6370": "#868e9c", "#e5484d": "#d1343a", "#34c77b": "#1f9d5c", "#24272c": "#f1efea",
+             "#6f7785": "#7a828f", "#e5484d": "#d1343a", "#34c77b": "#178048", "#24272c": "#f1efea",
              "#2c3036": "#e3e1dc"}
 LIGHT_BORDER = "#e3e1dc"
 
@@ -123,7 +126,7 @@ def lines_chart(series, years, top, x0, x1, y0, y1, label_x, unit_step):
         b.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="{7 if bold else 5}" '
                  f'stroke-linejoin="round" stroke-linecap="round"/>')
         b += [dot(x, sy(v), 9 if bold else 7, color) for x, v in zip(xs, vals)]
-        b += [text(label_x, ey + 9, f"{vals[-1]:.1f}%", 28, color, MONO, 800),
+        b += [text(label_x, ey + 9, f"{vals[-1]:.1f}%", 28, LIGHT if color == GRAY else color, MONO, 800),
               text(label_x + 112, ey + 9, name, 28, FG if bold else LIGHT, SANS, 800)]
     return b
 
@@ -171,7 +174,7 @@ def trend_cell(c, x, y, first):
     if c["mark"] == "new":
         return text(x, y + 26, f"new in ’{c['years'][0][2:]}: {c['shares'][0]:.1f}%", 22, LIGHT, MONO, 700)
     if c["mark"] == "small":
-        return text(x + 82, y + 26, f"{c['counts'][0]} → {c['counts'][-1]}", 22, GRAY, MONO, 700)
+        return text(x + 82, y + 26, f"{c['counts'][0]} → {c['counts'][-1]}", 22, MUTED, MONO, 700)
     color = MARK_COLOR[c["mark"]]
     lead = (spark(c["shares"], x, y + 9, 64, 20, color) if len(c["shares"]) > 2 and c["years"][0] == first
             else text(x + 6, y + 25, f"’{c['years'][0][2:]} →", 18, MUTED, MONO, 400))
@@ -202,7 +205,7 @@ def all_sources(data):
             b.append(trend_cell(r[k], x0 + j * cw, y, first))
         for j, k in enumerate(("germany", "singapore")):
             v = r[k]["share"]
-            b.append(text(tx + 56 + j * 132, y + 26, f"{v:.1f}%", 22, FG if v >= 1 else GRAY, MONO, 800, "middle"))
+            b.append(text(tx + 56 + j * 132, y + 26, f"{v:.1f}%", 22, FG if v >= 1 else MUTED, MONO, 800, "middle"))
     b.append(text(1520, GROW_H - 40, "green, red: last 2 years against the first 2, a quarter or more · gray: under 50 a year",
                   20, MUTED, MONO, 400, "end"))
     return frame("Which roles grew, source by source",
@@ -278,9 +281,9 @@ def regions(data):
             x = x0 + j * cw + 6
             lead = p == top
             fill_op = 0.15 + 0.75 * p / 30
-            b += [rect(x, y + 6, cw - 12, rh - 12, GRAY, GREEN if lead else "none", rx=10, sw=4,
-                       extra=f' fill-opacity="{fill_op:.2f}"'),
-                  text(x + (cw - 12) / 2, y + 42, f"{p:.1f}%", 26, GREEN if lead else FG, MONO, 800, "middle")]
+            b += [rect(x, y + 6, cw - 12, rh - 12, GREEN, rx=10) if lead else
+                  rect(x, y + 6, cw - 12, rh - 12, GRAY, rx=10, extra=f' fill-opacity="{fill_op:.2f}"'),
+                  text(x + (cw - 12) / 2, y + 42, f"{p:.1f}%", 26, BG if lead else FG, MONO, 800, "middle")]
     b.append(text(80, y0 + len(REGION_ROWS) * rh + 40,
                   "green = the region that leads the role" + (f" · {', '.join(left)}: too few jobs" if left else ""),
                   22, MUTED, MONO, 400))
@@ -319,7 +322,9 @@ GRADES = (("Staff / principal", "A", "C", "C", "C"), ("AI engineer", "A", "A", "
 # row is dropped (a trend title to avoid, in the text). Reconsidered the same day: product engineer outlook is B
 # (it grows in one source, HN, and is a US startup title), so the three A rows are the three roles of the title;
 # software architect is C from every start, as staff is (64% and 65% of their postings ask 8+ years).
-GRADE_STYLE = {"A": (GREEN, BG), "B": (LIGHT, BG), "C": (GRAY, FG), "D": (RED, FG)}
+# (fill, outline, ink): the two ends are solid (A green, D red), the middle is an outline (B green, C gray), so the
+# scale reads in order in both modes; a light-gray B pill was louder than the green A, and near black in light mode.
+GRADE_STYLE = {"A": (GREEN, "none", BG), "B": ("none", GREEN, GREEN), "C": ("none", GRAY, LIGHT), "D": (RED, "none", BG)}
 
 
 def where_to_go(data):
@@ -337,9 +342,9 @@ def where_to_go(data):
             b.append(rect(70, y + 2, 1460, rh - 4, PANEL, rx=10))
         b.append(text(90, y + 25, label, 24, FG, SANS, 800))
         for j, g in enumerate(gs):
-            fill, ink = GRADE_STYLE[g]
+            fill, edge, ink = GRADE_STYLE[g]
             cx = x0 + j * cw + cw / 2 + (0 if j == 0 else 40)
-            b += [rect(cx - 30, y + 5, 60, rh - 10, fill, rx=8), text(cx, y + 25, g, 23, ink, MONO, 800, "middle")]
+            b += [rect(cx - 30, y + 5, 60, rh - 10, fill, edge, rx=8, sw=3), text(cx, y + 25, g, 23, ink, MONO, 800, "middle")]
     b.append(text(1520, H - 40, "move: A ≈ 3 months · B 6–12 months · C 1–2 years · D hard gate", 22, MUTED, MONO,
                   400, "end"))
     return frame("Where to go from where you are",
@@ -440,8 +445,8 @@ def sources(data):
     rest = [v["jobs"] for k, v in boards["by_system"].items() if k not in SYSTEM_NAMES]
     feeds = [(name, src["feeds"][k]) for k, name in FEED_NAMES]
     small = src["smaller_feeds"]
-    groups = (("Company job boards", GREEN, (1, .8, .62, .46, .32), top + [(f"{len(rest)} more hiring systems", sum(rest))]),
-              ("Job portals and feeds", LIGHT, (1, .72, .5, .34), feeds + [(f"{small['feeds']} smaller feeds", small["jobs"])]))
+    groups = (("Company job boards", GREEN, (1, .84, .7, .56, .44), top + [(f"{len(rest)} more hiring systems", sum(rest))]),
+              ("Job portals and feeds", LIGHT, (1, .8, .62, .46), feeds + [(f"{small['feeds']} smaller feeds", small["jobs"])]))
     cx, cy, b, a, y = 420, 545, [], 0.0, 300
     for head, color, shades, rows in groups:
         n = sum(v for _, v in rows)
@@ -547,9 +552,8 @@ def posted(data):
         y = y0 + i * rh
         color = GREEN if win else GRAY
         b += [text(80, y + 24, label, 24, FG, SANS, 800),
-              rect(sx(r["pay_low"]), y + 9, sx(r["pay_high"]) - sx(r["pay_low"]), rh - 18, color, rx=6,
-                   extra=' fill-opacity="0.55"'),
-              rect(sx(r["pay_mid"]) - 4, y + 4, 8, rh - 8, color if win else LIGHT, rx=3),
+              rect(sx(r["pay_low"]), y + 9, sx(r["pay_high"]) - sx(r["pay_low"]), rh - 18, color, rx=6),
+              rect(sx(r["pay_mid"]) - 4, y + 3, 8, rh - 6, FG, BG, rx=3, sw=2),
               text(1400, y + 24, f"${r['pay_mid'] / 1000:.0f}k", 24, GREEN if win else FG, MONO, 800, "end"),
               text(1520, y + 24, f"{r['us_with_pay']:,}", 22, MUTED, MONO, 400, "end")]
     b += [text(1400, y0 - 20, "middle", 22, MUTED, MONO, 400, "end"), text(1520, y0 - 20, "posts", 22, MUTED, MONO, 400, "end"),
