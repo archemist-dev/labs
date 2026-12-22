@@ -591,4 +591,6 @@ Cover F draws the land as dots from `ne_110m_land.geojson`: Natural Earth 1:110m
 
 Cover F also fills the rest of Asia and Oceania from the same survey (Javlon, 2026-12-22: no gray countries on the map): Asia $20k (953 answers), Oceania $98k (415). Fewer than 20 tech postings there state a range, so neither has a posted-pay figure; Singapore keeps its own posted figure. Asia is one median for South, East and Southeast Asia together, so it says little about Japan or South Korea on their own. Greenland stays gray: no source has a figure for it.
 
+**Phone versions (added 2026-12-22).** The four dense grids (3 regions, 5 where to go, 9 pay by region, 10 posted pay) also render as `<name> Phone.png`: portrait, 1200 wide, type of 34 px and up, the two wide grids cut into two blocks of columns. On a 390 px phone the wide grids' 26 px numbers come out under 6 px; the phone versions come out at 10 px or more. Same data and colours.
+
 Diagram 9 shows a pay cell with 5 to 19 postings as a cell with a dashed outline and no fill (Javlon, 2026-12-22: no empty cells where there is any data; first drawn as gray numbers, which were hard to read). Those cells are direction only: the UK's forward deployed figure, for one, is the median of 6 postings. The tables above keep the floor of 20.
