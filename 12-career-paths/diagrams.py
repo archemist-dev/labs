@@ -484,12 +484,9 @@ PAY_COLS = (("US", "job boards", "boards", "us"), ("Canada", "job boards", "boar
             ("Singapore", "job portal", "singapore", "singapore"), ("Latin\nAmerica", "Get on Board", "latam", "latam"))
 
 
-def pay(data):
-    """A grid: the median midpoint of the posted yearly pay range, in USD, per role and region. A full cell has
-    20 postings or more (the floor of pay_regions.py); a column needs that many tech postings, a row two full
-cells. A cell with PAY_FEW to 19 postings is a dashed outline with no fill, as direction only. Stronger fill =
-    higher pay, at most 60% so the number keeps 7:1 on it; no green or red, because pay is not a result of the
-    test."""
+def _pay_grid(data):
+    """The pay grid's content: (pay_regions, floor, cell(source, region, role, least=floor) -> USD or None,
+    columns with 20+ tech postings, rows with two full cells or more, the highest full cell)."""
     pr = data["pay_regions"]
     floor, src = pr["floor"], pr["sources"]
 
@@ -500,6 +497,28 @@ cells. A cell with PAY_FEW to 19 postings is a dashed outline with no fill, as d
     cols = [c for c in PAY_COLS if cell(c[2], c[3], "all_tech") is not None]
     rows = [(label, k) for label, k in PAY_ROWS if sum(cell(c[2], c[3], k) is not None for c in cols) >= 2]
     top = max(v for c in cols for _, k in rows if (v := cell(c[2], c[3], k)) is not None)
+    return pr, floor, cell, cols, rows, top
+
+
+def _pay_cell(cell, s, r, k, x, y, w, h, top, size):
+    """One pay cell in the box (x, y, w, h): filled for 20+ postings, a dashed outline for PAY_FEW to 19, a dash under that."""
+    v, base = cell(s, r, k), y + h / 2 + size * 0.36
+    if v is not None:
+        return [rect(x, y, w, h, GRAY, rx=9, extra=f' fill-opacity="{0.16 + 0.44 * v / top:.2f}"'),
+                text(x + w / 2, base, f"${v / 1000:.0f}k", size, FG, MONO, 800, "middle")]
+    few = cell(s, r, k, PAY_FEW)
+    box = [rect(x + 1.5, y + 1.5, w - 3, h - 3, "none", GRAY, rx=8, dash="7 5", sw=2.5)] if few else []  # dashed: thin data
+    return box + [text(x + w / 2, base, f"${few / 1000:.0f}k" if few else "–", size, FG if few else MUTED, MONO,
+                       800 if few else 700, "middle")]
+
+
+def pay(data):
+    """A grid: the median midpoint of the posted yearly pay range, in USD, per role and region. A full cell has
+    20 postings or more (the floor of pay_regions.py); a column needs that many tech postings, a row two full
+    cells. A cell with PAY_FEW to 19 postings is a dashed outline with no fill, as direction only. Stronger fill =
+    higher pay, at most 60% so the number keeps 7:1 on it; no green or red, because pay is not a result of the
+    test."""
+    pr, floor, cell, cols, rows, top = _pay_grid(data)
     x0, y0 = 400, 330
     rh = min(54, (800 - y0) / len(rows))
     cw = (1520 - x0) / len(cols)
@@ -514,16 +533,7 @@ cells. A cell with PAY_FEW to 19 postings is a dashed outline with no fill, as d
         y = y0 + i * rh
         b.append(text(80, y + rh / 2 + 10, label, 27, LIGHT if k == "all_tech" else FG, SANS, 800))
         for j, (_, _, s, r) in enumerate(cols):
-            x, v = x0 + j * cw + 5, cell(s, r, k)
-            if v is None:
-                few = cell(s, r, k, PAY_FEW)
-                if few:
-                    b.append(rect(x + 1.5, y + 5.5, cw - 13, rh - 11, "none", GRAY, rx=8, dash="7 5", sw=2.5))  # dashed: thin data
-                b.append(text(x + (cw - 10) / 2, y + rh / 2 + 9.5, f"${few / 1000:.0f}k" if few else "–", 26,
-                              FG if few else MUTED, MONO, 800 if few else 700, "middle"))
-                continue
-            b += [rect(x, y + 4, cw - 10, rh - 8, GRAY, rx=9, extra=f' fill-opacity="{0.16 + 0.44 * v / top:.2f}"'),
-                  text(x + (cw - 10) / 2, y + rh / 2 + 9.5, f"${v / 1000:.0f}k", 26, FG, MONO, 800, "middle")]
+            b += _pay_cell(cell, s, r, k, x0 + j * cw + 5, y + 4, cw - 10, rh - 8, top, 26)
     b.append(text(1520, H - 40, f"filled = {floor}+ postings with a pay range · dashed = {PAY_FEW} to {floor - 1} · – = under {PAY_FEW}",
                   22, MUTED, MONO, 400, "end"))
     return frame("Posted pay by region and role",
@@ -565,6 +575,128 @@ def posted(data):
           text(1520, H - 40, "bar: low to high end of the range · green: the three roles that grew", 22, MUTED, MONO,
                400, "end")]
     return frame("Posted pay by role, US", "posted yearly pay range · US job posts that state one · Dec 2026", "".join(b))
+
+
+# ---------- phone versions of the four dense grids ----------
+# Portrait, 1200 wide: on a 390 px phone the page shows an image about 350 px wide, so 36 px here is about
+# 10.5 px there (the wide grids' 26 px numbers come out under 6 px). Same data and colours as the wide versions;
+# the two wide grids are cut into two blocks of columns so the numbers can be large.
+PW = 1200
+
+
+def frame_p(titles, subtitles, body, h):
+    """Phone frame. titles and subtitles are lists of lines; returns the svg. Body starts at head_p()'s y."""
+    b = [rect(0, 0, PW, h, BG, rx=0)]
+    b += [text(60, 112 + i * 72, t, 60, weight=800) for i, t in enumerate(titles)]
+    y = 112 + (len(titles) - 1) * 72
+    b.append(rect(60, y + 26, 120, 8, AMBER, rx=4))
+    b += [text(60, y + 86 + i * 38, s, 27, MUTED, MONO, 400) for i, s in enumerate(subtitles)]
+    return (f'<svg viewBox="0 0 {PW} {h:.0f}" width="{PW}" height="{h:.0f}" xmlns="http://www.w3.org/2000/svg">'
+            f'{"".join(b)}{body}<svg x="60" y="{h - 82}" width="48" height="48" viewBox="0 0 512 512">{LOGO}</svg>'
+            f'{text(118, h - 44, "ARCHEMIST", 24, MUTED, MONO, 800, extra=SPACED)}</svg>')
+
+
+def head_p(titles, subtitles):
+    """y where the body of a phone frame starts."""
+    return 112 + (len(titles) - 1) * 72 + 86 + (len(subtitles) - 1) * 38 + 50
+
+
+def notes_p(lines, y):
+    return [text(60, y + i * 36, s, 26, MUTED, MONO, 400) for i, s in enumerate(lines)]
+
+
+def regions_phone(data):
+    """The regions grid in two blocks of four regions; the leading region of a role is solid green, as on the wide one."""
+    jb, floor = data["by_region"]["job_boards"], data["by_region"]["floors"]["ats"]
+    cols = [(name, key) for name, key in REGIONS if jb[key]["jobs"] >= floor]
+    left = [name.replace("\n", " ") for name, key in REGIONS if jb[key]["jobs"] < floor]
+    titles, subs = ["Where you live", "changes the answer"], ["share of hiring companies with an opening", "company job boards · Dec 2026"]
+    share = lambda key, k: pct(jb[key]["paths_companies"][k], jb[key]["companies"])
+    top = {k: max(share(key, k) for _, key in cols) for _, k in REGION_ROWS}
+    x0, cw, rh, y = 460, 170, 78, head_p(titles, subs)
+    b = []
+    for block in (cols[:len(cols) // 2], cols[len(cols) // 2:]):
+        for j, (name, _) in enumerate(block):
+            for n_line, part in enumerate(reversed(name.split("\n"))):
+                b.append(text(x0 + j * cw + cw / 2, y + 62 - n_line * 34, part, 30, FG, SANS, 800, "middle"))
+        y += 84
+        for i, (label, k) in enumerate(REGION_ROWS):
+            b.append(text(60, y + 50, label, 36, FG, SANS, 800))
+            for j, (_, key) in enumerate(block):
+                p, x = share(key, k), x0 + j * cw + 6
+                lead = p == top[k]
+                b += [rect(x, y + 7, cw - 12, rh - 14, GREEN, rx=12) if lead else
+                      rect(x, y + 7, cw - 12, rh - 14, GRAY, rx=12, extra=f' fill-opacity="{0.16 + 0.44 * min(p, 35) / 35:.2f}"'),
+                      text(x + (cw - 12) / 2, y + 52, f"{p:.1f}%", 38, BG if lead else FG, MONO, 800, "middle")]
+            y += rh
+        y += 40
+    b += notes_p(["green = the region that leads the role"] + ([f"{', '.join(left)}: too few jobs"] if left else []), y + 20)
+    return frame_p(titles, subs, "".join(b), y + 190)
+
+
+def where_to_go_phone(data):
+    titles, subs = ["Where to go from where you are"], ["outlook from the job data", "how far the move is from your stack · A best, D worst"]
+    x0, cw, rh, y = 540, 150, 62, head_p(titles, subs)
+    b = [text(x0 + cw / 2, y + 62, "Outlook", 28, FG, SANS, 800, "middle"),
+         text(x0 + 2.5 * cw, y + 22, "the move, from", 24, MUTED, MONO, 400, "middle"),
+         line(x0 + cw + 6, y, x0 + cw + 6, y + 84 + len(GRADES) * rh, GRID, 3)]
+    b += [text(x0 + (j + 1.5) * cw, y + 62, h, 26, LIGHT, MONO, 700, "middle") for j, h in enumerate(("any SWE", "frontend", "backend"))]
+    y += 84
+    for i, (label, *gs) in enumerate(GRADES):
+        if i % 2 == 0:
+            b.append(rect(46, y + 3, PW - 92, rh - 6, PANEL, rx=12))
+        b.append(text(60, y + 43, label.replace("Forward deployed engineer", "Forward deployed"), 34, FG, SANS, 800))
+        for j, g in enumerate(gs):
+            fill, edge, ink = GRADE_STYLE[g]
+            cx = x0 + j * cw + cw / 2
+            b += [rect(cx - 46, y + 9, 92, rh - 18, fill, edge, rx=12, sw=4), text(cx, y + 43, g, 34, ink, MONO, 800, "middle")]
+        y += rh
+    b += notes_p(["move: A ≈ 3 months · B 6–12 months", "C 1–2 years · D hard gate"], y + 56)
+    return frame_p(titles, subs, "".join(b), y + 220)
+
+
+def pay_phone(data):
+    """The pay grid in two blocks of three regions. Filled = 20+ postings, dashed = PAY_FEW to 19, as on the wide one."""
+    pr, floor, cell, cols, rows, top = _pay_grid(data)
+    titles, subs = ["Posted pay by region and role"], ["middle of the posted yearly range, USD", f"job posts · Dec 2026 · ECB rates of {pr['fx']['date']}"]
+    x0, cw, rh, y = 480, 200, 64, head_p(titles, subs)
+    b = []
+    for block in (cols[:len(cols) // 2], cols[len(cols) // 2:]):
+        for j, (name, source, _, _) in enumerate(block):
+            cx = x0 + j * cw + cw / 2
+            b += [text(cx, y + 44, name.replace("\n", " "), 28 if "\n" in name else 30, FG, SANS, 800, "middle"),
+                  text(cx, y + 78, source, 23, MUTED, MONO, 400, "middle")]
+        y += 96
+        for label, k in rows:
+            b.append(text(60, y + 44, label, 35, LIGHT if k == "all_tech" else FG, SANS, 800))
+            for j, (_, _, s, r) in enumerate(block):
+                b += _pay_cell(cell, s, r, k, x0 + j * cw + 6, y + 5, cw - 12, rh - 10, top, 40)
+            y += rh
+        y += 44
+    b += notes_p([f"filled = {floor}+ postings with a pay range", f"dashed = {PAY_FEW} to {floor - 1} · – = under {PAY_FEW}"], y + 20)
+    return frame_p(titles, subs, "".join(b), y + 190)
+
+
+def posted_phone(data):
+    """Posted US pay per role: the range as a bar, the middle as a mark and a number. No posts column on the phone."""
+    d = data["deeper"]["paths"]
+    rows = sorted(((label, d[k], win) for label, k, win in POSTED), key=lambda r: -r[1]["pay_mid"])
+    titles, subs = ["Posted pay by role, US"], ["posted yearly pay range, low to high", "US job posts that state one · Dec 2026"]
+    lo, hi, x0, x1, rh, y = 150_000, 320_000, 470, 970, 62, head_p(titles, subs)
+    sx = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)
+    b = [text(1140, y + 30, "middle", 24, MUTED, MONO, 400, "end")]
+    for v in range(lo, hi + 1, 50_000):
+        b += [line(sx(v), y + 46, sx(v), y + 60 + len(rows) * rh, GRID, 2), text(sx(v), y + 30, f"${v // 1000}k", 24, MUTED, MONO, 400, "middle")]
+    y += 60
+    for label, r, win in rows:
+        color = GREEN if win else GRAY
+        b += [text(60, y + 43, label.replace(" (general)", ""), 34, FG, SANS, 800),
+              rect(sx(r["pay_low"]), y + 19, sx(r["pay_high"]) - sx(r["pay_low"]), rh - 38, color, rx=8),
+              rect(sx(r["pay_mid"]) - 5, y + 10, 10, rh - 20, FG, BG, rx=4, sw=2),
+              text(1140, y + 44, f"${r['pay_mid'] / 1000:.0f}k", 38, GREEN if win else FG, MONO, 800, "end")]
+        y += rh
+    b += notes_p(["bar: low to high end of the range", "green: the three roles that grew"], y + 56)
+    return frame_p(titles, subs, "".join(b), y + 220)
 
 
 # ---------- covers (1920x1080; no Archemist mark, colour only as small cues) ----------
@@ -873,7 +1005,9 @@ BASE = {"Career - 1 Growth": growth, "Career - 2 Hype": hype, "Career - 3 Region
         "Career - 7 Beyond code": beyond, "Career - 8 Sources": sources, "Career - 9 Pay": pay, "Career - 10 Posted pay": posted,
         "Career - 11 All sources": all_sources, "Career - Cover A": cover_a, "Career - Cover B": cover_b, "Career - Cover C": cover_c,
         "Career - Cover D": cover_d, "Career - Cover E": cover_e,
-        "Career - Cover F": cover_map(FG), "Career - Cover F warm": cover_map(WARM)}
+        "Career - Cover F": cover_map(FG), "Career - Cover F warm": cover_map(WARM),
+        "Career - 3 Regions Phone": regions_phone, "Career - 5 Where to go Phone": where_to_go_phone,
+        "Career - 9 Pay Phone": pay_phone, "Career - 10 Posted pay Phone": posted_phone}
 DIAGRAMS = {f"{k}{m}": (light(fn) if m else fn) for k, fn in BASE.items() for m in ("", " Light")}
 SIZES = {f"Career - Cover {c}{m}": (CW, CH, 1)
          for c in ("A", "B", "C", "D", "E", "F", "F warm") for m in ("", " Light")}
@@ -888,7 +1022,8 @@ def render(name, svg, out):
         page.write_text(f'<!doctype html><html><head><meta charset="utf-8">{FONTS}'
                         f'<style>html,body{{margin:0;background:{BG}}}</style></head><body>{svg}</body></html>',
                         encoding="utf-8")
-        w, h, scale = SIZES.get(name, (W, H, 2))
+        w, h = map(int, re.search(r'viewBox="0 0 (\d+) (\d+)"', svg).groups())  # the drawing says its own size
+        scale = SIZES.get(name, (W, H, 2))[2]
         subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", f"--window-size={w},{h}",
                         f"--force-device-scale-factor={scale}", "--virtual-time-budget=8000",
                         f"--screenshot={out / (name + '.png')}", page.as_uri()], check=True, capture_output=True)
