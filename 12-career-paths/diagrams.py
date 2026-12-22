@@ -1147,17 +1147,17 @@ def cover_map(hot):
 WARM = "#f0a23a"  # a heat hue for the warm variants only; not the brand gold, and not used in any in-text diagram
 
 
-BASE = {"Career - 1 Growth": growth, "Career - 2 Hype": hype, "Career - 3 Regions": regions,
-        "Career - 4 Frontend": frontend, "Career - 5 Where to go": where_to_go, "Career - 6 Skills": skills,
-        "Career - 7 Beyond code": beyond, "Career - 8 Sources": sources, "Career - 9 Pay": pay, "Career - 10 Posted pay": posted,
+BASE = {"Career - 2 Growth": growth, "Career - 3 Hype": hype, "Career - 5 Regions": regions,
+        "Career - 4 Frontend": frontend, "Career - 7 Where to go": where_to_go, "Career - 9 Skills": skills,
+        "Career - 10 Beyond code": beyond, "Career - 1 Sources": sources, "Career - 6 Pay": pay, "Career - 8 Posted pay": posted,
         "Career - 11 All sources": all_sources, "Career - Cover A": cover_a, "Career - Cover B": cover_b, "Career - Cover C": cover_c,
         "Career - Cover D": cover_d, "Career - Cover E": cover_e,
         "Career - Cover F": cover_map(FG), "Career - Cover F warm": cover_map(WARM),
-        "Career - 3 Regions Phone": regions_phone, "Career - 5 Where to go Phone": where_to_go_phone,
-        "Career - 9 Pay Phone": pay_phone, "Career - 10 Posted pay Phone": posted_phone,
-        "Career - 1 Growth Phone": growth_phone, "Career - 2 Hype Phone": hype_phone,
-        "Career - 4 Frontend Phone": frontend_phone, "Career - 6 Skills Phone": skills_phone,
-        "Career - 7 Beyond code Phone": beyond_phone, "Career - 8 Sources Phone": sources_phone}
+        "Career - 5 Regions Phone": regions_phone, "Career - 7 Where to go Phone": where_to_go_phone,
+        "Career - 6 Pay Phone": pay_phone, "Career - 8 Posted pay Phone": posted_phone,
+        "Career - 2 Growth Phone": growth_phone, "Career - 3 Hype Phone": hype_phone,
+        "Career - 4 Frontend Phone": frontend_phone, "Career - 9 Skills Phone": skills_phone,
+        "Career - 10 Beyond code Phone": beyond_phone, "Career - 1 Sources Phone": sources_phone}
 DIAGRAMS = {f"{k}{m}": (light(fn) if m else fn) for k, fn in BASE.items() for m in ("", " Light")}
 SIZES = {f"Career - Cover {c}{m}": (CW, CH, 1)
          for c in ("A", "B", "C", "D", "E", "F", "F warm") for m in ("", " Light")}
