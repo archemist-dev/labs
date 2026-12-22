@@ -109,25 +109,27 @@ def spread(ys, gap):
     return out
 
 
-def lines_chart(series, years, top, x0, x1, y0, y1, label_x, unit_step):
+def lines_chart(series, years, top, x0, x1, y0, y1, label_x, unit_step, phone=False):
     """Shares over the years as lines with a dot per year; a start value on the left, the name and end value
-    on the right. series = (name, values, color, bold)."""
+    on the right. series = (name, values, color, bold). phone: the larger type and thicker lines of a phone version."""
+    axis, yr, lab, gap, name_dx, year_dy = (26, 28, 30, 46, 104, 56) if phone else (22, 26, 28, 40, 112, 46)
+    thick, thin, big_dot, small_dot = (9, 7, 11, 9) if phone else (7, 5, 9, 7)
     xs = [x0 + i * (x1 - x0) / (len(years) - 1) for i in range(len(years))]
     sy = lambda v: y0 - v / top * (y0 - y1)
     b = []
     for v in range(0, int(top) + 1, unit_step):
-        b += [line(x0 - 30, sy(v), x1 + 20, sy(v), GRID, 2), text(x0 - 46, sy(v) + 8, f"{v}%", 22, MUTED, MONO, 400, "end")]
-    short = (x1 - x0) / (len(years) - 1) < 90  # too narrow for 2019, 2020, ...: write ’19, ’20
-    for x, yr in zip(xs, years):
-        b.append(text(x, y0 + 46, f"’{yr[2:]}" if short else yr, 26, LIGHT, MONO, 700, "middle"))
-    ends = spread([sy(v[-1]) for _, v, _, _ in series], 40)
+        b += [line(x0 - 30, sy(v), x1 + 20, sy(v), GRID, 2), text(x0 - 46, sy(v) + 8, f"{v}%", axis, MUTED, MONO, 400, "end")]
+    short = phone or (x1 - x0) / (len(years) - 1) < 90  # too narrow for 2019, 2020, ...: write ’19, ’20
+    for x, year in zip(xs, years):
+        b.append(text(x, y0 + year_dy, f"’{year[2:]}" if short else year, yr, LIGHT, MONO, 700, "middle"))
+    ends = spread([sy(v[-1]) for _, v, _, _ in series], gap)
     for (name, vals, color, bold), ey in zip(series, ends):
         pts = " ".join(f"{x:.1f},{sy(v):.1f}" for x, v in zip(xs, vals))
-        b.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="{7 if bold else 5}" '
+        b.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="{thick if bold else thin}" '
                  f'stroke-linejoin="round" stroke-linecap="round"/>')
-        b += [dot(x, sy(v), 9 if bold else 7, color) for x, v in zip(xs, vals)]
-        b += [text(label_x, ey + 9, f"{vals[-1]:.1f}%", 28, LIGHT if color == GRAY else color, MONO, 800),
-              text(label_x + 112, ey + 9, name, 28, FG if bold else LIGHT, SANS, 800)]
+        b += [dot(x, sy(v), big_dot if bold else small_dot, color) for x, v in zip(xs, vals)]
+        b += [text(label_x, ey + 9, f"{vals[-1]:.1f}%", lab, LIGHT if color == GRAY else color, MONO, 800),
+              text(label_x + name_dx, ey + 9, name, lab, FG if bold else LIGHT, SANS, 800)]
     return b
 
 
@@ -501,40 +503,43 @@ def _pay_grid(data):
 
 
 def _pay_cell(cell, s, r, k, x, y, w, h, top, size):
-    """One pay cell in the box (x, y, w, h): filled for 20+ postings, a dashed outline for PAY_FEW to 19, a dash under that."""
-    v, base = cell(s, r, k), y + h / 2 + size * 0.36
+    """One pay cell in the box (x, y, w, h): the number, then a bar as long as the pay (the highest cell of the grid
+    is the full length). 20+ postings: bold number and a bar. PAY_FEW to 19: the number alone, lighter. Under
+    that: a dash. Nothing is drawn behind or around a number (Javlon, 2026-12-22: the filled and dashed cells
+    were hard to read, most of all in light mode)."""
+    nw = 3 * size  # the width of "$238k" in JetBrains Mono
+    v, base, bh = cell(s, r, k), y + h / 2 + size * 0.36, size * 0.46
     if v is not None:
-        return [rect(x, y, w, h, GRAY, rx=9, extra=f' fill-opacity="{0.16 + 0.44 * v / top:.2f}"'),
-                text(x + w / 2, base, f"${v / 1000:.0f}k", size, FG, MONO, 800, "middle")]
+        return [text(x + nw, base, f"${v / 1000:.0f}k", size, FG, MONO, 800, "end"),
+                rect(x + nw + 12, y + h / 2 - bh / 2, (w - nw - 12) * v / top, bh, GRAY, rx=4)]
     few = cell(s, r, k, PAY_FEW)
-    box = [rect(x + 1.5, y + 1.5, w - 3, h - 3, "none", GRAY, rx=8, dash="7 5", sw=2.5)] if few else []  # dashed: thin data
-    return box + [text(x + w / 2, base, f"${few / 1000:.0f}k" if few else "–", size, FG if few else MUTED, MONO,
-                       800 if few else 700, "middle")]
+    return [text(x + nw, base, f"${few / 1000:.0f}k" if few else "–", size, LIGHT if few else MUTED, MONO,
+                 400 if few else 700, "end")]
 
 
 def pay(data):
-    """A grid: the median midpoint of the posted yearly pay range, in USD, per role and region. A full cell has
-    20 postings or more (the floor of pay_regions.py); a column needs that many tech postings, a row two full
-    cells. A cell with PAY_FEW to 19 postings is a dashed outline with no fill, as direction only. Stronger fill =
-    higher pay, at most 60% so the number keeps 7:1 on it; no green or red, because pay is not a result of the
-    test."""
+    """A table: the median midpoint of the posted yearly pay range, in USD, per role and region, each number with
+    a bar of its size next to it. A bold number with a bar has 20 postings or more (the floor of pay_regions.py);
+    a column needs that many tech postings, a row two such cells. A cell with PAY_FEW to 19 postings is a lighter
+    number without a bar, as direction only. The bars are gray: pay is not a result of the test."""
     pr, floor, cell, cols, rows, top = _pay_grid(data)
     x0, y0 = 400, 330
     rh = min(54, (800 - y0) / len(rows))
     cw = (1520 - x0) / len(cols)
     b = []
     for j, (name, source, s, r) in enumerate(cols):
-        cx = x0 + j * cw + cw / 2
-        parts = name.split("\n")
-        for n_line, part in enumerate(reversed(parts)):
-            b.append(text(cx, y0 - 44 - n_line * 28, part, 24, FG, SANS, 800, "middle"))
-        b.append(text(cx, y0 - 16, source, 20, MUTED, MONO, 400, "middle"))
+        x = x0 + j * cw + 14
+        for n_line, part in enumerate(reversed(name.split("\n"))):
+            b.append(text(x, y0 - 44 - n_line * 28, part, 24, FG, SANS, 800))
+        b.append(text(x, y0 - 16, source, 20, MUTED, MONO, 400))
     for i, (label, k) in enumerate(rows):
         y = y0 + i * rh
-        b.append(text(80, y + rh / 2 + 10, label, 27, LIGHT if k == "all_tech" else FG, SANS, 800))
+        if i % 2 == 0:
+            b.append(rect(70, y + 1, 1460, rh - 2, PANEL, rx=10))
+        b.append(text(90, y + rh / 2 + 10, label, 27, LIGHT if k == "all_tech" else FG, SANS, 800))
         for j, (_, _, s, r) in enumerate(cols):
-            b += _pay_cell(cell, s, r, k, x0 + j * cw + 5, y + 4, cw - 10, rh - 8, top, 26)
-    b.append(text(1520, H - 40, f"filled = {floor}+ postings with a pay range · dashed = {PAY_FEW} to {floor - 1} · – = under {PAY_FEW}",
+            b += _pay_cell(cell, s, r, k, x0 + j * cw + 14, y, cw - 28, rh, top, 26)
+    b.append(text(1520, H - 40, f"bar = {floor}+ postings with a pay range · lighter, no bar = {PAY_FEW} to {floor - 1} · – = under {PAY_FEW}",
                   22, MUTED, MONO, 400, "end"))
     return frame("Posted pay by region and role",
                  f"middle of the posted yearly range, USD · job posts · Dec 2026 · ECB rates of {pr['fx']['date']}",
@@ -577,10 +582,11 @@ def posted(data):
     return frame("Posted pay by role, US", "posted yearly pay range · US job posts that state one · Dec 2026", "".join(b))
 
 
-# ---------- phone versions of the four dense grids ----------
+# ---------- phone versions of the ten in-text diagrams ----------
 # Portrait, 1200 wide: on a 390 px phone the page shows an image about 350 px wide, so 36 px here is about
-# 10.5 px there (the wide grids' 26 px numbers come out under 6 px). Same data and colours as the wide versions;
-# the two wide grids are cut into two blocks of columns so the numbers can be large.
+# 10.5 px there (the wide diagrams' 26 px numbers come out under 6 px). Same data and colours as the wide
+# versions; a wide grid is cut into two blocks of columns and a two-panel chart is stacked, so the type can be
+# large. First the four grids (2026-12-22), then the other six (Javlon, the same day).
 PW = 1200
 
 
@@ -656,24 +662,26 @@ def where_to_go_phone(data):
 
 
 def pay_phone(data):
-    """The pay grid in two blocks of three regions. Filled = 20+ postings, dashed = PAY_FEW to 19, as on the wide one."""
+    """The pay table in two blocks of three regions: number, then its bar, as on the wide one."""
     pr, floor, cell, cols, rows, top = _pay_grid(data)
     titles, subs = ["Posted pay by region and role"], ["middle of the posted yearly range, USD", f"job posts · Dec 2026 · ECB rates of {pr['fx']['date']}"]
-    x0, cw, rh, y = 480, 200, 64, head_p(titles, subs)
+    x0, cw, rh, y = 444, 232, 64, head_p(titles, subs)
     b = []
     for block in (cols[:len(cols) // 2], cols[len(cols) // 2:]):
         for j, (name, source, _, _) in enumerate(block):
-            cx = x0 + j * cw + cw / 2
-            b += [text(cx, y + 44, name.replace("\n", " "), 28 if "\n" in name else 30, FG, SANS, 800, "middle"),
-                  text(cx, y + 78, source, 23, MUTED, MONO, 400, "middle")]
+            x = x0 + j * cw + 12
+            b += [text(x, y + 44, name.replace("\n", " "), 28 if "\n" in name else 30, FG, SANS, 800),
+                  text(x, y + 78, source, 23, MUTED, MONO, 400)]
         y += 96
-        for label, k in rows:
+        for i, (label, k) in enumerate(rows):
+            if i % 2 == 0:
+                b.append(rect(46, y + 2, PW - 92, rh - 4, PANEL, rx=12))
             b.append(text(60, y + 44, label, 35, LIGHT if k == "all_tech" else FG, SANS, 800))
             for j, (_, _, s, r) in enumerate(block):
-                b += _pay_cell(cell, s, r, k, x0 + j * cw + 6, y + 5, cw - 12, rh - 10, top, 40)
+                b += _pay_cell(cell, s, r, k, x0 + j * cw + 12, y, cw - 28, rh, top, 40)
             y += rh
         y += 44
-    b += notes_p([f"filled = {floor}+ postings with a pay range", f"dashed = {PAY_FEW} to {floor - 1} · – = under {PAY_FEW}"], y + 20)
+    b += notes_p([f"bar = {floor}+ postings with a pay range", f"lighter, no bar = {PAY_FEW} to {floor - 1} · – = under {PAY_FEW}"], y + 20)
     return frame_p(titles, subs, "".join(b), y + 190)
 
 
@@ -697,6 +705,141 @@ def posted_phone(data):
         y += rh
     b += notes_p(["bar: low to high end of the range", "green: the three roles that grew"], y + 56)
     return frame_p(titles, subs, "".join(b), y + 220)
+
+
+def lines_phone(titles, subs, series, years, top, step, head=None, h=600):
+    """A phone frame's start with one lines chart under it: (parts, y under the year labels)."""
+    y = head_p(titles, subs)
+    b = [text(60, y + 30, head, 26, MUTED, MONO, 400)] if head else []
+    y += 60 if head else 20
+    b += lines_chart(series, years, top, 160, 660, y + h, y, 700, step, phone=True)
+    return b, y + h + 56
+
+
+def growth_phone(data):
+    by = data["counts"]["by_year"]
+    years = sorted(by)
+    series = [(name, [pct(by[y][k], by[y]["posts"]) for y in years], c, bold) for name, k, c, bold in TREND]
+    total = sum(by[y]["posts"] for y in years)
+    titles = ["Three roles grew in job posts"]
+    subs = ["share of posts naming the role", f"HN “Who is hiring?” · {total:,} posts · {years[0]}–{years[-1]}"]
+    b, y = lines_phone(titles, subs, series, years, 21, 3)
+    return frame_p(titles, subs, "".join(b), y + 150)
+
+
+def frontend_phone(data):
+    by = data["counts"]["by_year"]
+    years = sorted(by)
+    series = [(name, [pct(by[y][k], by[y]["posts"]) for y in years], c, bold) for name, k, c, bold in TITLES]
+    titles = ["Frontend fell,", "product engineer rose"]
+    subs = ["share of HN “Who is hiring?” posts", f"naming the title · {years[0]}–{years[-1]}"]
+    b, y = lines_phone(titles, subs, series, years, 18, 3)
+    return frame_p(titles, subs, "".join(b), y + 150)
+
+
+def hype_phone(data):
+    """The openings by title as bars. No "1 in N" column on the phone: the share is the number."""
+    v = data["ats_counts"]["views"]["no_hn"]
+    n = v["companies"]
+    titles, subs = ["The jobs are", "under other titles"], [f"share of {n:,} companies with an opening", "10 job-board systems · Dec 2026"]
+    x0, full, rh, y = 470, 470, 64, head_p(titles, subs)
+    scale = full / max(pct(v["paths_companies"][k], n) for group in HYPE for _, k, *_ in group[1:])
+    b = []
+    for group in HYPE:
+        b.append(text(60, y + 34, group[0][0].upper(), 24, MUTED, MONO, 700, extra=' letter-spacing="3"'))
+        y += 52
+        for label, k, color in group[1:]:
+            p = pct(v["paths_companies"][k], n)
+            w = max(p * scale, 8)
+            b += [text(60, y + 44, label.replace("Forward deployed engineer", "Forward deployed"), 34, FG, SANS, 800),
+                  rect(x0, y + 15, w, rh - 30, color, rx=8),
+                  text(x0 + w + 16, y + 45, f"{p:.1f}%", 36, color if color != GRAY else FG, MONO, 800)]
+            y += rh
+        y += 36
+    return frame_p(titles, subs, "".join(b), y + 120)
+
+
+def skills_phone(data):
+    """The two panels of the skills chart, one under the other: the skills over the years, then AI coding tools by role."""
+    tr, pp = data["skills"]["hn_trend"], data["skills"]["per_path"]
+    years = sorted(tr)
+    series = [(name, [pct(tr[y][k], tr[y]["posts"]) for y in years], c, bold) for name, k, c, bold in SKILLS]
+    titles, subs = ["What job posts", "started asking for"], ["the skills on top of the role", f"{years[0]}–{years[-1]} and Dec 2026"]
+    b, y = lines_phone(titles, subs, series, years, 12, 3, "HN “Who is hiring?” posts naming it", 460)
+    y += 50
+    b += [line(60, y, PW - 60, y, GRID, 3), text(60, y + 62, "job posts asking for AI coding tools", 26, MUTED, MONO, 400),
+          text(60, y + 98, "today, by role", 26, MUTED, MONO, 400)]
+    y += 126
+    x0, rh = 470, 62
+    share = {k: pct(pp[k]["ai_coding_tools"], pp[k]["jobs"]) for _, k in SKILL_PATHS}
+    scale = 540 / max(share.values())
+    for label, k in sorted(SKILL_PATHS, key=lambda r: -share[r[1]]):  # highest first
+        w = share[k] * scale
+        b += [text(60, y + 43, label, 34, FG, SANS, 800), rect(x0, y + 15, w, rh - 30, GREEN, rx=8),
+              text(x0 + w + 16, y + 44, f"{share[k]:.0f}%", 36, FG, MONO, 800)]
+        y += rh
+    return frame_p(titles, subs, "".join(b), y + 150)
+
+
+def beyond_phone(data):
+    """The two skills as two bar panels, one under the other; same roles, order, colours and dashed average."""
+    pp = data["skills"]["per_path"]
+    titles, subs = ["Product sense and trade-offs"], ["share of each role's job descriptions", "naming the skill · Dec 2026"]
+    x0, rh, scale, y = 470, 58, 11.0, head_p(titles, subs)
+    b = []
+    for head, plain, s in BEYOND:
+        base = pct(pp["all_tech"][s], pp["all_tech"]["jobs"])
+        b += [text(60, y + 44, head, 38, FG, SANS, 800), text(60, y + 84, plain, 26, MUTED, MONO, 400)]
+        y += 110
+        top_y = y
+        for i, (label, k) in enumerate(BEYOND_PATHS):
+            v = pct(pp[k][s], pp[k]["jobs"])
+            win = k != "all_tech" and v >= 10 and v >= 1.5 * base
+            end, avg_x = x0 + v * scale, x0 + base * scale
+            lx = avg_x + 16 if end < avg_x < end + 100 else end + 16  # keep the number clear of the dashed line
+            if i % 2 == 0:
+                b.append(rect(46, y + 2, PW - 92, rh - 4, PANEL, rx=12))
+            b += [text(60, y + 41, label, 34, LIGHT if k == "all_tech" else FG, SANS, 800),
+                  rect(x0, y + 14, v * scale, rh - 28, GREEN if win else GRAY, rx=7),
+                  text(lx, y + 42, f"{v:.0f}%", 36, FG if win else LIGHT, MONO, 800)]
+            y += rh
+        b.append(line(x0 + base * scale, top_y - 4, x0 + base * scale, y, LIGHT, 3, "4 10"))
+        y += 50
+    b += notes_p(["green: named 1.5x as often as in all tech jobs", "dashed: all tech jobs"], y + 10)
+    return frame_p(titles, subs, "".join(b), y + 180)
+
+
+def sources_phone(data):
+    """The sources ring on top, its slices as two lists under it."""
+    src = data["sources"]
+    total, boards = src["total"], src["company_boards"]
+    top = [(SYSTEM_NAMES[k], v["jobs"]) for k, v in boards["by_system"].items() if k in SYSTEM_NAMES]
+    rest = [v["jobs"] for k, v in boards["by_system"].items() if k not in SYSTEM_NAMES]
+    feeds = [(name, src["feeds"][k]) for k, name in FEED_NAMES]
+    small = src["smaller_feeds"]
+    groups = (("Company job boards", GREEN, (1, .84, .7, .56, .44), top + [(f"{len(rest)} more hiring systems", sum(rest))]),
+              ("Job portals and feeds", LIGHT, (1, .8, .62, .46), feeds + [(f"{small['feeds']} smaller feeds", small["jobs"])]))
+    titles, subs = ["Where the open jobs come from"], ["open job postings read, by source", "December 2026"]
+    y = head_p(titles, subs)
+    cx, cy, a, rows_b, ring = PW / 2, y + 330, 0.0, [], []
+    y += 740
+    for head, color, shades, rows in groups:
+        n = sum(v for _, v in rows)
+        rows_b += [text(60, y, head, 36, FG, SANS, 800), text(940, y, f"{n:,}", 34, FG, MONO, 800, "end"),
+                   text(1140, y, f"{pct(n, total):.0f}%", 34, FG, MONO, 800, "end")]
+        y += 62
+        for (name, v), shade in zip(rows, shades):
+            a1 = a + 360 * v / total
+            ring.append(wedge(cx, cy, 320, 185, a, a1, color, shade))
+            rows_b += [f'<rect x="60" y="{y - 27}" width="30" height="30" rx="6" fill="{color}" fill-opacity="{shade}"/>',
+                       text(108, y, name, 32, LIGHT, SANS, 700), text(940, y, f"{v:,}", 32, LIGHT, MONO, 700, "end"),
+                       text(1140, y, f"{pct(v, total):.0f}%", 32, LIGHT, MONO, 700, "end")]
+            a, y = a1, y + 56
+        y += 34
+    ring += [text(cx, cy + 8, f"{total:,}", 60, FG, MONO, 800, "middle"),
+             text(cx, cy + 56, "open job posts", 28, MUTED, MONO, 400, "middle")]
+    b = ring + rows_b + notes_p(["every posting read, before the tech-title filter"], y + 10)
+    return frame_p(titles, subs, "".join(b), y + 150)
 
 
 # ---------- covers (1920x1080; no Archemist mark, colour only as small cues) ----------
@@ -1007,7 +1150,10 @@ BASE = {"Career - 1 Growth": growth, "Career - 2 Hype": hype, "Career - 3 Region
         "Career - Cover D": cover_d, "Career - Cover E": cover_e,
         "Career - Cover F": cover_map(FG), "Career - Cover F warm": cover_map(WARM),
         "Career - 3 Regions Phone": regions_phone, "Career - 5 Where to go Phone": where_to_go_phone,
-        "Career - 9 Pay Phone": pay_phone, "Career - 10 Posted pay Phone": posted_phone}
+        "Career - 9 Pay Phone": pay_phone, "Career - 10 Posted pay Phone": posted_phone,
+        "Career - 1 Growth Phone": growth_phone, "Career - 2 Hype Phone": hype_phone,
+        "Career - 4 Frontend Phone": frontend_phone, "Career - 6 Skills Phone": skills_phone,
+        "Career - 7 Beyond code Phone": beyond_phone, "Career - 8 Sources Phone": sources_phone}
 DIAGRAMS = {f"{k}{m}": (light(fn) if m else fn) for k, fn in BASE.items() for m in ("", " Light")}
 SIZES = {f"Career - Cover {c}{m}": (CW, CH, 1)
          for c in ("A", "B", "C", "D", "E", "F", "F warm") for m in ("", " Light")}
