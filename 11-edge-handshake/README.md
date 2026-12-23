@@ -9,6 +9,7 @@ Reference run: 2026-12-14, results below. Raw logs and summaries: [raw/](raw/).
 - `run-on-vm.sh`: sets up the server (Let's Encrypt certificate, port 443) or runs the client twice.
 - `app.py`, `traffic.py`, `run-502.sh`: the 502 test (below). `requirements.txt` pins uvicorn, its only dependency.
 - `h3_client.py`: the same request over HTTP/3 (aioquic): new, resumed (0-RTT where the edge accepts it) and reused connections.
+- `video_data.py`: writes the Short's numbers from `raw/` and asserts that they match the results below.
 - `cloudformation/`: `server.yaml` (the server, a CloudFront distribution, a load balancer) and `client.yaml` (one client). Both were deployed for the reference run.
 
 ## Test 1: the edge

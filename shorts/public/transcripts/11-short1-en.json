@@ -1,0 +1,640 @@
+{
+ "segments": [
+  {
+   "text": " This server answers in 5 milliseconds. A user in Sydney, on a new connection, waits 790.",
+   "start": 0.0,
+   "end": 6.9,
+   "words": [
+    {
+     "word": " This",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "word": " server",
+     "start": 0.32,
+     "end": 0.62
+    },
+    {
+     "word": " answers",
+     "start": 0.62,
+     "end": 1.08
+    },
+    {
+     "word": " in",
+     "start": 1.08,
+     "end": 1.36
+    },
+    {
+     "word": " 5",
+     "start": 1.36,
+     "end": 1.8
+    },
+    {
+     "word": " milliseconds.",
+     "start": 1.8,
+     "end": 2.34
+    },
+    {
+     "word": " A",
+     "start": 3.06,
+     "end": 3.18
+    },
+    {
+     "word": " user",
+     "start": 3.18,
+     "end": 3.36
+    },
+    {
+     "word": " in",
+     "start": 3.36,
+     "end": 3.68
+    },
+    {
+     "word": " Sydney,",
+     "start": 3.68,
+     "end": 4.02
+    },
+    {
+     "word": " on",
+     "start": 4.2,
+     "end": 4.42
+    },
+    {
+     "word": " a",
+     "start": 4.42,
+     "end": 4.54
+    },
+    {
+     "word": " new",
+     "start": 4.54,
+     "end": 4.74
+    },
+    {
+     "word": " connection,",
+     "start": 4.74,
+     "end": 5.24
+    },
+    {
+     "word": " waits",
+     "start": 5.5,
+     "end": 5.74
+    },
+    {
+     "word": " 790.",
+     "start": 5.74,
+     "end": 6.9
+    }
+   ]
+  },
+  {
+   "text": " The server is in Frankfurt. A new HTTPS connection needs three trips across the planet.",
+   "start": 7.94,
+   "end": 13.58,
+   "words": [
+    {
+     "word": " The",
+     "start": 7.94,
+     "end": 8.36
+    },
+    {
+     "word": " server",
+     "start": 8.36,
+     "end": 8.66
+    },
+    {
+     "word": " is",
+     "start": 8.66,
+     "end": 8.92
+    },
+    {
+     "word": " in",
+     "start": 8.92,
+     "end": 9.2
+    },
+    {
+     "word": " Frankfurt.",
+     "start": 9.2,
+     "end": 9.5
+    },
+    {
+     "word": " A",
+     "start": 10.06,
+     "end": 10.18
+    },
+    {
+     "word": " new",
+     "start": 10.18,
+     "end": 10.38
+    },
+    {
+     "word": " HTTPS",
+     "start": 10.38,
+     "end": 10.94
+    },
+    {
+     "word": " connection",
+     "start": 10.94,
+     "end": 11.62
+    },
+    {
+     "word": " needs",
+     "start": 11.62,
+     "end": 12.0
+    },
+    {
+     "word": " three",
+     "start": 12.0,
+     "end": 12.38
+    },
+    {
+     "word": " trips",
+     "start": 12.38,
+     "end": 12.72
+    },
+    {
+     "word": " across",
+     "start": 12.72,
+     "end": 13.04
+    },
+    {
+     "word": " the",
+     "start": 13.04,
+     "end": 13.24
+    },
+    {
+     "word": " planet.",
+     "start": 13.24,
+     "end": 13.58
+    }
+   ]
+  },
+  {
+   "text": " One to connect, one for encryption, one for the request. About 260 milliseconds each.",
+   "start": 14.02,
+   "end": 19.64,
+   "words": [
+    {
+     "word": " One",
+     "start": 14.02,
+     "end": 14.16
+    },
+    {
+     "word": " to",
+     "start": 14.16,
+     "end": 14.34
+    },
+    {
+     "word": " connect,",
+     "start": 14.34,
+     "end": 14.68
+    },
+    {
+     "word": " one",
+     "start": 15.02,
+     "end": 15.14
+    },
+    {
+     "word": " for",
+     "start": 15.14,
+     "end": 15.32
+    },
+    {
+     "word": " encryption,",
+     "start": 15.32,
+     "end": 15.74
+    },
+    {
+     "word": " one",
+     "start": 16.16,
+     "end": 16.26
+    },
+    {
+     "word": " for",
+     "start": 16.26,
+     "end": 16.46
+    },
+    {
+     "word": " the",
+     "start": 16.46,
+     "end": 16.58
+    },
+    {
+     "word": " request.",
+     "start": 16.58,
+     "end": 16.92
+    },
+    {
+     "word": " About",
+     "start": 17.5,
+     "end": 17.76
+    },
+    {
+     "word": " 260",
+     "start": 17.76,
+     "end": 18.66
+    },
+    {
+     "word": " milliseconds",
+     "start": 18.66,
+     "end": 19.14
+    },
+    {
+     "word": " each.",
+     "start": 19.14,
+     "end": 19.64
+    }
+   ]
+  },
+  {
+   "text": " The fix is an edge, a server near the user. The first two trips end there,",
+   "start": 20.5,
+   "end": 25.24,
+   "words": [
+    {
+     "word": " The",
+     "start": 20.5,
+     "end": 20.68
+    },
+    {
+     "word": " fix",
+     "start": 20.68,
+     "end": 20.92
+    },
+    {
+     "word": " is",
+     "start": 20.92,
+     "end": 21.18
+    },
+    {
+     "word": " an",
+     "start": 21.18,
+     "end": 21.44
+    },
+    {
+     "word": " edge,",
+     "start": 21.44,
+     "end": 21.7
+    },
+    {
+     "word": " a",
+     "start": 22.02,
+     "end": 22.22
+    },
+    {
+     "word": " server",
+     "start": 22.22,
+     "end": 22.5
+    },
+    {
+     "word": " near",
+     "start": 22.5,
+     "end": 22.82
+    },
+    {
+     "word": " the",
+     "start": 22.82,
+     "end": 23.04
+    },
+    {
+     "word": " user.",
+     "start": 23.04,
+     "end": 23.34
+    },
+    {
+     "word": " The",
+     "start": 23.76,
+     "end": 23.92
+    },
+    {
+     "word": " first",
+     "start": 23.92,
+     "end": 24.14
+    },
+    {
+     "word": " two",
+     "start": 24.14,
+     "end": 24.34
+    },
+    {
+     "word": " trips",
+     "start": 24.34,
+     "end": 24.6
+    },
+    {
+     "word": " end",
+     "start": 24.6,
+     "end": 24.86
+    },
+    {
+     "word": " there,",
+     "start": 24.86,
+     "end": 25.24
+    }
+   ]
+  },
+  {
+   "text": " and the edge keeps its connection to Frankfurt open, through CloudFront, 260.",
+   "start": 25.38,
+   "end": 29.7,
+   "words": [
+    {
+     "word": " and",
+     "start": 25.38,
+     "end": 25.54
+    },
+    {
+     "word": " the",
+     "start": 25.54,
+     "end": 25.74
+    },
+    {
+     "word": " edge",
+     "start": 25.74,
+     "end": 25.92
+    },
+    {
+     "word": " keeps",
+     "start": 25.92,
+     "end": 26.24
+    },
+    {
+     "word": " its",
+     "start": 26.24,
+     "end": 26.42
+    },
+    {
+     "word": " connection",
+     "start": 26.42,
+     "end": 26.74
+    },
+    {
+     "word": " to",
+     "start": 26.74,
+     "end": 26.96
+    },
+    {
+     "word": " Frankfurt",
+     "start": 26.96,
+     "end": 27.3
+    },
+    {
+     "word": " open,",
+     "start": 27.3,
+     "end": 27.74
+    },
+    {
+     "word": " through",
+     "start": 28.06,
+     "end": 28.26
+    },
+    {
+     "word": " CloudFront,",
+     "start": 28.26,
+     "end": 28.8
+    },
+    {
+     "word": " 260.",
+     "start": 29.16,
+     "end": 29.7
+    }
+   ]
+  },
+  {
+   "text": " Then I sent one request every 10 seconds, 760. By default, CloudFront closes an",
+   "start": 31.76,
+   "end": 39.06,
+   "words": [
+    {
+     "word": " Then",
+     "start": 31.76,
+     "end": 32.44
+    },
+    {
+     "word": " I",
+     "start": 32.44,
+     "end": 32.58
+    },
+    {
+     "word": " sent",
+     "start": 32.58,
+     "end": 32.78
+    },
+    {
+     "word": " one",
+     "start": 32.78,
+     "end": 33.06
+    },
+    {
+     "word": " request",
+     "start": 33.06,
+     "end": 33.46
+    },
+    {
+     "word": " every",
+     "start": 33.46,
+     "end": 33.82
+    },
+    {
+     "word": " 10",
+     "start": 33.82,
+     "end": 34.14
+    },
+    {
+     "word": " seconds,",
+     "start": 34.14,
+     "end": 34.68
+    },
+    {
+     "word": " 760.",
+     "start": 35.24,
+     "end": 35.88
+    },
+    {
+     "word": " By",
+     "start": 36.78,
+     "end": 36.94
+    },
+    {
+     "word": " default,",
+     "start": 36.94,
+     "end": 37.5
+    },
+    {
+     "word": " CloudFront",
+     "start": 37.96,
+     "end": 38.26
+    },
+    {
+     "word": " closes",
+     "start": 38.26,
+     "end": 38.8
+    },
+    {
+     "word": " an",
+     "start": 38.8,
+     "end": 39.06
+    }
+   ]
+  },
+  {
+   "text": " idle connection after 5 seconds, so the edge makes the three long trips itself.",
+   "start": 39.06,
+   "end": 43.66,
+   "words": [
+    {
+     "word": " idle",
+     "start": 39.06,
+     "end": 39.2
+    },
+    {
+     "word": " connection",
+     "start": 39.2,
+     "end": 39.64
+    },
+    {
+     "word": " after",
+     "start": 39.64,
+     "end": 39.98
+    },
+    {
+     "word": " 5",
+     "start": 39.98,
+     "end": 40.36
+    },
+    {
+     "word": " seconds,",
+     "start": 40.36,
+     "end": 40.86
+    },
+    {
+     "word": " so",
+     "start": 41.22,
+     "end": 41.32
+    },
+    {
+     "word": " the",
+     "start": 41.32,
+     "end": 41.52
+    },
+    {
+     "word": " edge",
+     "start": 41.52,
+     "end": 41.76
+    },
+    {
+     "word": " makes",
+     "start": 41.76,
+     "end": 42.06
+    },
+    {
+     "word": " the",
+     "start": 42.06,
+     "end": 42.26
+    },
+    {
+     "word": " three",
+     "start": 42.26,
+     "end": 42.52
+    },
+    {
+     "word": " long",
+     "start": 42.52,
+     "end": 42.74
+    },
+    {
+     "word": " trips",
+     "start": 42.74,
+     "end": 43.08
+    },
+    {
+     "word": " itself.",
+     "start": 43.08,
+     "end": 43.66
+    }
+   ]
+  },
+  {
+   "text": " Set that timeout to 60 seconds, 273. Follow for one tested architecture decision a week.",
+   "start": 44.64,
+   "end": 52.82,
+   "words": [
+    {
+     "word": " Set",
+     "start": 44.64,
+     "end": 44.8
+    },
+    {
+     "word": " that",
+     "start": 44.8,
+     "end": 44.98
+    },
+    {
+     "word": " timeout",
+     "start": 44.98,
+     "end": 45.32
+    },
+    {
+     "word": " to",
+     "start": 45.32,
+     "end": 45.6
+    },
+    {
+     "word": " 60",
+     "start": 45.6,
+     "end": 46.02
+    },
+    {
+     "word": " seconds,",
+     "start": 46.02,
+     "end": 46.52
+    },
+    {
+     "word": " 273.",
+     "start": 46.94,
+     "end": 47.94
+    },
+    {
+     "word": " Follow",
+     "start": 49.98,
+     "end": 50.28
+    },
+    {
+     "word": " for",
+     "start": 50.28,
+     "end": 50.56
+    },
+    {
+     "word": " one",
+     "start": 50.56,
+     "end": 50.84
+    },
+    {
+     "word": " tested",
+     "start": 50.84,
+     "end": 51.22
+    },
+    {
+     "word": " architecture",
+     "start": 51.22,
+     "end": 51.78
+    },
+    {
+     "word": " decision",
+     "start": 51.78,
+     "end": 52.24
+    },
+    {
+     "word": " a",
+     "start": 52.24,
+     "end": 52.56
+    },
+    {
+     "word": " week.",
+     "start": 52.56,
+     "end": 52.82
+    }
+   ]
+  }
+ ]
+}
