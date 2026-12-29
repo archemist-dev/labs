@@ -24,3 +24,12 @@ CREATE TABLE order_events (
 );
 CREATE INDEX ON order_events (order_id);
 CREATE INDEX ON order_events (note);
+
+-- 10,000 orders on their way. The courier's "delivered" is one update; the customer's app polls the status.
+CREATE TABLE order_tracking (
+  order_id   integer PRIMARY KEY,
+  status     text    NOT NULL CHECK (status IN ('PLACED','PAID','COOKING','ON_THE_WAY','DELIVERED')),
+  version    integer NOT NULL DEFAULT 0,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+INSERT INTO order_tracking (order_id, status) SELECT g, 'ON_THE_WAY' FROM generate_series(1, 10000) AS g;
