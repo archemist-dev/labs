@@ -23,7 +23,19 @@ free -h | head -2
 python3 --version
 echo "image: $(sudo docker image inspect --format '{{index .RepoDigests 0}}' "$PG_IMAGE")"
 
+if [ "${1:-all}" = "settings" ]; then
+  # The long-query condition again, with each of the two replica settings that change it, next to the defaults.
+  for run in 1 2; do
+    echo "== defaults, run $run"
+    sudo env "PATH=$PATH" OUT="summary-report-defaults-run$run.json" .venv/bin/python replication_lag_test.py report replica,any_replica
+    echo "== hot_standby_feedback=on, run $run"
+    sudo env "PATH=$PATH" HOT_STANDBY_FEEDBACK=on OUT="summary-report-feedback-run$run.json" .venv/bin/python replication_lag_test.py report replica,any_replica
+    echo "== max_standby_streaming_delay=5s, run $run"
+    sudo env "PATH=$PATH" MAX_STANDBY_STREAMING_DELAY=5s OUT="summary-report-delay5s-run$run.json" .venv/bin/python replication_lag_test.py report replica,any_replica
+  done
+  exit 0
+fi
 for run in 1 2; do
   echo "== run $run"
-  sudo -E env "PATH=$PATH" OUT="summary-run$run.json" .venv/bin/python replication_lag_test.py all
+  sudo env "PATH=$PATH" OUT="summary-run$run.json" .venv/bin/python replication_lag_test.py all
 done

@@ -33,6 +33,7 @@ import asyncio
 import json
 import os
 import random
+import re
 import secrets
 import statistics
 import subprocess
@@ -61,6 +62,11 @@ BATCH_WRITERS = int(E("BATCH_WRITERS", "4"))
 BATCH_ROWS = int(E("BATCH_ROWS", "20000"))    # rows per batch transaction
 REPLICA_READERS = int(E("REPLICA_READERS", "3"))  # connections per replica running a heavy read
 REPORT_START_S = 2
+# The two replica settings that decide what happens when a long query meets replay. Defaults are PostgreSQL's.
+FEEDBACK = E("HOT_STANDBY_FEEDBACK", "off")
+STANDBY_DELAY = E("MAX_STANDBY_STREAMING_DELAY", "30s")
+if FEEDBACK not in ("on", "off") or not re.fullmatch(r"\d+(ms|s|min)", STANDBY_DELAY):
+    sys.exit("HOT_STANDBY_FEEDBACK is on or off; MAX_STANDBY_STREAMING_DELAY is a number with ms, s or min")
 OUT = E("OUT", "summary.json")
 
 CONDITIONS = ["quiet", "busy", "report"]
@@ -121,7 +127,8 @@ def setup():
     for name, port in zip(REPLICAS, REPLICA_PORTS):
         sh("docker", "run", "-d", "--name", name, "--network", NET, "--cpus", PG_CPUS, "--user", "postgres",
            "-p", f"127.0.0.1:{port}:5432", "-e", "PGPASSWORD", PG_IMAGE, "sh", "-c",
-           f'pg_basebackup -h {PRIMARY} -U postgres -D "$PGDATA" -R -X stream && exec postgres')
+           f'pg_basebackup -h {PRIMARY} -U postgres -D "$PGDATA" -R -X stream && exec postgres '
+           f'-c hot_standby_feedback={FEEDBACK} -c max_standby_streaming_delay={STANDBY_DELAY}')
     for name in REPLICAS:
         wait_sql(name)
         if psql(name, "SELECT pg_is_in_recovery()") != "t":
@@ -332,6 +339,8 @@ async def run_one(condition, strategy, primary, replicas):
         side.append(asyncio.create_task(vacuumer(stop)))
         report_task = asyncio.create_task(report(outcome))
     await asyncio.sleep(1)
+    size_sql = "SELECT pg_table_size('guest_address') + pg_table_size('order_tracking')"
+    size_before = await one(primary, size_sql)
     for x in lags:  # samples from before the heartbeat started ticking
         x.clear()
 
@@ -342,6 +351,8 @@ async def run_one(condition, strategy, primary, replicas):
                 else track_session(i, strategy, primary, replicas, results))
         tasks.append(asyncio.create_task(coro))
     await asyncio.gather(*tasks)
+    # Before the side jobs stop: what the updated tables weigh on the primary once the sessions are done.
+    grown_kb = round((await one(primary, size_sql) - size_before) / 1024)
     stop.set()
     if report_task and not report_task.done():
         report_task.cancel()
@@ -363,6 +374,7 @@ async def run_one(condition, strategy, primary, replicas):
         "save_p50_ms": quantile(saves, 0.5), "save_p95_ms": quantile(saves, 0.95),
         "lag_p50_s": [round(statistics.median(x), 3) for x in lags],
         "lag_max_s": [round(max(x), 2) for x in lags],
+        "primary_tables_grew_kb": grown_kb,
         **outcome,
     }
     if kind == "save":
@@ -376,7 +388,7 @@ async def run_one(condition, strategy, primary, replicas):
         detail = f"went backwards {out['backwards_session_pct']}% of orders"
     print(f"   {condition:<7} {strategy:<13} stale reads {out['stale_read_pct']:>6}%  {detail}  primary reads {out['primary_read_pct']}%"
           f"  save p50/p95 {out['save_p50_ms']}/{out['save_p95_ms']} ms  save timeouts {out['save_timeouts']}"
-          f"  lag max {out['lag_max_s']} s" + (f"  report: {outcome['report']}" if "report" in outcome else ""), flush=True)
+          f"  lag max {out['lag_max_s']} s  tables +{grown_kb} kB" + (f"  report: {outcome['report']}" if "report" in outcome else ""), flush=True)
     return out
 
 
@@ -386,7 +398,8 @@ async def run(conditions, strategies):
     summary = {
         "config": {"pg_cpus_each": float(PG_CPUS), "replicas": len(REPLICAS), "rate": RATE, "duration_s": DURATION,
                    "delays_s": DELAYS, "polls_s": POLLS, "pin_s": PIN_S, "timeout_s": TIMEOUT_S,
-                   "batch_writers": BATCH_WRITERS, "batch_rows": BATCH_ROWS, "replica_readers_each": REPLICA_READERS},
+                   "batch_writers": BATCH_WRITERS, "batch_rows": BATCH_ROWS, "replica_readers_each": REPLICA_READERS,
+                   "hot_standby_feedback": FEEDBACK, "max_standby_streaming_delay": STANDBY_DELAY},
         "postgres": psql(PRIMARY, "SHOW server_version"),
         "replica_settings": {k: psql(REPLICAS[0], f"SHOW {k}") for k in
                              ("max_standby_streaming_delay", "hot_standby_feedback", "synchronous_commit")},

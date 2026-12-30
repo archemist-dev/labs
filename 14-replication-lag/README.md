@@ -35,6 +35,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python replication_lag_test.py all                  # 3 conditions x 7 strategies, about 18 minutes
 .venv/bin/python replication_lag_test.py report replica,lsn   # one condition, two strategies
 DURATION=10 .venv/bin/python replication_lag_test.py quiet,busy   # quick look
+HOT_STANDBY_FEEDBACK=on .venv/bin/python replication_lag_test.py report replica,any_replica   # a replica setting changed
 ```
 
 Needs Docker and Python 3.12+. The three databases run in containers with ports bound to 127.0.0.1 and a throwaway password generated per run, read from the environment by Docker and by libpq. The sessions run on the host.
@@ -46,7 +47,7 @@ Needs Docker and Python 3.12+. The three databases run in containers with ports 
 - How long a save takes (p50, p95) and how many saves got no answer in 5 s.
 - How far behind each replica is: the primary stamps one row every 10 ms, and each replica's copy of it is read every 100 ms.
 - For `track`: the share of orders that went backwards, and stale polls.
-- In `report`: when the replica cancelled the long query.
+- In `report`: when the replica cancelled the long query, and how much the two updated tables grew on the primary during the run.
 
 The run fails if `lsn` or `remote_apply` ever serves a stale read, or if `sticky` or `token` ever goes backwards.
 
@@ -57,7 +58,8 @@ The run fails if `lsn` or `remote_apply` ever serves a stale read, or if `sticky
 - `pin` and `token` keep their mark in the test's memory; a real app needs it in the session, a cookie or the client.
 - The long query is a snapshot held with `pg_sleep`, standing in for a report that takes that long. Vacuum is run every second by the test in place of autovacuum.
 - A save that times out under `remote_apply` is still committed on the primary; the client just never heard back.
-- Not tested: managed replicas (Aurora and others), MySQL, a proxy that routes reads, `hot_standby_feedback = on`.
+- The two replica settings that change the long-query conflict, `hot_standby_feedback` and `max_standby_streaming_delay`, can be set from the environment (`./run-on-vm.sh settings` runs both next to the defaults). Their reference run is pending.
+- Not tested: managed replicas (Aurora and others), MySQL, a proxy that routes reads.
 
 ## Results (2026-12-30)
 
