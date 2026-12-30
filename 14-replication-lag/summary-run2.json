@@ -1,0 +1,534 @@
+{
+ "config": {
+  "pg_cpus_each": 0.5,
+  "replicas": 2,
+  "rate": 50,
+  "duration_s": 45,
+  "delays_s": [
+   0.0,
+   0.1,
+   1.0,
+   5.0
+  ],
+  "polls_s": [
+   0.2,
+   0.7,
+   1.2,
+   1.7,
+   2.2
+  ],
+  "pin_s": 2.0,
+  "timeout_s": 5.0,
+  "batch_writers": 4,
+  "batch_rows": 20000,
+  "replica_readers_each": 3
+ },
+ "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+ "replica_settings": {
+  "max_standby_streaming_delay": "30s",
+  "hot_standby_feedback": "off",
+  "synchronous_commit": "on"
+ },
+ "runs": {
+  "quiet": {
+   "replica": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 22.04,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.1,
+    "save_p95_ms": 3.45,
+    "lag_p50_s": [
+     0.009,
+     0.009
+    ],
+    "lag_max_s": [
+     0.04,
+     0.03
+    ],
+    "stale_pct_by_delay": {
+     "0.0": 88.1,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "pin": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 75.02,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.21,
+    "save_p95_ms": 4.71,
+    "lag_p50_s": [
+     0.009,
+     0.01
+    ],
+    "lag_max_s": [
+     0.08,
+     0.08
+    ],
+    "stale_pct_by_delay": {
+     "0.0": 0.0,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "lsn": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 13.51,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.6,
+    "save_p95_ms": 4.24,
+    "lag_p50_s": [
+     0.009,
+     0.009
+    ],
+    "lag_max_s": [
+     0.04,
+     0.04
+    ],
+    "stale_pct_by_delay": {
+     "0.0": 0.0,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "remote_apply": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 3.58,
+    "save_p95_ms": 6.93,
+    "lag_p50_s": [
+     0.009,
+     0.009
+    ],
+    "lag_max_s": [
+     0.13,
+     0.13
+    ],
+    "stale_pct_by_delay": {
+     "0.0": 0.0,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "any_replica": {
+    "kind": "track",
+    "sessions": 2250,
+    "reads": 11250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.24,
+    "save_p95_ms": 6.33,
+    "lag_p50_s": [
+     0.009,
+     0.01
+    ],
+    "lag_max_s": [
+     0.1,
+     0.1
+    ],
+    "backwards_session_pct": 0.0
+   },
+   "sticky": {
+    "kind": "track",
+    "sessions": 2250,
+    "reads": 11250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.22,
+    "save_p95_ms": 3.83,
+    "lag_p50_s": [
+     0.009,
+     0.009
+    ],
+    "lag_max_s": [
+     0.02,
+     0.02
+    ],
+    "backwards_session_pct": 0.0
+   },
+   "token": {
+    "kind": "track",
+    "sessions": 2250,
+    "reads": 11250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.16,
+    "save_p95_ms": 4.86,
+    "lag_p50_s": [
+     0.01,
+     0.01
+    ],
+    "lag_max_s": [
+     0.08,
+     0.12
+    ],
+    "backwards_session_pct": 0.0
+   }
+  },
+  "busy": {
+   "replica": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 20.76,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.14,
+    "save_p95_ms": 7.55,
+    "lag_p50_s": [
+     0.01,
+     0.01
+    ],
+    "lag_max_s": [
+     0.06,
+     0.06
+    ],
+    "stale_pct_by_delay": {
+     "0.0": 82.95,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "pin": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 75.02,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.08,
+    "save_p95_ms": 4.04,
+    "lag_p50_s": [
+     0.009,
+     0.01
+    ],
+    "lag_max_s": [
+     0.05,
+     0.04
+    ],
+    "stale_pct_by_delay": {
+     "0.0": 0.0,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "lsn": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 11.69,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.77,
+    "save_p95_ms": 8.71,
+    "lag_p50_s": [
+     0.009,
+     0.009
+    ],
+    "lag_max_s": [
+     0.14,
+     0.14
+    ],
+    "stale_pct_by_delay": {
+     "0.0": 0.0,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "remote_apply": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 3.85,
+    "save_p95_ms": 7.59,
+    "lag_p50_s": [
+     0.009,
+     0.01
+    ],
+    "lag_max_s": [
+     0.07,
+     0.05
+    ],
+    "stale_pct_by_delay": {
+     "0.0": 0.0,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "any_replica": {
+    "kind": "track",
+    "sessions": 2250,
+    "reads": 11250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.24,
+    "save_p95_ms": 3.9,
+    "lag_p50_s": [
+     0.011,
+     0.01
+    ],
+    "lag_max_s": [
+     0.03,
+     0.04
+    ],
+    "backwards_session_pct": 0.0
+   },
+   "sticky": {
+    "kind": "track",
+    "sessions": 2250,
+    "reads": 11250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.31,
+    "save_p95_ms": 4.46,
+    "lag_p50_s": [
+     0.009,
+     0.009
+    ],
+    "lag_max_s": [
+     0.03,
+     0.02
+    ],
+    "backwards_session_pct": 0.0
+   },
+   "token": {
+    "kind": "track",
+    "sessions": 2250,
+    "reads": 11250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.3,
+    "save_p95_ms": 6.48,
+    "lag_p50_s": [
+     0.01,
+     0.01
+    ],
+    "lag_max_s": [
+     0.2,
+     0.12
+    ],
+    "backwards_session_pct": 0.0
+   }
+  },
+  "report": {
+   "replica": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 46.89,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.28,
+    "save_p95_ms": 4.07,
+    "lag_p50_s": [
+     4.965,
+     0.01
+    ],
+    "lag_max_s": [
+     29.97,
+     0.04
+    ],
+    "report": "cancelled by the replica after 30.1 s",
+    "report_error": "canceling statement due to conflict with recovery",
+    "stale_pct_by_delay": {
+     "0.0": 92.72,
+     "0.1": 31.79,
+     "1.0": 33.99,
+     "5.0": 29.0
+    }
+   },
+   "pin": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 6.62,
+    "primary_read_pct": 75.02,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.22,
+    "save_p95_ms": 3.54,
+    "lag_p50_s": [
+     14.437,
+     0.009
+    ],
+    "lag_max_s": [
+     29.94,
+     0.02
+    ],
+    "report": "cancelled by the replica after 30.1 s",
+    "report_error": "canceling statement due to conflict with recovery",
+    "stale_pct_by_delay": {
+     "0.0": 0.0,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 26.51
+    }
+   },
+   "lsn": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 2250,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 41.87,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.73,
+    "save_p95_ms": 4.99,
+    "lag_p50_s": [
+     5.113,
+     0.009
+    ],
+    "lag_max_s": [
+     29.96,
+     0.03
+    ],
+    "report": "cancelled by the replica after 30.1 s",
+    "report_error": "canceling statement due to conflict with recovery",
+    "stale_pct_by_delay": {
+     "0.0": 0.0,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "remote_apply": {
+    "kind": "save",
+    "sessions": 2250,
+    "reads": 997,
+    "stale_read_pct": 0.0,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 1253,
+    "read_timeouts": 0,
+    "save_p50_ms": 4.15,
+    "save_p95_ms": 4034.63,
+    "lag_p50_s": [
+     5.191,
+     0.008
+    ],
+    "lag_max_s": [
+     29.94,
+     0.05
+    ],
+    "report": "cancelled by the replica after 30.1 s",
+    "report_error": "canceling statement due to conflict with recovery",
+    "stale_pct_by_delay": {
+     "0.0": 0.0,
+     "0.1": 0.0,
+     "1.0": 0.0,
+     "5.0": 0.0
+    }
+   },
+   "any_replica": {
+    "kind": "track",
+    "sessions": 2250,
+    "reads": 11245,
+    "stale_read_pct": 32.25,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 1,
+    "save_p50_ms": 2.31,
+    "save_p95_ms": 3.9,
+    "lag_p50_s": [
+     6.523,
+     0.01
+    ],
+    "lag_max_s": [
+     29.94,
+     0.02
+    ],
+    "report": "cancelled by the replica after 30.1 s",
+    "report_error": "canceling statement due to conflict with recovery",
+    "backwards_session_pct": 51.18
+   },
+   "sticky": {
+    "kind": "track",
+    "sessions": 2250,
+    "reads": 11250,
+    "stale_read_pct": 32.08,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.68,
+    "save_p95_ms": 12.87,
+    "lag_p50_s": [
+     6.854,
+     0.011
+    ],
+    "lag_max_s": [
+     30.03,
+     0.14
+    ],
+    "report": "cancelled by the replica after 30.1 s",
+    "report_error": "canceling statement due to conflict with recovery",
+    "backwards_session_pct": 0.0
+   },
+   "token": {
+    "kind": "track",
+    "sessions": 2250,
+    "reads": 11250,
+    "stale_read_pct": 12.52,
+    "primary_read_pct": 0.0,
+    "save_timeouts": 0,
+    "read_timeouts": 0,
+    "save_p50_ms": 2.26,
+    "save_p95_ms": 9.26,
+    "lag_p50_s": [
+     6.116,
+     0.01
+    ],
+    "lag_max_s": [
+     29.97,
+     0.09
+    ],
+    "report": "cancelled by the replica after 30.1 s",
+    "report_error": "canceling statement due to conflict with recovery",
+    "backwards_session_pct": 0.0
+   }
+  }
+ }
+}

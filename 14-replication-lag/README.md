@@ -59,6 +59,41 @@ The run fails if `lsn` or `remote_apply` ever serves a stale read, or if `sticky
 - A save that times out under `remote_apply` is still committed on the primary; the client just never heard back.
 - Not tested: managed replicas (Aurora and others), MySQL, a proxy that routes reads, `hot_standby_feedback = on`.
 
-## Results
+## Results (2026-12-30)
 
-Pending the reference run (EC2 t3.medium, two runs that agree).
+AWS EC2 t3.medium (unlimited credits on), eu-central-1, Intel Xeon Platinum 8259CL @ 2.50GHz, 2 vCPU, 3.7 GB, Ubuntu 26.04.1 LTS, Python 3.14.4, PostgreSQL 18.7 (`postgres:18`, image digest in the log). Raw log: [results-ec2-t3medium-2026-12-30.txt](results-ec2-t3medium-2026-12-30.txt); summaries: `summary-run1.json`, `summary-run2.json`. Every cell is run 1 / run 2; 2,250 sessions per cell. In both runs `lsn` and `remote_apply` served no stale read, and `sticky` and `token` never went backwards.
+
+### The save that disappears (`save` sessions, read from a replica)
+
+Stale reads by the gap between the save and the read:
+
+| Condition | 0 ms | 100 ms | 1 s | 5 s | Replica lag, max |
+| --- | --- | --- | --- | --- | --- |
+| `quiet` | 79.2% / 88.1% | 0 | 0 | 0 | 0.07 s / 0.04 s |
+| `busy` | 82.2% / 83.0% | 0 | 0 | 0 | 0.06 s / 0.06 s |
+| `report` | 92.4% / 92.7% | 31.4% / 31.8% | 32.0% / 34.0% | 29.0% / 29.0% | 30.0 s / 30.0 s on replica 1; 0.04 s on replica 2 |
+
+A read sent right after the save loses the race with replay about 4 times in 5, with nothing else running; the two quiet runs differ by 9 points, so that cell is quoted as a range. 100 ms later it never loses, quiet or busy: the batch job and the heavy reads did not push either replica more than 0.2 s behind in any run. One long query on replica 1 did: replay on it stopped until the replica cancelled the query 30.1 s after it started (both runs), and for that time about every read that landed on replica 1 was stale, whatever the gap.
+
+What each fix costs, in `report` (and in `quiet` for the price when nothing is wrong):
+
+| Strategy | Stale reads, `report` | Reads on the primary, `quiet` / `report` | Save p50, `quiet` | Saves with no answer in 5 s, `report` |
+| --- | --- | --- | --- | --- |
+| `replica` | 46.2% / 46.9% | 0 / 0 | 2.2 / 2.1 ms | 0 |
+| `pin` (2 s) | 6.6% / 6.6%; at 5 s: 26.5% / 26.5% | 75% / 75% (by design: 3 of the 4 gaps are under 2 s) | 2.1 / 2.2 ms | 0 |
+| `lsn` | 0 | 14.1% / 13.5% and 41.7% / 41.9% | 2.6 / 2.6 ms | 0 |
+| `remote_apply` | 0 | 0 / 0 | 3.6 / 3.6 ms | 1,253 / 1,253 of 2,250 |
+
+`pin` moves every read inside its window to the primary and is wrong as soon as the lag is longer than the window. `lsn` sends a read to the primary only when the replica is really behind: about 1 read in 7 when quiet (those at 0 ms) and 2 in 5 while a replica is stopped; the extra query for the position adds about 0.5 ms to a save. `remote_apply` adds about 1.4 ms to a save when quiet, and while one replica is stopped more than half of the saves get no answer in 5 s (they are committed on the primary; the client never hears).
+
+### The status that goes back (`track` sessions, 5 polls from 0.2 s to 2.2 s after the update)
+
+| Strategy | Orders that went backwards, `quiet` / `busy` | Orders that went backwards, `report` | Stale polls, `report` |
+| --- | --- | --- | --- |
+| `any_replica` | 0 / 0 | 51.5% / 51.2% | 32.2% / 32.3% |
+| `sticky` | 0 / 0 | 0 | 32.1% / 32.1% |
+| `token` | 0 / 0 | 0 | 12.5% / 12.5% |
+
+With both replicas milliseconds behind, a poll 0.2 s after the update never saw the old status, so nothing went backwards. With one replica stopped, half of the orders showed DELIVERED and then ON_THE_WAY again. `sticky` removes the backwards step and keeps the stale polls (the orders pinned to the stopped replica stay on the old status until it catches up). `token` removes the backwards step and most of the stale polls, and in these runs never needed the primary, because the other replica was always at or past the position.
+
+Timings (ms) are from this server; the percentages depend on the lag and on where reads land, not on its speed. Save p95 moved between runs (3.2 to 12.9 ms across cells), so only p50 is quoted.
