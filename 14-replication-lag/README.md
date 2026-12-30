@@ -96,4 +96,4 @@ What each fix costs, in `report` (and in `quiet` for the price when nothing is w
 
 With both replicas milliseconds behind, a poll 0.2 s after the update never saw the old status, so nothing went backwards. With one replica stopped, half of the orders showed DELIVERED and then ON_THE_WAY again. `sticky` removes the backwards step and keeps the stale polls (the orders pinned to the stopped replica stay on the old status until it catches up). `token` removes the backwards step and most of the stale polls, and in these runs never needed the primary, because the other replica was always at or past the position.
 
-Timings (ms) are from this server; the percentages depend on the lag and on where reads land, not on its speed. Save p95 moved between runs (3.2 to 12.9 ms across cells), so only p50 is quoted.
+Timings (ms) are from this server; the percentages depend on the lag and on where reads land, not on its speed. Save p95 moved between runs (3.0 to 12.9 ms across the cells without a stopped save), so only p50 is quoted.
